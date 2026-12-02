@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-W9IHmnSawrFPcp04xveclMP39O2YbFU0UX61X3sPozc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oS/q3eT1L8hjbc7HOs25U7kzkMEBnNaFMeD2wm94xBo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -143,7 +143,7 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .f-stats { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .2rem; font-size: 13.5px; color: var(--soft); }
 .f-stats span { display: flex; align-items: baseline; gap: .35rem; white-space: nowrap; }
 .f-stats b { font-family: var(--serif); font-size: 1.6rem; font-weight: 450; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums; }
-@media (max-width: 700px) {
+@media (max-width: 1040px) {
   .feature { grid-template-columns: minmax(0, 1fr); }
   .feature .thumb { aspect-ratio: 16 / 9; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
   .feature .c-body { padding: .95rem 1rem 1rem; }
@@ -442,7 +442,7 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
           <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3.5h10M2 7h10M2 10.5h10"/></svg>List</button>
         </div>
       </div>
-      <button class="card feature" type="button" data-p="wrapped" aria-haspopup="dialog">
+      <button class="card feature" type="button" data-p="wrapped" aria-haspopup="dialog" aria-label="Unemployment Wrapped, featured data story: my 2026 job hunt as an animated year in review. Open details">
         <span class="thumb uw"><img class="on" src="assets/uw_00.webp" alt="" width="1100" height="619"><img src="assets/uw_01.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_04.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_10.webp" alt="" width="1100" height="619" loading="lazy"></span>
         <span class="c-body">
           <span class="c-top"><span class="kind"><span class="fpill">Featured</span>Data story</span><span class="pill green">Shipped</span></span>
@@ -1338,7 +1338,7 @@ const Kit = (() => {
     const list = b.dataset.view === 'list';
     if (kanban.classList.contains('list') === list) return;
     $$('.seg [data-view]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    flip([...cards, ...$$('.col-h')], () => kanban.classList.toggle('list', list), 460);
+    flip([...$$('#kanban .card'), ...$$('.col-h')], () => kanban.classList.toggle('list', list), 460);
   }));
   const counts = () => $$('.col').forEach(c => { c.querySelector('.n').textContent = c.querySelectorAll('.card').length; });
 
@@ -1352,7 +1352,7 @@ const Kit = (() => {
   const uwThumbs = $$('.thumb.uw img'); let uwT = 0, uwI = 0;
   const uwCard = $('.card[data-p="wrapped"]');
   uwCard.addEventListener('pointerenter', () => { if (Kit.reduce) return; clearInterval(uwT); uwT = setInterval(() => { uwThumbs[uwI].classList.remove('on'); uwI = (uwI + 1) % uwThumbs.length; uwThumbs[uwI].classList.add('on'); }, 700); });
-  uwCard.addEventListener('pointerleave', () => { clearInterval(uwT); });
+  uwCard.addEventListener('pointerleave', () => { clearInterval(uwT); uwThumbs[uwI].classList.remove('on'); uwI = 0; uwThumbs[0].classList.add('on'); });
 
   /* The River Overhead card: birds head southwest across the painting while you hover */
   const flCard = $('.card[data-p="flyway"]');
