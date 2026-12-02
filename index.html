@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oS/q3eT1L8hjbc7HOs25U7kzkMEBnNaFMeD2wm94xBo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wbMjbkve+e8/cdzTBNklrqPTQcWQVIQeRublTGFPYW0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -442,11 +442,11 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
           <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3.5h10M2 7h10M2 10.5h10"/></svg>List</button>
         </div>
       </div>
-      <button class="card feature" type="button" data-p="wrapped" aria-haspopup="dialog" aria-label="Unemployment Wrapped, featured data story: my 2026 job hunt as an animated year in review. Open details">
+      <button class="card feature" type="button" data-p="wrapped" aria-haspopup="dialog" aria-label="Unemployment Wrapped 2026, featured data story: my 2026 job hunt as an animated year in review. Open details">
         <span class="thumb uw"><img class="on" src="assets/uw_00.webp" alt="" width="1100" height="619"><img src="assets/uw_01.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_04.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_10.webp" alt="" width="1100" height="619" loading="lazy"></span>
         <span class="c-body">
           <span class="c-top"><span class="kind"><span class="fpill">Featured</span>Data story</span><span class="pill green">Shipped</span></span>
-          <span class="c-title">Unemployment Wrapped</span>
+          <span class="c-title">Unemployment Wrapped 2026</span>
           <span class="c-desc">My 2026 job hunt told as an animated year in review, the way a music app wraps up your listening: seventeen cards on what I sent, when, to whom, and how rarely anyone wrote back.</span>
           <span class="f-stats"><span><b>903</b>applications</span><span><b>13,750</b>minutes</span><span><b>1</b>very busy robot</span></span>
           <span class="c-foot"><span class="tags"><span>Canvas</span><span>CSS motion</span><span>Claude agents</span></span><span class="metric"><b>Dec</b> 2026</span></span>
@@ -1273,7 +1273,7 @@ const Kit = (() => {
 
   const OUT = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5h6.5V9M11.5 2.5 3 11"/></svg>';
   const P = {
-    wrapped: { name: 'Unemployment Wrapped', kind: 'Data story', demo: null, shot: ['assets/wrapped.webp', 'Unemployment Wrapped opening on a bright cobalt card with a gift box, under the title Unemployment Wrapped'],
+    wrapped: { name: 'Unemployment Wrapped 2026', kind: 'Data story', demo: null, shot: ['assets/wrapped.webp', 'Unemployment Wrapped opening on a bright cobalt card with a gift box, under the title Unemployment Wrapped'],
       desc: 'My 2026 job hunt, told the way a music app tells you about your year: seventeen animated cards on applications sent, minutes spent, the busiest month, the companies I kept coming back to, and how rarely anyone wrote back. The numbers come from my real data, pulled and reconciled with Claude and a few subagents, and company names are swapped for descriptions.',
       props: [['Released', 'December 2026'], ['Type', 'Animated year in review'], ['Data', 'LinkedIn Job tracker, confirmation emails, my application tracker and the job agent\u2019s logs'], ['Stack', 'HTML, CSS motion, Canvas, Claude subagents']],
       hl: ['Two data sources merged company by company: every card in my LinkedIn Job tracker plus the confirmation emails still in my inbox', 'A Sonnet subagent pulled the tracker, a Haiku subagent rebuilt the email list, and a second Haiku pass fact-checked every number before it shipped', 'Seventeen cards of motion design, with a single canvas drawing all 903 applications so the heaviest card stays smooth'],
@@ -1528,7 +1528,7 @@ const Kit = (() => {
   const go = id => () => { if (dlg.open) close(); document.getElementById(id).scrollIntoView({ behavior: Kit.reduce ? 'auto' : 'smooth', block: 'start' }); };
   const open = url => () => { location.href = url; };
   Kit.palette({ triggers: $$('[data-cmd]'), placeholder: 'Search projects, sections and actions', actions: [
-    { group: 'Projects', label: 'Unemployment Wrapped', hint: 'Data story', keys: 'job hunt year in review applications', run: () => openP('wrapped') },
+    { group: 'Projects', label: 'Unemployment Wrapped 2026', hint: 'Data story', keys: 'job hunt year in review applications', run: () => openP('wrapped') },
     { group: 'Projects', label: 'The River Overhead', hint: 'Migration atlas', keys: 'birds flyway radar', run: () => openP('flyway') },
     { group: 'Projects', label: 'Painted Leaves', hint: 'Field guide', run: () => openP('painted') },
     { group: 'Projects', label: 'Grackle', hint: 'Code analysis', run: () => openP('grackle') },
