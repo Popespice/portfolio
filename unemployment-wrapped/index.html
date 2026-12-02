@@ -194,6 +194,7 @@ body:not(.js) .ctl,body:not(.js) .more{display:none}
 .wk div{border-radius:14px;background:rgba(20,16,42,.12);padding:10px 4px;text-align:center;font-weight:800;font-size:14px}
 .wk b{display:block;font:900 clamp(18px,3vw,26px)/1.1 Unbounded}
 .wk .top{background:var(--ink);color:var(--sun)}
+.wk-cap{margin-top:calc(var(--g) * -.55)}
 /* calendar */
 .split{display:grid;gap:22px;align-items:center}
 @media(max-width:759px){.cal{max-width:520px}}
@@ -558,7 +559,8 @@ h2{font-size:clamp(18px,5vw,26px)}
       <div class="labels" id="hoursL"></div>
     </div>
     <div class="wk rise" style="--d:.4s" id="week"></div>
-    <p class="lead rise" style="--d:.55s">From the 283 applications with an exact send time (280 are on the chart, and three went out after midnight): Friday edged out Thursday as my power day, 61 to 60, and weekends got four in total. And the latest confirmed send: 10:54 PM on Nov 25, to a music-streaming company, the night before Thanksgiving.</p>
+    <p class="small rise wk-cap" style="--d:.47s">Applications by weekday, all of 2026 (the 283 with an exact send time)</p>
+    <p class="lead rise" style="--d:.55s">Friday edged out Thursday as my power day, 61 to 60. Three went out after midnight, and the latest confirmed send was 10:54 PM on Nov 25, the night before Thanksgiving.</p>
   </div>
 </section>
 
