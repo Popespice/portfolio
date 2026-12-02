@@ -215,7 +215,8 @@ body:not(.js) .ctl,body:not(.js) .more{display:none}
 /* silence */
 .dots{display:block;width:100%;max-width:960px}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:700;font-size:15px}
-.key span{display:flex;align-items:center;gap:8px}.key s{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.key span{display:flex;align-items:center;gap:8px}.key s{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+@media(max-width:520px){.key{line-height:1.2}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;max-width:900px}
 .fact{border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.07);font-size:15px}
 .fact b{display:block;font:900 22px/1.15 Unbounded;color:var(--lime);margin-bottom:4px}
@@ -589,7 +590,7 @@ h2{font-size:clamp(18px,5vw,26px)}
     <div class="key rise" style="--d:.3s">
       <span><s style="--c:var(--lime)"></s>5 companies called me</span>
       <span><s style="--c:var(--tomato)"></s>75 rejection emails</span>
-      <span><s style="--c:#665f82"></s>about 823 heard nothing we can find</span>
+      <span><s style="--c:#665f82"></s>about 823 vanished into the void, which is recruiter for "fuck off"</span>
     </div>
     <div class="facts">
       <div class="fact rise" style="--d:.5s"><b>3 hours, 7 minutes</b>My fastest no. A fintech startup, Nov 9: applied at 9:28 AM, rejected at 12:35 PM.</div>
