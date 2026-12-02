@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pyLwZh9QryibaHqUEhhvdwPWJkoaXDXJiIe/tx0CPwY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8NEw/IE7MUH7aiVK7cT3uWXs0pjb236V2k6TcpjF/Gc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit}
 .on .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both}
 @keyframes rise{from{opacity:0;transform:translateY(46px) rotate(-2deg)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
-.slide:not(.on) *,.slide:not(.on) *::before,.slide:not(.on) *::after{animation-play-state:paused!important}
+.slide:not(.on):not(.leaving) *,.slide:not(.on):not(.leaving) *::before,.slide:not(.on):not(.leaving) *::after{animation-play-state:paused!important}
 /* floating shapes */
 .blob{position:absolute;z-index:1;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
 .blob.c{border-radius:50%}.blob.sq{border-radius:28%}.blob.star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
@@ -77,6 +77,8 @@ button{font:inherit;color:inherit}
 .tape{position:absolute;z-index:1;left:-20%;width:140%;height:46px;overflow:hidden;display:flex;align-items:center;pointer-events:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .tape span{flex:none;display:block;white-space:pre;font:700 17px/1 Unbounded,sans-serif;animation:tape 40s linear infinite}
 .tape.rev span{animation-direction:reverse}
+.js:not(.tapes-on) .tape span{opacity:0}
+.tape span{transition:opacity .45s}
 .tape.low{bottom:9%}
 @media(max-width:700px),(max-height:760px){.tape.wide{display:none}.tape.low{bottom:-6px}}
 @keyframes tape{to{transform:translateX(-50%)}}
@@ -192,6 +194,7 @@ body:not(.js) .ctl,body:not(.js) .more{display:none}
 .wk div{border-radius:14px;background:rgba(20,16,42,.12);padding:10px 4px;text-align:center;font-weight:800;font-size:14px}
 .wk b{display:block;font:900 clamp(18px,3vw,26px)/1.1 Unbounded}
 .wk .top{background:var(--ink);color:var(--sun)}
+.wk-cap{margin-top:calc(var(--g) * -.55)}
 /* calendar */
 .split{display:grid;gap:22px;align-items:center}
 @media(max-width:759px){.cal{max-width:520px}}
@@ -212,7 +215,8 @@ body:not(.js) .ctl,body:not(.js) .more{display:none}
 /* silence */
 .dots{display:block;width:100%;max-width:960px}
 .key{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:700;font-size:15px}
-.key span{display:flex;align-items:center;gap:8px}.key s{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.key span{display:flex;align-items:center;gap:8px}.key s{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+@media(max-width:520px){.key{line-height:1.2}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;max-width:900px}
 .fact{border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.07);font-size:15px}
 .fact b{display:block;font:900 22px/1.15 Unbounded;color:var(--lime);margin-bottom:4px}
@@ -435,10 +439,10 @@ h2{font-size:clamp(18px,5vw,26px)}
   <svg aria-hidden="true" class="plane" viewBox="0 0 64 40" style="top:88%;--t:8s;--pd:5.5s;width:56px"><use href="#pl"/></svg>
   <div aria-hidden="true" class="blob sq" style="width:160px;height:160px;background:var(--sun);right:-50px;top:70px;animation-duration:7s"></div>
   <div class="in">
-    <p class="pre rise">In 2026 you sent</p>
+    <p class="pre rise">In 2026 I sent</p>
     <div class="huge long rise" style="--d:.12s"><span data-count="903">903</span></div>
     <p class="pre rise" style="--d:.24s">applications</p>
-    <p class="lead rise" style="--d:.4s">to 741 different companies, 744 of them through LinkedIn alone. Your first of the year went to a big bank at 10:08 AM on New Year's Day.</p>
+    <p class="lead rise" style="--d:.4s">to 741 different companies, 744 of them through LinkedIn alone. The first one went out at 10:08 AM on New Year's Day, to a big bank.</p>
   </div>
 </section>
 
@@ -458,11 +462,11 @@ h2{font-size:clamp(18px,5vw,26px)}
     <line class="hand" x1="100" y1="100" x2="100" y2="36" stroke="#ff4b2b" stroke-width="5" stroke-linecap="round"/>
     <circle cx="100" cy="100" r="8" fill="#14102a"/>
   </svg>
-    <p class="pre rise">You spent about</p>
+    <p class="pre rise">I spent about</p>
     <div class="huge long rise" style="--d:.12s"><span data-count="13750">13,750</span></div>
     <p class="pre rise" style="--d:.24s">minutes applying</p>
-    <p class="lead rise" style="--d:.4s">That's about 229 hours, or 5.7 full work weeks of pasting your work history into little boxes.</p>
-    <p class="small rise" style="--d:.55s">How: your 283 timestamped confirmation emails from 2026 fall into 86 sittings (applications less than 75 minutes apart), and the sittings plus 15 minutes of warm-up each add up to just over 15 minutes per application. That rate, applied to all 903.</p>
+    <p class="lead rise" style="--d:.4s">That's about 229 hours, or 5.7 full work weeks of pasting my work history into little boxes.</p>
+    <p class="small rise" style="--d:.55s">How: my 283 timestamped confirmation emails from 2026 fall into 86 sittings (applications less than 75 minutes apart), and the sittings plus 15 minutes of warm-up each add up to just over 15 minutes per application. That rate, applied to all 903.</p>
   </div>
 </section>
 
@@ -470,7 +474,7 @@ h2{font-size:clamp(18px,5vw,26px)}
 <section class="slide s-ink dark" data-dur="11" data-fx="eras" aria-label="Eras">
   <div aria-hidden="true" class="blob star" style="width:80px;height:80px;background:var(--pink);right:-24px;bottom:-20px"></div>
   <div class="in">
-    <h2 class="rise">Your 2026 came in three eras, and it opened loudest</h2>
+    <h2 class="rise">My 2026 came in three eras, and it opened loudest</h2>
     <div class="chart rise" style="--d:.15s">
       <div class="cols" id="eras"></div>
       <div class="labels" id="erasL"></div>
@@ -480,7 +484,7 @@ h2{font-size:clamp(18px,5vw,26px)}
       <div class="era pop" style="--d:.62s;background:#c9c3e6"><b>361</b><span>The Long Grind</span><small>Feb to Sep 2026</small></div>
       <div class="era pop" style="--d:.74s;background:var(--lime)"><b>244</b><span>The Robot Era</span><small>Oct 2026 to now</small></div>
     </div>
-    <p class="small rise" style="--d:.9s">January alone: 298 applications, a third of your year. Months come from LinkedIn's "applied X months ago" labels plus exact dates from your inbox, so a few may sit one month off.</p>
+    <p class="small rise" style="--d:.9s">January alone: 298 applications, a third of my year. Months come from LinkedIn's "applied X months ago" labels plus exact dates from my inbox, so a few may sit one month off.</p>
   </div>
 </section>
 
@@ -492,12 +496,12 @@ h2{font-size:clamp(18px,5vw,26px)}
   <div aria-hidden="true" class="blob c" style="width:150px;height:150px;background:var(--lime);left:-60px;bottom:-60px"></div>
   <div aria-hidden="true" class="blob star" style="width:60px;height:60px;background:var(--cobalt);right:-14px;top:14%;animation-duration:5s"></div>
   <div class="in">
-    <p class="pre rise">And your biggest month was</p>
+    <p class="pre rise">And my biggest month was</p>
     <div class="huge rise fan-t" style="--d:.15s">January</div>
     <div class="fan-y pop" style="--d:.45s">2026</div>
     <div class="fan-n pop" style="--d:.7s"><b><span data-count="298">298</span></b><span>applications in one month</span></div>
-    <p class="lead rise" style="--d:.9s">That's 13 or 14 every weekday, a third of your whole year, sent before most people had finished their New Year's resolutions.</p>
-    <p class="small rise" style="--d:1.05s">Your biggest single day came later: Tuesday, Oct 27, with 18, including six Wellfound applications in eleven minutes.</p>
+    <p class="lead rise" style="--d:.9s">That's 13 or 14 every weekday, a third of my whole year, sent before most people had finished their New Year's resolutions.</p>
+    <p class="small rise" style="--d:1.05s">My biggest single day came later: Tuesday, Oct 27, with 18, including six Wellfound applications in eleven minutes.</p>
   </div>
 </section>
 
@@ -505,13 +509,13 @@ h2{font-size:clamp(18px,5vw,26px)}
 <section class="slide s-sun" data-dur="12" aria-label="Top companies">
   <div aria-hidden="true" class="blob star" style="width:110px;height:110px;background:var(--tomato);right:-34px;bottom:-34px;animation-duration:7s"></div>
   <div class="in">
-    <h2 class="rise">Your top artists: the companies you kept coming back to</h2>
+    <h2 class="rise">My top artists: the companies I kept coming back to</h2>
     <div class="rank">
       <div class="row rise" style="--d:.15s"><span class="k">1</span><div class="nm">A department store chain <em>9 apps</em></div><div class="track"><i style="--w:1;--d:.3s"></i></div><p class="cap">Nine applications to one department store.</p></div>
-      <div class="row rise" style="--d:.27s"><span class="k">2</span><div class="nm">A staffing agency <em>7 apps</em></div><div class="track"><i style="--w:.778;--d:.42s"></i></div><p class="cap">A recruiter in your top two.</p></div>
+      <div class="row rise" style="--d:.27s"><span class="k">2</span><div class="nm">A staffing agency <em>7 apps</em></div><div class="track"><i style="--w:.778;--d:.42s"></i></div><p class="cap">A recruiter made my top two.</p></div>
       <div class="row rise" style="--d:.39s"><span class="k">3</span><div class="nm">A delivery app <em>5 apps</em></div><div class="track"><i style="--w:.556;--d:.54s"></i></div><p class="cap">Five tries, and one reply saying they were no longer hiring for the role.</p></div>
-      <div class="row rise" style="--d:.51s"><span class="k">4</span><div class="nm">A monitoring company <em>4 apps</em></div><div class="track"><i style="--w:.444;--d:.66s"></i></div><p class="cap">Never gave you the time of day. Now permanently blocked in your matcher.</p></div>
-      <div class="row rise" style="--d:.63s"><span class="k">5</span><div class="nm">A fintech startup <em>4 apps</em></div><div class="track"><i style="--w:.444;--d:.78s"></i></div><p class="cap">Four tries, including your fastest no of the year. A music-streaming giant got three and still did not wrap you back.</p></div>
+      <div class="row rise" style="--d:.51s"><span class="k">4</span><div class="nm">A monitoring company <em>4 apps</em></div><div class="track"><i style="--w:.444;--d:.66s"></i></div><p class="cap">Never gave me the time of day. Now permanently blocked in my matcher.</p></div>
+      <div class="row rise" style="--d:.63s"><span class="k">5</span><div class="nm">A fintech startup <em>4 apps</em></div><div class="track"><i style="--w:.444;--d:.78s"></i></div><p class="cap">Four tries, including my fastest no of the year. A music-streaming giant got three and still did not wrap me back.</p></div>
     </div>
   </div>
 </section>
@@ -520,27 +524,27 @@ h2{font-size:clamp(18px,5vw,26px)}
 <section class="slide s-orange" data-dur="11" aria-label="Genres">
   <div aria-hidden="true" class="blob c" style="width:120px;height:120px;background:var(--pink);left:-50px;bottom:-50px"></div>
   <div class="in">
-    <h2 class="rise">Your top genre was Product Management, with a growing AI habit</h2>
+    <h2 class="rise">My top genre was Product Management, with a growing AI habit</h2>
     <div class="mix rise" style="--d:.15s" id="mix"></div>
     <div class="legend rise" style="--d:.3s" id="legend"></div>
     <div class="shift rise" style="--d:.5s">
       <div><span class="num"><span data-count="8">8</span>%</span><small>in January</small></div>
       <svg class="arrow" viewBox="0 0 46 20" aria-hidden="true"><path d="M2 10h36M30 3l9 7-9 7" stroke="#d5ff3f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div><span class="num"><span data-count="39">39</span>%</span><small>by fall 2026</small></div>
-      <p style="flex:1 1 220px;font-weight:600;font-size:15px">of your role titles mentioned AI, agents or automation.</p>
+      <p style="flex:1 1 220px;font-weight:600;font-size:15px">of my role titles mentioned AI, agents or automation.</p>
     </div>
-    <p class="small rise" style="--d:.6s">From the 744 role titles of 2026 in your LinkedIn Job tracker.</p>
+    <p class="small rise" style="--d:.6s">From the 744 role titles of 2026 in my LinkedIn Job tracker.</p>
   </div>
 </section>
 
 <!-- 7 boards -->
-<section class="slide s-ink dark" data-dur="11" aria-label="Where you applied">
+<section class="slide s-ink dark" data-dur="11" aria-label="Where I applied">
   <div aria-hidden="true" class="blob sq" style="width:100px;height:100px;background:var(--cobalt);right:-44px;bottom:-44px"></div>
   <div class="in">
-    <h2 class="rise">Your top albums: where the applications went</h2>
+    <h2 class="rise">My top albums: where the applications went</h2>
     <div class="hbars" id="boards"></div>
     <div class="facts">
-      <div class="fact rise" style="--d:.7s"><b>63% New York City</b>466 of your 744 LinkedIn applications were NYC roles. 151 were remote and 77 were in New Jersey.</div>
+      <div class="fact rise" style="--d:.7s"><b>63% New York City</b>466 of my 744 LinkedIn applications were NYC roles. 151 were remote and 77 were in New Jersey.</div>
       <div class="fact rise" style="--d:.8s"><b>159 off LinkedIn</b>Straight to company sites and ATS portals. Ashby and Greenhouse led those with 67 between them.</div>
     </div>
   </div>
@@ -550,13 +554,14 @@ h2{font-size:clamp(18px,5vw,26px)}
 <section class="slide s-sky" data-dur="11" aria-label="Golden hour">
   <div aria-hidden="true" class="blob c" style="width:130px;height:130px;background:var(--sun);right:-56px;bottom:-56px;animation-duration:6s"></div>
   <div class="in">
-    <h2 class="rise">Your golden hour was 1 PM. Lunch was for applying.</h2>
+    <h2 class="rise">My golden hour was 1 PM. Lunch was for applying.</h2>
     <div class="chart rise" style="--d:.12s">
       <div class="cols" id="hours"></div>
       <div class="labels" id="hoursL"></div>
     </div>
     <div class="wk rise" style="--d:.4s" id="week"></div>
-    <p class="lead rise" style="--d:.55s">From the 283 applications with an exact send time (280 are on the chart, and three went out after midnight): Friday edged out Thursday as your power day, 61 to 60, and weekends got four in total. And the latest confirmed send: 10:54 PM on Nov 25, to a music-streaming company, the night before Thanksgiving.</p>
+    <p class="small rise wk-cap" style="--d:.47s">Applications by weekday, all of 2026 (the 283 with an exact send time)</p>
+    <p class="lead rise" style="--d:.55s">Friday edged out Thursday as my power day, 61 to 60. Three went out after midnight, and the latest confirmed send was 10:54 PM on Nov 25, the night before Thanksgiving.</p>
   </div>
 </section>
 
@@ -566,10 +571,10 @@ h2{font-size:clamp(18px,5vw,26px)}
   <div class="in">
     <div class="split">
       <div class="stack">
-        <p class="pre rise">Longest streak you can prove</p>
+        <p class="pre rise">Longest streak I can prove</p>
         <div class="huge rise" style="--d:.1s"><span data-count="13">13</span></div>
         <p class="pre rise" style="--d:.2s">weekdays in a row</p>
-        <p class="lead rise" style="--d:.3s">From Oct 15 to Nov 2 you applied every single weekday, and still sent four over the weekend in the middle. LinkedIn only keeps months, so this is the longest run your inbox can date to the day. Outlined squares are the streak.</p>
+        <p class="lead rise" style="--d:.3s">From Oct 15 to Nov 2 I applied every single weekday, and still sent four over the weekend in the middle. LinkedIn only keeps months, so this is the longest run my inbox can date to the day. Outlined squares are the streak.</p>
       </div>
       <div class="cal rise" style="--d:.4s" id="cal"></div>
     </div>
@@ -583,13 +588,13 @@ h2{font-size:clamp(18px,5vw,26px)}
     <h2 class="rise">Mostly, nobody wrote back</h2>
     <canvas class="dots rise" style="--d:.1s" id="dots" role="img" aria-label="903 dots, one per application: 5 callbacks, 75 rejections, the rest silent"></canvas>
     <div class="key rise" style="--d:.3s">
-      <span><s style="--c:var(--lime)"></s>5 companies called you</span>
+      <span><s style="--c:var(--lime)"></s>5 companies called me</span>
       <span><s style="--c:var(--tomato)"></s>75 rejection emails</span>
-      <span><s style="--c:#665f82"></s>about 823 heard nothing we can find</span>
+      <span><s style="--c:#665f82"></s>823 vanished into the void, ghosted with(out) love</span>
     </div>
     <div class="facts">
-      <div class="fact rise" style="--d:.5s"><b>3 hours, 7 minutes</b>Your fastest no. A fintech startup, Nov 9: applied at 9:28 AM, rejected at 12:35 PM.</div>
-      <div class="fact rise" style="--d:.6s"><b>About two months</b>How long a media startup took to say no after your final interview.</div>
+      <div class="fact rise" style="--d:.5s"><b>3 hours, 7 minutes</b>My fastest no. A fintech startup, Nov 9: applied at 9:28 AM, rejected at 12:35 PM.</div>
+      <div class="fact rise" style="--d:.6s"><b>About two months</b>How long a media startup took to say no after my final interview.</div>
       <div class="fact rise" style="--d:.7s"><b>16 views</b>LinkedIn said an application was viewed 16 times. Usually that was the whole story.</div>
     </div>
   </div>
@@ -601,12 +606,12 @@ h2{font-size:clamp(18px,5vw,26px)}
 
   <div class="in">
     <div class="vinyl mini" aria-hidden="true"></div>
-    <h2 class="rise">Your top tracks of 2026, by plays in your inbox</h2>
+    <h2 class="rise">My top tracks of 2026, by plays in my inbox</h2>
     <div class="tracks">
       <div class="tr one rise" style="--d:.1s"><span class="k">1</span><div><b>Thank You for Applying!</b><small>Every ATS ever</small></div><em>160 plays</em></div>
       <div class="tr rise" style="--d:.2s"><span class="k">2</span><div><b>Connor, Your Application Was Sent</b><small>LinkedIn</small></div><em>97</em></div>
       <div class="tr rise" style="--d:.3s"><span class="k">3</span><div><b>An Update on Your Application</b><small>Hiring Team (never good news)</small></div><em>28</em></div>
-      <div class="tr rise" style="--d:.4s"><span class="k">4</span><div><b>Not Moving Forward</b><small>Your tracker's most-written phrase</small></div><em>26</em></div>
+      <div class="tr rise" style="--d:.4s"><span class="k">4</span><div><b>Not Moving Forward</b><small>My tracker's most-written phrase</small></div><em>26</em></div>
       <div class="tr rise" style="--d:.5s"><span class="k">5</span><div><b>Your Application Was Viewed</b><small>LinkedIn</small></div><em>16</em></div>
     </div>
     <p class="lead rise" style="--d:.65s">Top podcast: LinkedIn Job Alerts, 475 episodes. Wellfound's digest came in second with 86.</p>
@@ -629,20 +634,20 @@ h2{font-size:clamp(18px,5vw,26px)}
     <rect x="34" y="104" width="52" height="20" rx="8" fill="#ff4b2b"/>
     <rect x="0" y="50" width="10" height="26" rx="5" fill="#ffd43b"/><rect x="110" y="50" width="10" height="26" rx="5" fill="#ffd43b"/>
   </svg>
-    <h2 class="rise" style="max-width:15em">Then you built a robot to job hunt with you</h2>
+    <h2 class="rise" style="max-width:15em">So I built a robot to job hunt with me</h2>
     <div class="tiles">
       <div class="tile pop" style="--d:.15s"><b data-count="1351">1,351</b><span>roles scouted since June 4</span></div>
       <div class="tile pop" style="--d:.22s"><b data-count="697">697</b><span>AI deep-dives on single roles</span></div>
       <div class="tile pop" style="--d:.29s"><b data-count="27.1" data-dec="1">27.1</b><span>million tokens of job posts read</span></div>
       <div class="tile pop" style="--d:.36s"><b data-count="234">234</b><span>scheduled runs: inbox, matcher, funding sweeps</span></div>
-      <div class="tile pop" style="--d:.43s"><b data-count="100">100</b><span>of its picks you swiped left on</span></div>
+      <div class="tile pop" style="--d:.43s"><b data-count="100">100</b><span>of its picks I swiped left on</span></div>
       <div class="tile pop" style="--d:.5s"><b data-count="32">32</b><span>applications straight off its shortlist</span></div>
     </div>
     <div class="chart hist rise" style="--d:.55s">
       <div class="cols" id="scores"></div>
       <div class="labels" id="scoresL"></div>
     </div>
-    <p class="small rise" style="--d:.7s">Fit scores out of 10, for the 1,311 roles it scored. 281 of them got a 1: your robot has standards. Nine got a perfect 10, including an AI enablement role at a creator platform and a people AI operations role at a voice AI company. Agent figures cover the 9 run days with full logs since Nov 11, so they are a floor.</p>
+    <p class="small rise" style="--d:.7s">Fit scores out of 10, for the 1,311 roles it scored. 281 of them got a 1: my robot has standards. Nine got a perfect 10, including an AI enablement role at a creator platform and a people AI operations role at a voice AI company. Agent figures cover the 9 run days with full logs since Nov 11, so they are a floor.</p>
   </div>
 </section>
 
@@ -656,7 +661,7 @@ h2{font-size:clamp(18px,5vw,26px)}
       <div class="stop rise" style="--d:.26s"><time>Mar to May</time><div><b>An ad agency</b><span>Product Owner, a thank-you thread that ran for two months</span></div></div>
       <div class="stop rise" style="--d:.34s"><time>Aug 2026</time><div><b>A media startup</b><span>Product Manager, all the way to the final interview</span></div></div>
       <div class="stop rise" style="--d:.42s"><time>Sep 2026</time><div><b>A global ad holding company</b><span>Senior Analyst, Product, final round</span></div></div>
-      <div class="stop rise" style="--d:.5s"><time>Oct 2026</time><div><b>A grocery retailer, via a staffing firm</b><span>AI governance contract; your AI skills landed well</span></div></div>
+      <div class="stop rise" style="--d:.5s"><time>Oct 2026</time><div><b>A grocery retailer, via a staffing firm</b><span>AI governance contract; my AI skills landed well</span></div></div>
     </div>
   </div>
 </section>
@@ -675,9 +680,9 @@ h2{font-size:clamp(18px,5vw,26px)}
       <rect x="18" y="-12" width="20" height="34" rx="6" fill="#5fd0ff"/>
     </g>
   </svg>
-    <p class="pre rise">Your job hunt personality</p>
+    <p class="pre rise">My job hunt personality</p>
     <h2 class="rise" style="--d:.1s;font-size:clamp(40px,8vw,88px)">The Pipeline Builder</h2>
-    <p class="lead rise" style="--d:.25s">Most people refresh LinkedIn. You built a scout that reads every posting each weekday, an inbox monitor that files rejections before you open them, a funding radar for freshly raised startups, and a harness that grades the grader. 27 million tokens later, the system runs itself. The job market is the slow part.</p>
+    <p class="lead rise" style="--d:.25s">Most people refresh LinkedIn. I built a scout that reads every posting each weekday, an inbox monitor that files rejections before I open them, a funding radar for freshly raised startups, and a harness that grades the grader. 27 million tokens later, the system runs itself. The job market is the slow part.</p>
     <div class="chips rise" style="--d:.4s"><span class="chip">1 PM closer</span><span class="chip">Friday finisher</span><span class="chip">AI curious, 8% to 39%</span><span class="chip">Workday survivor</span><span class="chip">Weekends mostly off</span></div>
   </div>
 </section>
@@ -700,7 +705,7 @@ h2{font-size:clamp(18px,5vw,26px)}
       <div><b>Dept. store</b><span>top artist</span></div>
       <div><b>Product Mgmt</b><span>top genre</span></div>
       <div><b>5</b><span>callbacks</span></div>
-      <div><b>1,351</b><span>roles your robot scouted</span></div>
+      <div><b>1,351</b><span>roles my robot scouted</span></div>
     </div>
     <div class="row2 rise" style="--d:.4s">
       <button class="btn" type="button" id="copy">Copy my Wrapped</button>
@@ -715,11 +720,11 @@ h2{font-size:clamp(18px,5vw,26px)}
     <h2 class="rise">How these numbers were counted</h2>
     <ul class="rise" style="--d:.1s">
       <li>Everything covers calendar 2026 only, Jan 1 to Dec 1.</li>
-      <li>Your LinkedIn Job tracker, read page by page: 744 applications from 2026 (1,012 in all). LinkedIn only says "applied X months ago", so monthly totals are approximate, and a few December 2025 applications could sit in January or the other way round.</li>
-      <li>Your iCloud mail in the Mac Mail app (Inbox, Deleted Messages and Archive), plus the matcher's applied log and tracker applications that never sent an email. Of those, 159 applications from 2026 had no LinkedIn match, giving 903 in total, give or take a few dozen where company names differ. Most mail from February to August was deleted and is gone. LinkedIn's 50 "In Progress" jobs are not counted.</li>
+      <li>My LinkedIn Job tracker, read page by page: 744 applications from 2026 (1,012 in all). LinkedIn only says "applied X months ago", so monthly totals are approximate, and a few December 2025 applications could sit in January or the other way round.</li>
+      <li>My iCloud mail in the Mac Mail app (Inbox, Deleted Messages and Archive), plus the matcher's applied log and tracker applications that never sent an email. Of those, 159 applications from 2026 had no LinkedIn match, giving 903 in total, give or take a few dozen where company names differ. Most mail from February to August was deleted and is gone. LinkedIn's 50 "In Progress" jobs are not counted.</li>
       <li>Minutes, golden hour, weekdays, the streak and the biggest single day come from the 283 applications of 2026 with an exact email timestamp. Genres and locations come from the 744 LinkedIn titles of 2026.</li>
-      <li>Rejections are the 75 rejection emails from 2026 still in your mailbox, so deleted ones are missing. Callbacks are companies with real interview or scheduling threads this year. Your Job Application Tracker sheet supplied the "not moving forward" count.</li>
-      <li>Robot stats come from the daily matcher's seen list, applied log and agent-usage logs, the harness run folders, and your scheduled tasks.</li>
+      <li>Rejections are the 75 rejection emails from 2026 still in my mailbox, so deleted ones are missing. Callbacks are companies with real interview or scheduling threads this year. My Job Application Tracker sheet supplied the "not moving forward" count.</li>
+      <li>Robot stats come from the daily matcher's seen list, applied log and agent-usage logs, the harness run folders, and my scheduled tasks.</li>
     </ul>
     <div class="row2 rise" style="--d:.2s"><a class="btn lime" href="../">Back to the portfolio</a></div>
   </div>
@@ -812,18 +817,23 @@ alt($('#scores'), 'Roles by fit score out of 10: ' + scores.map((v, i) => `score
 
 /* fanfare rays */
 $('#rays').innerHTML = Array.from({length: 18}, (_, i) => `<path d="M0 0 L${(100*Math.cos((i*20-4)*Math.PI/180)).toFixed(1)} ${(100*Math.sin((i*20-4)*Math.PI/180)).toFixed(1)} L${(100*Math.cos((i*20+4)*Math.PI/180)).toFixed(1)} ${(100*Math.sin((i*20+4)*Math.PI/180)).toFixed(1)}Z" fill="${i%2?'#ffd43b':'#ffffff'}"/>`).join('');
-/* tape marquees: repeat the text until half of it is at least twice the tape width, so the -50% loop is seamless */
+/* tape marquees: the text repeats until half of it covers the tape twice, so the -50% loop is seamless.
+   A rebuild restarts the scroll, so a tape is only rebuilt when it is too short (first build, a wider
+   window), never on routine resizes such as a phone's address bar sliding in and out. */
 const tapeSpans = [...document.querySelectorAll('.tape span')];
-const tapes = () => tapeSpans.forEach(sp => {
-  const unit = sp.dataset.t + ' • ';
-  sp.textContent = unit;
-  const u = sp.offsetWidth;
-  if (!u) return;
-  let n = Math.ceil(Math.max(sp.parentElement.offsetWidth, innerWidth * 1.4) * 2 / u);
+const tapes = force => tapeSpans.forEach(sp => {
+  const w = sp.parentElement.offsetWidth;
+  if (!w) return;                                  /* hidden at this size: build it once it shows */
+  const have = +sp.dataset.n || 1, u = sp.offsetWidth / have;
+  let n = Math.ceil(Math.max(w, innerWidth * 1.4, (screen.width || 0) * 1.4) * 2 / u);
   if (n % 2) n++;
-  sp.textContent = unit.repeat(n);
+  if (!force && have > 1 && have >= n) return;     /* already long enough: leave it running */
+  sp.textContent = (sp.dataset.t + ' \u2022 ').repeat(n);
+  sp.dataset.n = n;
   sp.style.animationDuration = Math.round(n * u / 2 / 90) + 's';
 });
+/* build with the real font so its swap-in cannot jolt the text, then fade the lettering in */
+const tapesGo = () => { if (document.body.classList.contains('tapes-on')) return; tapes(true); document.body.classList.add('tapes-on'); };
 
 /* dots: one per application, drawn on one canvas so 900+ dots cost one element */
 {
@@ -1046,7 +1056,7 @@ addEventListener('resize', () => {
   nav = true; clearTimeout(navT); navT = setTimeout(settle, 300);
   deck.scrollTo({left: cur * deck.clientWidth, behavior: 'auto'});
   renderHL();
-  cancelAnimationFrame(rzT); rzT = requestAnimationFrame(tapes);
+  cancelAnimationFrame(rzT); rzT = requestAnimationFrame(() => tapes());
 });
 
 /* intro unwrap */
@@ -1074,8 +1084,7 @@ $('#replay').addEventListener('click', () => {
 
 setCur(0); enter(0);
 setPP();
-tapes();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(tapes);
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(tapesGo); setTimeout(tapesGo, 1500); } else tapesGo();
 requestAnimationFrame(tick);
 document.body.classList.add('js');
 } catch (err) {
