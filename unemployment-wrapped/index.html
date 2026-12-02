@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pyLwZh9QryibaHqUEhhvdwPWJkoaXDXJiIe/tx0CPwY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8NEw/IE7MUH7aiVK7cT3uWXs0pjb236V2k6TcpjF/Gc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit}
 .on .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both}
 @keyframes rise{from{opacity:0;transform:translateY(46px) rotate(-2deg)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
-.slide:not(.on) *,.slide:not(.on) *::before,.slide:not(.on) *::after{animation-play-state:paused!important}
+.slide:not(.on):not(.leaving) *,.slide:not(.on):not(.leaving) *::before,.slide:not(.on):not(.leaving) *::after{animation-play-state:paused!important}
 /* floating shapes */
 .blob{position:absolute;z-index:1;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
 .blob.c{border-radius:50%}.blob.sq{border-radius:28%}.blob.star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
@@ -77,6 +77,8 @@ button{font:inherit;color:inherit}
 .tape{position:absolute;z-index:1;left:-20%;width:140%;height:46px;overflow:hidden;display:flex;align-items:center;pointer-events:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .tape span{flex:none;display:block;white-space:pre;font:700 17px/1 Unbounded,sans-serif;animation:tape 40s linear infinite}
 .tape.rev span{animation-direction:reverse}
+.js:not(.tapes-on) .tape span{opacity:0}
+.tape span{transition:opacity .45s}
 .tape.low{bottom:9%}
 @media(max-width:700px),(max-height:760px){.tape.wide{display:none}.tape.low{bottom:-6px}}
 @keyframes tape{to{transform:translateX(-50%)}}
@@ -812,18 +814,23 @@ alt($('#scores'), 'Roles by fit score out of 10: ' + scores.map((v, i) => `score
 
 /* fanfare rays */
 $('#rays').innerHTML = Array.from({length: 18}, (_, i) => `<path d="M0 0 L${(100*Math.cos((i*20-4)*Math.PI/180)).toFixed(1)} ${(100*Math.sin((i*20-4)*Math.PI/180)).toFixed(1)} L${(100*Math.cos((i*20+4)*Math.PI/180)).toFixed(1)} ${(100*Math.sin((i*20+4)*Math.PI/180)).toFixed(1)}Z" fill="${i%2?'#ffd43b':'#ffffff'}"/>`).join('');
-/* tape marquees: repeat the text until half of it is at least twice the tape width, so the -50% loop is seamless */
+/* tape marquees: the text repeats until half of it covers the tape twice, so the -50% loop is seamless.
+   A rebuild restarts the scroll, so a tape is only rebuilt when it is too short (first build, a wider
+   window), never on routine resizes such as a phone's address bar sliding in and out. */
 const tapeSpans = [...document.querySelectorAll('.tape span')];
-const tapes = () => tapeSpans.forEach(sp => {
-  const unit = sp.dataset.t + ' • ';
-  sp.textContent = unit;
-  const u = sp.offsetWidth;
-  if (!u) return;
-  let n = Math.ceil(Math.max(sp.parentElement.offsetWidth, innerWidth * 1.4) * 2 / u);
+const tapes = force => tapeSpans.forEach(sp => {
+  const w = sp.parentElement.offsetWidth;
+  if (!w) return;                                  /* hidden at this size: build it once it shows */
+  const have = +sp.dataset.n || 1, u = sp.offsetWidth / have;
+  let n = Math.ceil(Math.max(w, innerWidth * 1.4, (screen.width || 0) * 1.4) * 2 / u);
   if (n % 2) n++;
-  sp.textContent = unit.repeat(n);
+  if (!force && have > 1 && have >= n) return;     /* already long enough: leave it running */
+  sp.textContent = (sp.dataset.t + ' \u2022 ').repeat(n);
+  sp.dataset.n = n;
   sp.style.animationDuration = Math.round(n * u / 2 / 90) + 's';
 });
+/* build with the real font so its swap-in cannot jolt the text, then fade the lettering in */
+const tapesGo = () => { if (document.body.classList.contains('tapes-on')) return; tapes(true); document.body.classList.add('tapes-on'); };
 
 /* dots: one per application, drawn on one canvas so 900+ dots cost one element */
 {
@@ -1046,7 +1053,7 @@ addEventListener('resize', () => {
   nav = true; clearTimeout(navT); navT = setTimeout(settle, 300);
   deck.scrollTo({left: cur * deck.clientWidth, behavior: 'auto'});
   renderHL();
-  cancelAnimationFrame(rzT); rzT = requestAnimationFrame(tapes);
+  cancelAnimationFrame(rzT); rzT = requestAnimationFrame(() => tapes());
 });
 
 /* intro unwrap */
@@ -1074,8 +1081,7 @@ $('#replay').addEventListener('click', () => {
 
 setCur(0); enter(0);
 setPP();
-tapes();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(tapes);
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(tapesGo); setTimeout(tapesGo, 1500); } else tapesGo();
 requestAnimationFrame(tick);
 document.body.classList.add('js');
 } catch (err) {
