@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- hardening -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tcHkxyR+N2yFUvuY95Sph/T74X01Z2z2v356GJddHCw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noai, noimageai">
+<!-- /hardening -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unemployment Wrapped, Connor Allen</title>
+<meta name="description" content="My 2026 job hunt as an animated year in review: 903 applications, a January sprint, a lot of silence, and the robot I built to help.">
+<link rel="canonical" href="https://popespice.github.io/portfolio/unemployment-wrapped/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#3b3cf2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Unemployment Wrapped, Connor Allen">
+<meta property="og:description" content="My 2026 job hunt, wrapped: 903 applications, one busy robot, and a lot of not moving forward.">
+<meta property="og:url" content="https://popespice.github.io/portfolio/unemployment-wrapped/">
+<meta property="og:image" content="https://popespice.github.io/portfolio/assets/wrapped.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Connor Allen">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a party-loud year-in-review for one person's job hunt, funny but true to the data
+   IDEA   a gift that has been wrapped in rejection tape: story cards you tap through, each a new colour
+   PICTURE one big drawn thing per card (gift box, paper planes, clock, chart, calendar, vinyl, robot)
+   COLOUR cobalt, tomato, acid lime, bubblegum, sun, sky, mint on deep ink; every card a flat field
+   TYPE   Unbounded 900 for numbers and titles, Inter for everything you read
+   LAYOUT full-screen cards in a native snap scroller, progress segments on top, controls at the bottom */
+:root{color-scheme:dark;--ink:#14102a;--night:#0b0918;--white:#fff;--cobalt:#3b3cf2;--tomato:#ff4b2b;--lime:#d5ff3f;--pink:#ff92d0;--sun:#ffd43b;--sky:#5fd0ff;--orange:#ff8a1f;--mint:#3ee8b5;--grey:#4a4560}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--white);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,.num,.disp{font-family:Unbounded,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,5.4vw,50px);font-weight:900;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;color:var(--ink)}
+.in{position:relative;z-index:2;height:100%;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;max-width:1080px;margin:0 auto;padding:76px max(5vw,20px) 104px;display:flex;flex-direction:column;justify-content:safe center;gap:18px}
+.in>*{flex-shrink:0}
+.lead{font-size:clamp(17px,2.2vw,21px);font-weight:600;max-width:36em}
+.small{font-size:14px;opacity:.82;max-width:44em}
+.huge{font-family:Unbounded,sans-serif;font-weight:900;font-size:clamp(66px,21vw,230px);line-height:.92;letter-spacing:-.04em;white-space:nowrap}
+.huge.long{font-size:clamp(52px,14vw,170px)}
+.pre{font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(20px,3.4vw,32px)}
+.dark{color:var(--white)}
+.s-cobalt{background:var(--cobalt)}.s-tomato{background:var(--tomato)}.s-lime{background:var(--lime)}.s-ink{background:var(--ink)}.s-pink{background:var(--pink)}.s-sun{background:var(--sun)}.s-orange{background:var(--orange)}.s-sky{background:var(--sky)}.s-mint{background:var(--mint)}.s-night{background:var(--night)}
+/* entrance motion, replayed every time a card becomes active */
+.js .slide:not(.on) .rise,.js .slide:not(.on) .pop{opacity:0}
+.on .rise{animation:rise .8s cubic-bezier(.2,.9,.25,1.15) var(--d,0s) both}
+.on .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both}
+@keyframes rise{from{opacity:0;transform:translateY(46px) rotate(-2deg)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-12deg)}to{opacity:1;transform:none}}
+.slide:not(.on) *{animation-play-state:paused!important}
+/* floating shapes */
+.blob{position:absolute;z-index:1;pointer-events:none;animation:float 9s ease-in-out infinite alternate}
+.blob.c{border-radius:50%}.blob.sq{border-radius:28%}.blob.star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+@keyframes float{from{transform:translate(0,0) rotate(0)}to{transform:translate(18px,-26px) rotate(40deg)}}
+.spin{animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* tape */
+.tape{position:absolute;z-index:1;left:-20%;width:140%;height:46px;overflow:hidden;display:flex;align-items:center;pointer-events:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.tape span{display:inline-block;white-space:nowrap;font:700 17px/1 Unbounded,sans-serif;animation:tape 16s linear infinite;padding-left:20px}
+.tape.rev span{animation-direction:reverse}
+.tape.low{bottom:9%}
+@media(max-width:700px),(max-height:760px){.tape.wide{display:none}.tape.low{bottom:-6px}}
+@keyframes tape{to{transform:translateX(-50%)}}
+/* chrome */
+.bars{position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;gap:4px}
+.seg{flex:1;height:18px;padding:7px 0;border:0;background:none;cursor:pointer}
+.seg i{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.95);width:0;box-shadow:inset 0 0 0 99px rgba(255,255,255,0)}
+.seg{position:relative}.seg::before{content:"";position:absolute;left:0;right:0;top:7px;height:4px;border-radius:4px;background:rgba(20,16,42,.28)}
+.seg i{position:relative}
+.ctl{position:fixed;z-index:20;bottom:max(14px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(11,9,24,.9)}
+.ctl button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.ctl button:hover{background:rgba(255,255,255,.14)}
+.ctl button:focus-visible,.seg:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.ctl .count{font:600 14px/1 Inter;color:#fff;min-width:56px;text-align:center;white-space:nowrap}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:800;font-size:16px;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}.btn:active{transform:scale(.97)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+/* confetti */
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.confetti i{position:absolute;top:-24px;width:10px;height:15px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),112vh) rotate(var(--r))}}
+/* 0 intro */
+.intro .in{align-items:flex-start}
+.intro h1{font-size:clamp(30px,7.4vw,96px);font-weight:900;color:var(--lime)}
+.intro .lead{max-width:30em}
+.intro h1 b{display:block;color:var(--white)}
+.giftwrap{position:absolute;z-index:1;right:max(5vw,20px);bottom:120px;width:min(26vw,330px);aspect-ratio:1}
+.gift{width:100%;height:100%;overflow:visible;animation:wobble 2.4s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotate(0)}10%{transform:rotate(-4deg)}20%{transform:rotate(3deg)}30%{transform:rotate(0)}}
+.lid{transform-origin:50% 100%;transform-box:fill-box;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.opened .lid{transform:translate(-30px,-120px) rotate(-28deg)}
+.opened .gift{animation:none}
+@media(max-width:1000px){.giftwrap{position:static;order:-1;width:clamp(100px,18vw,150px);align-self:flex-start;margin-bottom:-6px}}
+@media(max-width:700px){.intro .in{justify-content:flex-start;padding-top:72px}}
+/* 1 planes */
+.plane{position:absolute;z-index:1;width:70px;left:-90px;animation:fly var(--t,7s) linear var(--pd,0s) infinite;opacity:.9}
+@keyframes fly{0%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(60vw,-12vh) rotate(-16deg)}100%{transform:translate(125vw,-30vh) rotate(-4deg)}}
+/* 2 clock */
+.clock{position:absolute;z-index:1;right:max(2vw,8px);top:84px;width:min(26vw,250px);aspect-ratio:1}
+.hand{transform-origin:100px 100px;animation:spin 3s linear infinite}.hand.h{animation-duration:36s}
+@media(max-width:700px){.clock{position:static;width:84px;margin-bottom:-4px}}
+/* charts shared */
+.chart{display:grid;gap:10px}
+.cols{display:flex;align-items:flex-end;gap:clamp(3px,.8vw,8px);height:clamp(170px,32vh,300px);padding-top:28px}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.col i{display:block;width:100%;height:calc(var(--h)*100%);min-height:3px;border-radius:6px 6px 2px 2px;background:var(--c,var(--lime));transform-origin:bottom}
+.on .col i{animation:grow .9s cubic-bezier(.2,1.2,.3,1) var(--d,0s) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.col .v{position:absolute;bottom:calc(var(--h)*100% + 6px);font:700 14px/1 Unbounded;white-space:nowrap}
+.labels{display:flex;gap:clamp(3px,.8vw,8px)}.labels span{flex:1;text-align:center;font-size:13px;font-weight:600;opacity:.8}
+.eras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.era{border-radius:18px;padding:14px 14px 12px;color:var(--ink)}
+.era b{display:block;font:900 clamp(26px,4.4vw,40px)/1 Unbounded}
+.era span{font-size:14px;font-weight:700;display:block;margin-top:4px}
+.era small{font-size:13px;opacity:.8}
+@media(max-width:520px){.eras{gap:6px}.era{padding:10px 8px;border-radius:14px}.era b{font-size:22px}.era span{font-size:13px;line-height:1.2}.era small{display:block;line-height:1.2;margin-top:2px}}
+/* 4 quiz */
+.opts{display:grid;gap:12px;max-width:620px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:12px 20px;border-radius:18px;border:3px solid var(--ink);background:#ffd3ec;color:var(--ink);font-weight:800;font-size:17px;text-align:left;cursor:pointer;transition:transform .15s,background .2s}
+.opt:hover{transform:translateX(6px) rotate(-.6deg);background:#fff}
+.opt .n{font:900 20px/1 Unbounded;opacity:0;transition:opacity .3s}
+.answered .opt .n{opacity:1}
+.answered .opt{cursor:default}
+.opt.right{background:var(--lime);animation:pop .6s both}
+.opt.wrong{background:#f3b6d8;opacity:.75}
+.reveal{display:none;max-width:40em}
+.answered .reveal{display:block;animation:rise .7s both}
+/* 4 fanfare */
+.fanfare .burst{position:absolute;z-index:1;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;animation:spin 40s linear infinite;opacity:.38;pointer-events:none}
+.fan-t{font-size:clamp(48px,13vw,150px);color:var(--ink);text-shadow:6px 6px 0 var(--sun)}
+.on .fan-t{animation:rise .8s cubic-bezier(.2,.9,.25,1.15) var(--d,0s) both,bounce 1.6s ease-in-out 1.2s infinite}
+@keyframes bounce{0%,100%{transform:none}50%{transform:translateY(-8px) rotate(-1.5deg)}}
+.fan-y{font:900 clamp(30px,6vw,64px)/1 Unbounded,sans-serif;background:var(--ink);color:var(--lime);align-self:flex-start;padding:10px 22px 12px;border-radius:999px;transform:rotate(-3deg)}
+.fan-n{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fan-n b{font:900 clamp(40px,8vw,84px)/1 Unbounded,sans-serif;background:var(--sun);color:var(--ink);padding:6px 18px 10px;border-radius:22px;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.fan-n>span{font-weight:800;font-size:clamp(17px,2.2vw,21px)}
+/* lists with bars */
+.rank{display:grid;gap:10px;max-width:820px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.row .k{font:900 clamp(26px,4.5vw,44px)/1 Unbounded;width:1.4em}
+.row .nm{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:clamp(17px,2.3vw,22px)}
+.row .nm em{font-style:normal;font-family:Unbounded;white-space:nowrap}
+.row .cap{grid-column:2;font-size:14px;font-weight:600;opacity:.85;margin-top:-2px}
+.track{grid-column:2;height:12px;border-radius:9px;background:rgba(20,16,42,.15);overflow:hidden}
+.track i{display:block;height:100%;width:calc(var(--w)*100%);border-radius:9px;background:var(--ink);transform-origin:left}
+.on .track i{animation:wide 1s cubic-bezier(.2,1.1,.3,1) var(--d,0s) both}
+@keyframes wide{from{transform:scaleX(0)}}
+.dark .track{background:rgba(255,255,255,.14)}
+.hbars{display:grid;gap:8px;max-width:860px}
+.hb{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-weight:700;font-size:15px}
+.hb .bar{height:24px;border-radius:7px;background:rgba(255,255,255,.1);overflow:hidden}
+.hb .bar i{display:block;height:100%;width:calc(var(--w)*100%);background:var(--c,var(--sky));transform-origin:left;border-radius:7px}
+.on .hb .bar i{animation:wide 1s cubic-bezier(.2,1.1,.3,1) var(--d,0s) both}
+.hb b{font-family:Unbounded;text-align:right;white-space:nowrap}
+@media(max-width:520px){.hb{grid-template-columns:minmax(0,1fr) 3em;gap:2px 10px}.hb .bar{grid-column:1/-1;grid-row:2;height:16px}}
+/* genres tape */
+.mix{display:flex;height:clamp(64px,11vh,96px);border-radius:20px;overflow:hidden;border:4px solid var(--ink);max-width:900px}
+.mix i{width:calc(var(--w)*100%);background:var(--c);transform-origin:left;border-right:3px solid var(--ink)}
+.mix i:last-child{border-right:0}
+.on .mix i{animation:wide .8s cubic-bezier(.2,1.1,.3,1) var(--d,0s) both}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 18px;max-width:900px}
+.legend div{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.legend b{font:900 20px/1 Unbounded;min-width:3.3em;white-space:nowrap}
+.legend s{width:16px;height:16px;border-radius:5px;background:var(--c);flex:none;border:2px solid var(--ink)}
+.shift{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:20px;padding:14px 18px;max-width:900px}
+.shift .num{font-size:clamp(28px,5vw,44px);font-weight:900;color:var(--lime)}
+.arrow{width:46px;height:20px;flex:none}
+/* hours */
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-width:620px}
+.wk div{border-radius:14px;background:rgba(20,16,42,.12);padding:10px 4px;text-align:center;font-weight:800;font-size:14px}
+.wk b{display:block;font:900 clamp(18px,3vw,26px)/1.1 Unbounded}
+.wk .top{background:var(--ink);color:var(--sun)}
+/* calendar */
+.split{display:grid;gap:22px;align-items:center}
+@media(max-width:759px){.cal{max-width:520px}}
+.stack{display:grid;gap:14px}
+@media(min-width:760px){.split{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}}
+.cal{display:grid;grid-template-columns:auto repeat(11,minmax(0,1fr));gap:5px;max-width:760px}
+.cal .d{font-size:13px;font-weight:700;opacity:.7;padding-right:4px;align-self:center}
+.cal .wh{font-size:13px;font-weight:700;opacity:.75;text-align:center;white-space:nowrap}
+.cell{aspect-ratio:1;border-radius:6px;background:rgba(20,16,42,.1);position:relative;display:grid;place-items:center;font:700 13px/1 Inter}
+.cell.l1{background:#9ff3d6}.cell.l2{background:#1aa37a;color:#fff}.cell.l3{background:var(--ink);color:var(--lime)}
+.cell.st{box-shadow:0 0 0 3px var(--ink)}
+.on .cal.rise{animation:rise .8s cubic-bezier(.2,.9,.25,1.15) var(--d,0s) both,sweep 1.3s cubic-bezier(.3,.7,.3,1) calc(var(--d,0s) + .15s) both}
+@keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.cell.fut{background:transparent;box-shadow:inset 0 0 0 2px rgba(20,16,42,.12)}
+@media(max-width:480px){.cell{font-size:0;border-radius:4px}.cal{gap:3px}}
+/* silence */
+.dots{display:block;width:100%;max-width:960px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#3a3550}
+@media(min-width:900px){.dots{gap:4px}.dots i{width:10px;height:10px}}
+.dots i.r{background:var(--tomato)}.dots i.c{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.on .dots i{animation:pop .4s ease-out var(--d,0s) both}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:700;font-size:15px}
+.key span{display:flex;align-items:center;gap:8px}.key s{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;max-width:900px}
+.fact{border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.07);font-size:15px}
+.fact b{display:block;font:900 22px/1.15 Unbounded;color:var(--lime);margin-bottom:4px}
+/* vinyl */
+.vinyl{position:absolute;z-index:1;right:-6vw;top:50%;width:min(40vw,500px);aspect-ratio:1;margin-top:calc(min(40vw,500px)/-2);border-radius:50%;background:repeating-radial-gradient(circle,#15122a 0 3px,#221d3d 4px 6px);box-shadow:0 20px 60px rgba(0,0,0,.4);animation:spin 5s linear infinite}
+.vinyl::after{content:"";position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,var(--night) 0 7%,var(--lime) 8% 100%)}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.12) 14%,transparent 18% 60%,rgba(255,255,255,.08) 63%,transparent 67%)}
+.tracks{display:grid;gap:6px;max-width:640px;position:relative;z-index:2}
+.tr{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(11,9,24,.38)}
+.tr .k{font:900 20px/1 Unbounded;color:var(--lime)}
+.tr b{display:block;font-weight:800;font-size:17px}
+.tr small{font-size:13px;opacity:.75}
+.tr em{font:700 15px/1 Unbounded;font-style:normal;white-space:nowrap}
+.tr.one{background:var(--lime);color:var(--ink)}.tr.one .k{color:var(--ink)}
+.vinyl.mini{display:none;position:relative;right:auto;top:auto;margin:0;width:104px;flex:none}
+@media(max-width:1000px){.vinyl.big{display:none}.vinyl.mini{display:block}}
+@media(min-width:1001px){.tracks,.s-cobalt .lead{max-width:min(640px,58%)}}
+/* robot */
+.robot{position:absolute;z-index:1;right:max(2vw,8px);top:80px;width:min(20vw,200px)}
+.eye{animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.eye{transform-origin:center;transform-box:fill-box}
+.scan{animation:scan 2.2s ease-in-out infinite alternate}
+@keyframes scan{from{transform:translateY(-26px)}to{transform:translateY(26px)}}
+@media(max-width:1000px){.robot{position:static;width:76px;margin-bottom:-6px}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:900px}
+.tile{border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.07)}
+.tile b{display:block;font:900 clamp(22px,3.6vw,36px)/1.05 Unbounded;color:var(--lime);white-space:nowrap}
+.tile span{font-size:14px;font-weight:600;opacity:.88}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hist .cols{height:clamp(110px,18vh,170px)}
+/* callbacks */
+.line{display:grid;gap:10px;max-width:780px;position:relative;padding-left:22px}
+.line::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--ink)}
+.stop{position:relative;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;align-items:baseline}
+.stop::before{content:"";position:absolute;left:-22px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--pink);border:4px solid var(--ink)}
+.stop.live::before{background:var(--lime);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(213,255,63,.0),0 0 0 6px rgba(20,16,42,.35)}}
+.stop time{font:700 14px/1.3 Unbounded;white-space:nowrap}
+.stop b{font-weight:800;font-size:17px}
+.stop span{display:block;font-size:14px;font-weight:600;opacity:.82}
+@media(max-width:520px){.stop{grid-template-columns:1fr;gap:0}}
+/* persona */
+.badge{width:min(26vw,250px);aspect-ratio:1;position:absolute;right:max(2vw,8px);top:84px;z-index:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--lime);font-weight:800;font-size:15px}
+@media(max-width:700px){.badge{position:static;width:96px;margin-bottom:-6px}}
+/* outro */
+.player{background:var(--night);color:#fff;border-radius:24px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;max-width:560px;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.cover{width:84px;height:84px;border-radius:14px;background:conic-gradient(var(--lime),var(--pink),var(--sky),var(--sun),var(--lime));animation:spin 8s linear infinite}
+.player b{display:block;font-weight:800;font-size:17px}
+.player small{font-size:14px;opacity:.8}
+.prog{grid-column:1/-1;height:8px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden}
+.prog i{display:block;height:100%;width:62%;background:var(--lime);animation:load 3s ease-in-out infinite alternate}
+@keyframes load{from{width:38%}to{width:78%}}
+.card{background:var(--ink);color:#fff;border-radius:26px;padding:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 16px;max-width:900px}
+.card div{display:grid;gap:2px}
+.card b{font:900 clamp(20px,3.2vw,30px)/1.05 Unbounded;color:var(--lime);overflow-wrap:anywhere}
+.card span{font-size:13px;font-weight:600;opacity:.8}
+@media(max-width:640px){.card{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+/* method */
+.method ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:52em;font-size:15px}
+.method li{opacity:.9}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .slide:not(.on) .rise,.js .slide:not(.on) .pop{opacity:1}.plane{display:none}}
+</style>
+</head>
+<body>
+<div class="bars" id="bars" role="tablist" aria-label="Cards"></div>
+
+<main class="deck" id="deck">
+
+<!-- 0 intro -->
+<section class="slide s-cobalt intro dark" data-dur="9" data-fx="intro" aria-label="Intro">
+  <div class="tape wide" style="top:9%;transform:rotate(-4deg);background:var(--lime);color:var(--ink)"><span>Thank you for applying &bull; Thank you for applying &bull; Thank you for applying &bull; Thank you for applying &bull; Thank you for applying &bull; Thank you for applying &bull; Thank you for applying &bull; Thank you for applying &bull; </span></div>
+  <div class="tape rev low" style="transform:rotate(5deg);background:var(--pink);color:var(--ink)"><span>We will keep your resume on file &bull; We will keep your resume on file &bull; We will keep your resume on file &bull; We will keep your resume on file &bull; We will keep your resume on file &bull; We will keep your resume on file &bull; </span></div>
+  <div class="blob c" style="width:120px;height:120px;background:var(--sun);left:-80px;bottom:34%"></div>
+  <div class="blob star" style="width:70px;height:70px;background:var(--pink);right:-18px;top:16%;animation-duration:6s"></div>
+  <div class="in">
+  <div class="giftwrap" id="gift">
+    <svg class="gift" viewBox="0 0 200 200" aria-hidden="true">
+      <ellipse cx="100" cy="188" rx="78" ry="9" fill="rgba(0,0,0,.25)"/>
+      <rect x="28" y="84" width="144" height="102" rx="10" fill="#ff4b2b"/>
+      <rect x="28" y="84" width="40" height="102" fill="#e23b1c" opacity=".55"/>
+      <rect x="88" y="84" width="24" height="102" fill="#d5ff3f"/>
+      <g class="lid">
+        <rect x="18" y="62" width="164" height="30" rx="8" fill="#ff6a4d"/>
+        <rect x="18" y="62" width="164" height="8" rx="4" fill="#ffffff" opacity=".35"/>
+        <rect x="86" y="62" width="28" height="30" fill="#d5ff3f"/>
+        <path d="M100 62 C70 20 40 34 58 58 C66 66 86 64 100 62Z" fill="#d5ff3f"/>
+        <path d="M100 62 C130 20 160 34 142 58 C134 66 114 64 100 62Z" fill="#bde82a"/>
+        <circle cx="100" cy="60" r="9" fill="#ffd43b"/>
+      </g>
+      <text x="100" y="146" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="22" fill="#14102a">2026</text>
+    </svg>
+  </div>
+    <p class="pre rise" style="--d:.05s;color:var(--pink)">Connor's</p>
+    <h1 class="rise" style="--d:.15s"><b>Unemployment</b> Wrapped</h1>
+    <p class="lead rise" style="--d:.3s">335 days into 2026. 903 applications, one very busy robot, and a lot of "we've decided to move forward." Let's unwrap it.</p>
+    <div class="row2 rise" style="--d:.45s"><button class="btn lime" id="start" type="button">Unwrap it
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button></div>
+    <p class="small rise" style="--d:.55s">Tap the right side for the next card, the left side to go back, or hold to pause.</p>
+  </div>
+</section>
+
+<!-- 1 applications -->
+<section class="slide s-tomato" data-dur="8" aria-label="Applications">
+  <svg width="0" height="0" style="position:absolute"><symbol id="pl" viewBox="0 0 64 40"><path d="M2 20 L62 2 L40 38 L30 24Z" fill="#fff"/><path d="M30 24 L62 2 L24 30Z" fill="#d9d4ff"/><path d="M30 24 L24 30 L26 22Z" fill="#b9b2f0"/></symbol></svg>
+  <svg class="plane" viewBox="0 0 64 40" style="top:9%;--t:7s"><use href="#pl"/></svg>
+  <svg class="plane" viewBox="0 0 64 40" style="top:94%;--t:9s;--pd:2s;width:46px"><use href="#pl"/></svg>
+  <svg class="plane" viewBox="0 0 64 40" style="top:16%;--t:11s;--pd:4s;width:90px"><use href="#pl"/></svg>
+  <svg class="plane" viewBox="0 0 64 40" style="top:88%;--t:8s;--pd:5.5s;width:56px"><use href="#pl"/></svg>
+  <div class="blob sq" style="width:160px;height:160px;background:var(--sun);right:-50px;top:70px;animation-duration:7s"></div>
+  <div class="in">
+    <p class="pre rise">In 2026 you sent</p>
+    <div class="huge long rise" style="--d:.12s"><span data-count="903">903</span></div>
+    <p class="pre rise" style="--d:.24s">applications</p>
+    <p class="lead rise" style="--d:.4s">to 741 different companies, 744 of them through LinkedIn alone. Your first of the year went to a big bank at 10:08 AM on New Year's Day.</p>
+  </div>
+</section>
+
+<!-- 2 minutes -->
+<section class="slide s-lime" data-dur="9" aria-label="Minutes">
+
+  <div class="blob c" style="width:90px;height:90px;background:var(--pink);right:-40px;bottom:-30px"></div>
+  <div class="in">
+  <svg class="clock" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="104" r="92" fill="rgba(0,0,0,.12)"/>
+    <circle cx="100" cy="100" r="92" fill="#14102a"/>
+    <circle cx="100" cy="100" r="80" fill="#fff"/>
+    <g stroke="#14102a" stroke-width="5" stroke-linecap="round">
+      <line x1="100" y1="26" x2="100" y2="38"/><line x1="100" y1="162" x2="100" y2="174"/><line x1="26" y1="100" x2="38" y2="100"/><line x1="162" y1="100" x2="174" y2="100"/>
+    </g>
+    <line class="hand h" x1="100" y1="100" x2="100" y2="58" stroke="#14102a" stroke-width="9" stroke-linecap="round"/>
+    <line class="hand" x1="100" y1="100" x2="100" y2="36" stroke="#ff4b2b" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="100" cy="100" r="8" fill="#14102a"/>
+  </svg>
+    <p class="pre rise">You spent about</p>
+    <div class="huge long rise" style="--d:.12s"><span data-count="13750">13,750</span></div>
+    <p class="pre rise" style="--d:.24s">minutes applying</p>
+    <p class="lead rise" style="--d:.4s">That's about 229 hours, or 5.7 full work weeks of pasting your work history into little boxes.</p>
+    <p class="small rise" style="--d:.55s">How: your 283 timestamped confirmation emails from 2026 fall into 86 sittings (applications less than 75 minutes apart), and the sittings plus 15 minutes of warm-up each add up to 15.2 minutes per application. That rate, applied to all 903.</p>
+  </div>
+</section>
+
+<!-- 3 eras -->
+<section class="slide s-ink dark" data-dur="11" data-fx="eras" aria-label="Eras">
+  <div class="blob star" style="width:80px;height:80px;background:var(--pink);right:-24px;bottom:-20px"></div>
+  <div class="in">
+    <h2 class="rise">Your 2026 came in three eras, and it opened loudest</h2>
+    <div class="chart rise" style="--d:.15s">
+      <div class="cols" id="eras"></div>
+      <div class="labels" id="erasL"></div>
+    </div>
+    <div class="eras">
+      <div class="era pop" style="--d:.5s;background:var(--pink)"><b>298</b><span>The January Sprint</span><small>January 2026</small></div>
+      <div class="era pop" style="--d:.62s;background:#c9c3e6"><b>361</b><span>The Long Grind</span><small>Feb to Sep 2026</small></div>
+      <div class="era pop" style="--d:.74s;background:var(--lime)"><b>244</b><span>The Robot Era</span><small>Oct 2026 to now</small></div>
+    </div>
+    <p class="small rise" style="--d:.9s">January alone: 298 applications, a third of your year. Months come from LinkedIn's "applied X months ago" labels plus exact dates from your inbox, so a few may sit one month off.</p>
+  </div>
+</section>
+
+<!-- 4 biggest month -->
+<section class="slide s-pink fanfare" data-dur="9" data-fx="fanfare" aria-label="Biggest month">
+  <svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rays"></g></svg>
+  <div class="tape wide" style="bottom:3%;transform:rotate(3deg);background:var(--ink);color:var(--sun)"><span>Month of the year &bull; Month of the year &bull; Month of the year &bull; Month of the year &bull; Month of the year &bull; Month of the year &bull; Month of the year &bull; Month of the year &bull; Month of the year &bull; Month of the year &bull; </span></div>
+  <div class="blob star" style="width:90px;height:90px;background:var(--sun);right:-20px;bottom:120px;animation-duration:4s"></div>
+  <div class="blob c" style="width:150px;height:150px;background:var(--lime);left:-60px;bottom:-60px"></div>
+  <div class="blob star" style="width:60px;height:60px;background:var(--cobalt);right:-14px;top:14%;animation-duration:5s"></div>
+  <div class="in">
+    <p class="pre rise">And your biggest month was</p>
+    <div class="huge rise fan-t" style="--d:.15s">January</div>
+    <div class="fan-y pop" style="--d:.45s">2026</div>
+    <div class="fan-n pop" style="--d:.7s"><b><span data-count="298">298</span></b><span>applications in one month</span></div>
+    <p class="lead rise" style="--d:.9s">That's 13 or 14 every weekday, a third of your whole year, sent before most people had finished their New Year's resolutions.</p>
+    <p class="small rise" style="--d:1.05s">Your biggest single day came later: Tuesday, Oct 27, with 18, including six Wellfound applications in eleven minutes.</p>
+  </div>
+</section>
+
+<!-- 5 top companies -->
+<section class="slide s-sun" data-dur="12" aria-label="Top companies">
+  <div class="blob star" style="width:110px;height:110px;background:var(--tomato);right:-34px;bottom:-34px;animation-duration:7s"></div>
+  <div class="in">
+    <h2 class="rise">Your top artists: the companies you kept coming back to</h2>
+    <div class="rank">
+      <div class="row rise" style="--d:.15s"><span class="k">1</span><div class="nm">A department store chain <em>9 apps</em></div><div class="track"><i style="--w:1;--d:.3s"></i></div><p class="cap">Nine applications to one department store.</p></div>
+      <div class="row rise" style="--d:.27s"><span class="k">2</span><div class="nm">A staffing agency <em>7 apps</em></div><div class="track"><i style="--w:.778;--d:.42s"></i></div><p class="cap">A recruiter in your top two.</p></div>
+      <div class="row rise" style="--d:.39s"><span class="k">3</span><div class="nm">A delivery app <em>5 apps</em></div><div class="track"><i style="--w:.556;--d:.54s"></i></div><p class="cap">Five tries, and one reply saying they were no longer hiring for the role.</p></div>
+      <div class="row rise" style="--d:.51s"><span class="k">4</span><div class="nm">A monitoring company <em>4 apps</em></div><div class="track"><i style="--w:.444;--d:.66s"></i></div><p class="cap">Never gave you the time of day. Now permanently blocked in your matcher.</p></div>
+      <div class="row rise" style="--d:.63s"><span class="k">5</span><div class="nm">A fintech startup <em>4 apps</em></div><div class="track"><i style="--w:.444;--d:.78s"></i></div><p class="cap">Four tries, including your fastest no of the year. A music-streaming giant got three and still did not wrap you back.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 genres -->
+<section class="slide s-orange" data-dur="11" aria-label="Genres">
+  <div class="blob c" style="width:120px;height:120px;background:var(--pink);left:-50px;bottom:-50px"></div>
+  <div class="in">
+    <h2 class="rise">Your top genre was Product Management, with a growing AI habit</h2>
+    <div class="mix rise" style="--d:.15s" id="mix"></div>
+    <div class="legend rise" style="--d:.3s" id="legend"></div>
+    <div class="shift rise" style="--d:.5s">
+      <div><span class="num"><span data-count="8">8</span>%</span></div>
+      <svg class="arrow" viewBox="0 0 46 20" aria-hidden="true"><path d="M2 10h36M30 3l9 7-9 7" stroke="#d5ff3f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><span class="num"><span data-count="39">39</span>%</span></div>
+      <p style="flex:1 1 220px;font-weight:600;font-size:15px">of your role titles mentioned AI, agents or automation in January, versus fall 2026.</p>
+    </div>
+    <p class="small rise" style="--d:.6s">From the 744 role titles of 2026 in your LinkedIn Job tracker.</p>
+  </div>
+</section>
+
+<!-- 7 boards -->
+<section class="slide s-ink dark" data-dur="11" aria-label="Where you applied">
+  <div class="blob sq" style="width:100px;height:100px;background:var(--cobalt);right:-44px;bottom:-44px"></div>
+  <div class="in">
+    <h2 class="rise">Your top albums: where the applications went</h2>
+    <div class="hbars" id="boards"></div>
+    <div class="facts">
+      <div class="fact rise" style="--d:.7s"><b>63% New York City</b>466 of your 744 LinkedIn applications were NYC roles. 151 were remote and 77 were in New Jersey.</div>
+      <div class="fact rise" style="--d:.8s"><b>159 off LinkedIn</b>Straight to company sites and ATS portals. Ashby and Greenhouse led those with 67 between them.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 golden hour -->
+<section class="slide s-sky" data-dur="11" aria-label="Golden hour">
+  <div class="blob c" style="width:130px;height:130px;background:var(--sun);right:-56px;bottom:-56px;animation-duration:6s"></div>
+  <div class="in">
+    <h2 class="rise">Your golden hour was 1 PM. Lunch was for applying.</h2>
+    <div class="chart rise" style="--d:.12s">
+      <div class="cols" id="hours"></div>
+      <div class="labels" id="hoursL"></div>
+    </div>
+    <div class="wk rise" style="--d:.4s" id="week"></div>
+    <p class="lead rise" style="--d:.55s">From the 283 applications with an exact send time: Friday edged out Thursday as your power day, 61 to 60, and weekends got four in total. And the latest confirmed send: 10:54 PM on Nov 25, to a music-streaming company, the night before Thanksgiving.</p>
+  </div>
+</section>
+
+<!-- 9 streak -->
+<section class="slide s-mint" data-dur="10" aria-label="Streak">
+  <div class="blob star" style="width:90px;height:90px;background:var(--cobalt);right:-28px;bottom:-28px"></div>
+  <div class="in">
+    <div class="split">
+      <div class="stack">
+        <p class="pre rise">Longest streak you can prove</p>
+        <div class="huge rise" style="--d:.1s"><span data-count="13">13</span></div>
+        <p class="pre rise" style="--d:.2s">weekdays in a row</p>
+        <p class="lead rise" style="--d:.3s">From Oct 15 to Nov 2 you applied every single weekday, and still sent four over the weekend in the middle. LinkedIn only keeps months, so this is the longest run your inbox can date to the day. Outlined squares are the streak.</p>
+      </div>
+      <div class="cal rise" style="--d:.4s" id="cal"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 silence -->
+<section class="slide s-night dark" data-dur="13" data-fx="dots" aria-label="Replies">
+  <div class="tape wide" style="bottom:7%;transform:rotate(-3deg);background:var(--tomato);color:#fff"><span>Not moving forward &bull; Not moving forward &bull; Not moving forward &bull; Not moving forward &bull; Not moving forward &bull; Not moving forward &bull; Not moving forward &bull; Not moving forward &bull; Not moving forward &bull; Not moving forward &bull; </span></div>
+  <div class="in">
+    <h2 class="rise">Mostly, nobody wrote back</h2>
+    <canvas class="dots rise" style="--d:.1s" id="dots" role="img" aria-label="903 dots, one per application: 5 callbacks, 75 rejections, the rest silent"></canvas>
+    <div class="key rise" style="--d:.3s">
+      <span><s style="--c:var(--lime)"></s>5 companies called you</span>
+      <span><s style="--c:var(--tomato)"></s>75 rejection emails</span>
+      <span><s style="--c:#3a3550"></s>about 823 heard nothing we can find</span>
+    </div>
+    <div class="facts">
+      <div class="fact rise" style="--d:.5s"><b>3 hours, 7 minutes</b>Your fastest no. A fintech startup, Nov 9: applied at 9:28 AM, rejected at 12:35 PM.</div>
+      <div class="fact rise" style="--d:.6s"><b>About two months</b>How long a media startup took to say no after your final interview.</div>
+      <div class="fact rise" style="--d:.7s"><b>16 views</b>LinkedIn said an application was viewed 16 times. Usually that was the whole story.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 top tracks -->
+<section class="slide s-cobalt dark" data-dur="12" aria-label="Top tracks">
+  <div class="vinyl big" aria-hidden="true"></div>
+
+  <div class="in">
+    <div class="vinyl mini" aria-hidden="true"></div>
+    <h2 class="rise">Your top tracks of 2026, by plays in your inbox</h2>
+    <div class="tracks">
+      <div class="tr one rise" style="--d:.1s"><span class="k">1</span><div><b>Thank You for Applying!</b><small>Every ATS ever</small></div><em>160 plays</em></div>
+      <div class="tr rise" style="--d:.2s"><span class="k">2</span><div><b>Connor, Your Application Was Sent</b><small>LinkedIn</small></div><em>97</em></div>
+      <div class="tr rise" style="--d:.3s"><span class="k">3</span><div><b>An Update on Your Application</b><small>Hiring Team (never good news)</small></div><em>28</em></div>
+      <div class="tr rise" style="--d:.4s"><span class="k">4</span><div><b>Not Moving Forward</b><small>Your tracker's most-written phrase</small></div><em>26</em></div>
+      <div class="tr rise" style="--d:.5s"><span class="k">5</span><div><b>Your Application Was Viewed</b><small>LinkedIn</small></div><em>16</em></div>
+    </div>
+    <p class="lead rise" style="--d:.65s">Top podcast: LinkedIn Job Alerts, 475 episodes. Wellfound's digest came in second with 86.</p>
+  </div>
+</section>
+
+<!-- 12 robot -->
+<section class="slide s-ink dark" data-dur="14" aria-label="The robot">
+
+  <div class="in">
+  <svg class="robot" viewBox="0 0 120 130" aria-hidden="true">
+    <line x1="60" y1="6" x2="60" y2="22" stroke="#d5ff3f" stroke-width="5"/>
+    <circle cx="60" cy="8" r="7" fill="#ff92d0"/>
+    <rect x="10" y="22" width="100" height="78" rx="22" fill="#3b3cf2"/>
+    <rect x="10" y="22" width="100" height="16" rx="8" fill="#fff" opacity=".18"/>
+    <rect x="22" y="40" width="76" height="44" rx="14" fill="#0b0918"/>
+    <clipPath id="vis"><rect x="22" y="40" width="76" height="44" rx="14"/></clipPath>
+    <g clip-path="url(#vis)"><rect class="scan" x="22" y="58" width="76" height="6" fill="#d5ff3f" opacity=".35"/></g>
+    <circle class="eye" cx="45" cy="62" r="8" fill="#d5ff3f"/><circle class="eye" cx="75" cy="62" r="8" fill="#d5ff3f"/>
+    <rect x="34" y="104" width="52" height="20" rx="8" fill="#ff4b2b"/>
+    <rect x="0" y="50" width="10" height="26" rx="5" fill="#ffd43b"/><rect x="110" y="50" width="10" height="26" rx="5" fill="#ffd43b"/>
+  </svg>
+    <h2 class="rise" style="max-width:15em">Then you built a robot to job hunt with you</h2>
+    <div class="tiles">
+      <div class="tile pop" style="--d:.15s"><b data-count="1351">1,351</b><span>roles scouted since June 4</span></div>
+      <div class="tile pop" style="--d:.22s"><b data-count="697">697</b><span>AI deep-dives on single roles</span></div>
+      <div class="tile pop" style="--d:.29s"><b data-count="27.1" data-dec="1">27.1</b><span>million tokens of job posts read</span></div>
+      <div class="tile pop" style="--d:.36s"><b data-count="234">234</b><span>scheduled runs: inbox, matcher, funding sweeps</span></div>
+      <div class="tile pop" style="--d:.43s"><b data-count="100">100</b><span>of its picks you swiped left on</span></div>
+      <div class="tile pop" style="--d:.5s"><b data-count="32">32</b><span>applications straight off its shortlist</span></div>
+    </div>
+    <div class="chart hist rise" style="--d:.55s">
+      <div class="cols" id="scores"></div>
+      <div class="labels" id="scoresL"></div>
+    </div>
+    <p class="small rise" style="--d:.7s">Fit scores out of 10. 281 roles got a 1: your robot has standards. Nine got a perfect 10, including an AI enablement role at a creator platform and a people AI operations role at a voice AI company. Agent figures cover the 9 run days with full logs since Nov 11, so they are a floor.</p>
+  </div>
+</section>
+
+<!-- 13 callbacks -->
+<section class="slide s-pink" data-dur="13" aria-label="Callbacks">
+  <div class="blob c" style="width:110px;height:110px;background:var(--lime);right:-40px;bottom:-40px"></div>
+  <div class="in">
+    <h2 class="rise">The five who picked up the phone</h2>
+    <div class="line">
+      <div class="stop rise" style="--d:.18s"><time>Jan 2026</time><div><b>An AI design startup</b><span>Customer Success Manager interview</span></div></div>
+      <div class="stop rise" style="--d:.26s"><time>Mar to May</time><div><b>An ad agency</b><span>Product Owner, a thank-you thread that ran for two months</span></div></div>
+      <div class="stop rise" style="--d:.34s"><time>Aug 2026</time><div><b>A media startup</b><span>Product Manager, all the way to the final interview</span></div></div>
+      <div class="stop rise" style="--d:.42s"><time>Sep 2026</time><div><b>A global ad holding company</b><span>Senior Analyst, Product, final round</span></div></div>
+      <div class="stop rise" style="--d:.5s"><time>Oct 2026</time><div><b>A grocery retailer, via a staffing firm</b><span>AI governance contract; your AI skills landed well</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 persona -->
+<section class="slide s-lime" data-dur="11" aria-label="Personality">
+
+  <div class="in">
+  <svg class="badge spin" viewBox="0 0 200 200" aria-hidden="true">
+    <path id="ring" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" fill="none"/>
+    <circle cx="100" cy="100" r="96" fill="#14102a"/>
+    <text font-family="Unbounded" font-weight="700" font-size="15" fill="#d5ff3f" letter-spacing="1"><textPath href="#ring" textLength="452" lengthAdjust="spacingAndGlyphs">pipeline builder &#8226; pipeline builder &#8226; pipeline builder &#8226;</textPath></text>
+    <g transform="translate(100 100)">
+      <rect x="-34" y="-22" width="20" height="44" rx="6" fill="#ff92d0"/>
+      <rect x="-8" y="-34" width="20" height="56" rx="6" fill="#ffd43b"/>
+      <rect x="18" y="-12" width="20" height="34" rx="6" fill="#5fd0ff"/>
+    </g>
+  </svg>
+    <p class="pre rise">Your job hunt personality</p>
+    <h2 class="rise" style="--d:.1s;font-size:clamp(40px,8vw,88px)">The Pipeline Builder</h2>
+    <p class="lead rise" style="--d:.25s">Most people refresh LinkedIn. You built a scout that reads every posting each weekday, an inbox monitor that files rejections before you open them, a funding radar for freshly raised startups, and a harness that grades the grader. 27 million tokens later, the system runs itself. The job market is the slow part.</p>
+    <div class="chips rise" style="--d:.4s"><span class="chip">1 PM closer</span><span class="chip">Friday finisher</span><span class="chip">AI curious, 8% to 39%</span><span class="chip">Workday survivor</span><span class="chip">Weekends mostly off</span></div>
+  </div>
+</section>
+
+<!-- 15 outro -->
+<section class="slide s-tomato" data-dur="12" data-fx="outro" aria-label="Wrap-up">
+  <div class="tape rev wide" style="bottom:7%;transform:rotate(3deg);background:var(--sun);color:var(--ink)"><span>Still applying &bull; Still applying &bull; Still applying &bull; Still applying &bull; Still applying &bull; Still applying &bull; Still applying &bull; Still applying &bull; Still applying &bull; Still applying &bull; </span></div>
+  <div class="in">
+    <div class="player rise">
+      <div class="cover" aria-hidden="true"></div>
+      <div><small>Now playing</small><b>Next round loading</b></div>
+      <div class="prog"><i></i></div>
+    </div>
+    <h2 class="rise" style="--d:.12s">903 applications in 2026. It only takes one yes.</h2>
+    <div class="card pop" style="--d:.25s" id="sumcard">
+      <div><b>903</b><span>applications</span></div>
+      <div><b>13,750</b><span>minutes applying</span></div>
+      <div><b>1 PM</b><span>golden hour</span></div>
+      <div><b>13</b><span>weekday streak</span></div>
+      <div><b>Dept. store</b><span>top artist</span></div>
+      <div><b>Product Mgmt</b><span>top genre</span></div>
+      <div><b>5</b><span>callbacks</span></div>
+      <div><b>1,351</b><span>roles your robot scouted</span></div>
+    </div>
+    <div class="row2 rise" style="--d:.4s">
+      <button class="btn" type="button" id="copy">Copy my Wrapped</button>
+      <button class="btn lime" type="button" id="replay">Play it again</button>
+    </div>
+  </div>
+</section>
+
+<!-- 16 method -->
+<section class="slide s-ink dark method" data-dur="30" aria-label="How this was counted">
+  <div class="in">
+    <h2 class="rise">How these numbers were counted</h2>
+    <ul class="rise" style="--d:.1s">
+      <li>Everything covers calendar 2026 only, Jan 1 to Dec 1.</li>
+      <li>Your LinkedIn Job tracker, read page by page: 744 applications from 2026 (1,012 in all). LinkedIn only says "applied X months ago", so monthly totals are approximate, and a few December 2025 applications could sit in January or the other way round.</li>
+      <li>Your iCloud mail in the Mac Mail app (Inbox, Deleted Messages and Archive), plus the matcher's applied log and tracker applications that never sent an email. Of those, 159 applications from 2026 had no LinkedIn match, giving 903 in total, give or take a few dozen where company names differ. Most mail from February to August was deleted and is gone. LinkedIn's 50 "In Progress" jobs are not counted.</li>
+      <li>Minutes, golden hour, weekdays, the streak and the biggest single day come from the 283 applications of 2026 with an exact email timestamp. Genres and locations come from the 744 LinkedIn titles of 2026.</li>
+      <li>Rejections are the 75 rejection emails from 2026 still in your mailbox, so deleted ones are missing. Callbacks are companies with real interview or scheduling threads this year. Your Job Application Tracker sheet supplied the "not moving forward" count.</li>
+      <li>Robot stats come from the daily matcher's seen list, applied log and agent-usage logs, the harness run folders, and your scheduled tasks.</li>
+    </ul>
+    <div class="row2 rise" style="--d:.2s"><a class="btn lime" href="../">Back to the portfolio</a></div>
+  </div>
+</section>
+
+</main>
+
+<nav class="ctl" aria-label="Player controls">
+  <button type="button" id="prev" aria-label="Previous card"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" id="pp" aria-label="Play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" id="ppi"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></button>
+  <span class="count" id="count">1 / 17</span>
+  <button type="button" id="next" aria-label="Next card"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</nav>
+
+<script>
+{
+document.body.classList.add('js');
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = (v, d) => v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+
+/* ---------- data (from the analysis) ---------- */
+const months = [['Jan',298,'2026'],['Feb',62],['Mar',12],['Apr',26],['May',32],['Jun',48],['Jul',102],['Aug',65],['Sep',14],['Oct',103],['Nov',136],['Dec',5]];
+const eraColor = i => i < 1 ? 'var(--pink)' : i < 9 ? '#c9c3e6' : 'var(--lime)';
+const boards = [['LinkedIn',744,'var(--sky)'],['Company career sites',48,'#c9c3e6'],['Ashby',37,'var(--lime)'],['Greenhouse',30,'var(--mint)'],['Indeed',10,'var(--pink)'],['Rippling',9,'var(--sun)'],['Lever',8,'var(--tomato)'],['Workday',6,'var(--orange)'],['Wellfound',4,'var(--pink)'],['Other portals and recruiters',7,'#c9c3e6']];
+const genres = [['Product Management',46.5,'#3b3cf2'],['Strategy & Ops',12.2,'#ffd43b'],['Customer success & wildcards',10.9,'#ffffff'],['Project & Program',10.5,'#ff92d0'],['AI Ops, Product Ops & Automation',9,'#d5ff3f'],['Forward Deployed',6.9,'#3ee8b5'],['Builder & Engineer-ish',4,'#5fd0ff']];
+const hours = [[8,3],[9,17],[10,28],[11,37],[12,22],[13,59],[14,30],[15,31],[16,15],[17,6],[18,4],[19,3],[20,11],[21,12],[22,2]];
+const week = [['Mon',51],['Tue',57],['Wed',50],['Thu',60],['Fri',61],['Sat',3],['Sun',1]];
+const scores = [281,154,238,167,312,61,50,22,17,9];
+const days = {'2026-09-22':1,'2026-09-23':3,'2026-09-24':3,'2026-09-25':3,'2026-09-29':1,'2026-09-30':1,'2026-10-01':2,'2026-10-05':3,'2026-10-06':2,'2026-10-13':1,'2026-10-15':2,'2026-10-16':2,'2026-10-19':7,'2026-10-20':2,'2026-10-21':4,'2026-10-22':5,'2026-10-23':12,'2026-10-24':3,'2026-10-25':1,'2026-10-26':10,'2026-10-27':18,'2026-10-28':12,'2026-10-29':8,'2026-10-30':9,'2026-11-02':7,'2026-11-04':2,'2026-11-05':9,'2026-11-06':14,'2026-11-09':14,'2026-11-10':17,'2026-11-11':16,'2026-11-12':9,'2026-11-13':5,'2026-11-17':3,'2026-11-18':10,'2026-11-19':9,'2026-11-20':6,'2026-11-23':1,'2026-11-24':6,'2026-11-25':3,'2026-11-27':5,'2026-12-01':5};
+
+/* ---------- render charts ---------- */
+const mMax = 298;
+$('#eras').innerHTML = months.map((m, i) => `<div class="col" style="--h:${m[1]/mMax};--c:${eraColor(i)};--d:${.2+i*.05}s">${(i===0||i===10)?`<span class="v">${m[1]}</span>`:''}<i></i></div>`).join('');
+$('#erasL').innerHTML = months.map(m => `<span>${m[0][0]}</span>`).join('');
+const bMax = boards[0][1];
+$('#boards').innerHTML = boards.map((b, i) => `<div class="hb rise" style="--d:${.1+i*.05}s"><span>${b[0]}</span><div class="bar"><i style="--w:${b[1]/bMax};--c:${b[2]};--d:${.25+i*.06}s"></i></div><b>${b[1].toLocaleString('en-US')}</b></div>`).join('');
+$('#mix').innerHTML = genres.map((g, i) => `<i style="--w:${g[1]/100};--c:${g[2]};--d:${.25+i*.08}s" title="${g[0]} ${g[1]}%"></i>`).join('');
+$('#legend').innerHTML = genres.map(g => `<div><s style="--c:${g[2]}"></s><b>${Math.round(g[1])}%</b><span>${g[0]}</span></div>`).join('');
+const hMax = 59;
+$('#hours').innerHTML = hours.map((h, i) => `<div class="col" style="--h:${h[1]/hMax};--c:${h[0]===13?'var(--tomato)':'var(--ink)'};--d:${.2+i*.04}s">${h[0]===13?'<span class="v">59</span>':''}<i></i></div>`).join('');
+const hl = h => h === 12 ? '12p' : h > 12 ? (h-12) + (h===13?'p':'') : h + (h===8?'a':'');
+$('#hoursL').innerHTML = hours.map((h, i) => `<span>${i % 2 === 1 || innerWidth > 600 ? hl(h[0]) : ''}</span>`).join('');
+$('#week').innerHTML = week.map(w => `<div class="${w[0]==='Fri'?'top':''}"><b>${w[1]}</b>${w[0]}</div>`).join('');
+const sMax = 312;
+$('#scores').innerHTML = scores.map((v, i) => `<div class="col" style="--h:${v/sMax};--c:${i===9?'var(--pink)':i>=6?'var(--lime)':'#5a5478'};--d:${.3+i*.05}s">${(i===0||i===9)?`<span class="v">${v}</span>`:''}<i></i></div>`).join('');
+$('#scoresL').innerHTML = scores.map((v, i) => `<span>${i+1}</span>`).join('');
+
+/* calendar: Sep 21 to Dec 6, 2026, weeks as columns */
+{
+  const start = new Date(2026, 8, 21), today = new Date(2026, 11, 1);
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const st0 = new Date(2026, 9, 15), st1 = new Date(2026, 10, 2);
+  const mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  let html = '<span></span>';
+  for (let w = 0; w < 11; w++) { const d = new Date(start); d.setDate(d.getDate() + w*7); html += `<span class="wh">${w%2===0 ? mon[d.getMonth()] + ' ' + d.getDate() : ''}</span>`; }
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((dn, r) => {
+    html += `<span class="d">${dn}</span>`;
+    for (let w = 0; w < 11; w++) {
+      const d = new Date(start); d.setDate(d.getDate() + w*7 + r);
+      const n = days[iso(d)] || 0;
+      const fut = d > today;
+      const lv = n === 0 ? '' : n < 4 ? 'l1' : n < 10 ? 'l2' : 'l3';
+      const streak = d >= st0 && d <= st1 && r < 5 ? ' st' : '';
+      html += `<span class="cell ${fut?'fut':lv}${streak}" style="--d:${.4+w*.06+r*.02}s" title="${iso(d)}: ${n}">${n||''}</span>`;
+    }
+  });
+  $('#cal').innerHTML = html;
+}
+
+/* fanfare rays */
+$('#rays').innerHTML = Array.from({length: 18}, (_, i) => `<path d="M0 0 L${(100*Math.cos((i*20-4)*Math.PI/180)).toFixed(1)} ${(100*Math.sin((i*20-4)*Math.PI/180)).toFixed(1)} L${(100*Math.cos((i*20+4)*Math.PI/180)).toFixed(1)} ${(100*Math.sin((i*20+4)*Math.PI/180)).toFixed(1)}Z" fill="${i%2?'#ffd43b':'#ffffff'}"/>`).join('');
+
+/* dots: one per application, drawn on one canvas so 900+ dots cost one element */
+{
+  const cv = $('#dots'), N = 903, NC = 5, NR = 75;
+  const col = i => i < NC ? '#d5ff3f' : i < NC + NR ? '#ff4b2b' : '#3a3550';
+  let raf = 0;
+  const geo = () => { const w = cv.clientWidth || 300, big = innerWidth >= 900, d = big ? 10 : 7, g = big ? 4 : 3, cols = Math.max(1, Math.floor((w + g) / (d + g))); return {w, d, g, cols, rows: Math.ceil(N / cols)}; };
+  const size = () => { const G = geo(), r = devicePixelRatio || 1, h = G.rows * (G.d + G.g); cv.style.height = h + 'px'; cv.width = Math.round(G.w * r); cv.height = Math.round(h * r); cv.getContext('2d').setTransform(r, 0, 0, r, 0, 0); return G; };
+  const draw = (G, from, to) => { const ctx = cv.getContext('2d'); for (let i = from; i < to; i++) { const x = (i % G.cols) * (G.d + G.g) + G.d / 2, y = Math.floor(i / G.cols) * (G.d + G.g) + G.d / 2; ctx.fillStyle = col(i); ctx.shadowBlur = i < NC ? 8 : 0; ctx.shadowColor = '#d5ff3f'; ctx.beginPath(); ctx.arc(x, y, G.d / 2, 0, 6.2832); ctx.fill(); } ctx.shadowBlur = 0; };
+  const full = () => { cancelAnimationFrame(raf); draw(size(), 0, N); };
+  window.__dotsPlay = () => {
+    cancelAnimationFrame(raf);
+    const G = size();
+    if (reduce) { draw(G, 0, N); return; }
+    const t0 = performance.now(), D = 1500; let done = 0;
+    const step = n => { const p = Math.max(0, Math.min(1, (n - t0 - 250) / D)), k = Math.floor(N * (1 - Math.pow(1 - p, 2))); if (k > done) { draw(G, done, k); done = k; } if (done < N) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  };
+  let lastW = 0;
+  const ro = new ResizeObserver(() => { if (cv.clientWidth !== lastW) { lastW = cv.clientWidth; full(); } });
+  ro.observe(cv);
+}
+
+/* ---------- deck engine ---------- */
+const deck = $('#deck');
+const slides = [...deck.querySelectorAll('.slide')];
+$('#bars').innerHTML = slides.map((s, i) => `<button class="seg" type="button" role="tab" aria-label="Card ${i+1}: ${s.getAttribute('aria-label')}" data-i="${i}"><i></i></button>`).join('');
+const segs = [...document.querySelectorAll('.seg')];
+let cur = -1, elapsed = 0, paused = true, held = false, lock = 0;
+const dur = i => (+slides[i].dataset.dur || 8) * 1000;
+const waiting = () => slides[cur].dataset.wait === '1' && !slides[cur].dataset.done;
+
+function counters(s) {
+  s.querySelectorAll('[data-count]').forEach(el => {
+    const end = +el.dataset.count, dec = +(el.dataset.dec || 0);
+    if (reduce) { el.textContent = fmt(end, dec); return; }
+    const t0 = performance.now(), D = 1500;
+    el.textContent = fmt(0, dec);
+    const f = n => {
+      const p = Math.min(1, (n - t0) / D), e = 1 - Math.pow(1 - p, 4);
+      if (p < 1 && s.classList.contains('on')) { el.textContent = fmt(end * e, dec); requestAnimationFrame(f); }
+      else el.textContent = fmt(end, dec);
+    };
+    requestAnimationFrame(f);
+  });
+}
+
+function confetti(host, n) {
+  if (reduce) return;
+  const cols = ['#d5ff3f','#ff92d0','#ffd43b','#5fd0ff','#ff4b2b','#ffffff','#3b3cf2','#3ee8b5'];
+  const box = document.createElement('div');
+  box.className = 'confetti';
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i');
+    p.style.left = (Math.random()*100) + '%';
+    p.style.background = cols[i % cols.length];
+    p.style.setProperty('--x', ((Math.random()*2-1)*140) + 'px');
+    p.style.setProperty('--r', (Math.random()*900-450) + 'deg');
+    p.style.animationDelay = (Math.random()*.5) + 's';
+    p.style.animationDuration = (1.8 + Math.random()*1.6) + 's';
+    if (i % 3 === 0) p.style.borderRadius = '50%';
+    if (i % 4 === 1) { p.style.width = '6px'; p.style.height = '20px'; }
+    box.appendChild(p);
+  }
+  host.appendChild(box);
+  setTimeout(() => box.remove(), 4000);
+}
+
+const fx = {
+  dots: () => window.__dotsPlay && window.__dotsPlay(),
+  fanfare: s => { setTimeout(() => { if (s.classList.contains('on')) confetti(s, 140); }, 700); setTimeout(() => { if (s.classList.contains('on')) confetti(s, 90); }, 2200); },
+  outro: s => setTimeout(() => { if (s.classList.contains('on')) confetti(s, 110); }, 500)
+};
+
+function activate(i) {
+  if (i === cur) return;
+  if (cur >= 0) slides[cur].classList.remove('on');
+  cur = i;
+  const s = slides[i];
+  void s.offsetWidth;
+  s.classList.add('on');
+  elapsed = 0;
+  segs.forEach((g, k) => { g.firstChild.style.width = k < i ? '100%' : '0%'; g.setAttribute('aria-selected', k === i); });
+  $('#count').textContent = `${i+1} / ${slides.length}`;
+  counters(s);
+  if (s.dataset.fx && fx[s.dataset.fx]) fx[s.dataset.fx](s);
+  if (i === slides.length - 1) { paused = true; setPP(); }
+}
+
+function go(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  lock = performance.now() + 750;
+  deck.scrollTo({left: i * deck.clientWidth, behavior: reduce ? 'auto' : 'smooth'});
+  activate(i);
+}
+
+const io = new IntersectionObserver(es => {
+  if (performance.now() < lock) return;
+  es.forEach(e => { if (e.isIntersecting) activate(slides.indexOf(e.target)); });
+}, {root: deck, threshold: .6});
+slides.forEach(s => io.observe(s));
+
+function setPP() {
+  $('#pp').setAttribute('aria-label', paused ? 'Play' : 'Pause');
+  $('#ppi').innerHTML = paused ? '<path d="M8 5l11 7-11 7z" fill="currentColor"/>' : '<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/>';
+}
+
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(100, now - last); last = now;
+  if (cur >= 0) {
+    if (!paused && !held && !waiting()) {
+      elapsed += dt;
+      if (elapsed >= dur(cur)) { if (cur < slides.length - 1) go(cur + 1); else { paused = true; setPP(); } }
+    }
+    segs[cur].firstChild.style.width = (waiting() ? 0 : Math.min(100, elapsed / dur(cur) * 100)) + '%';
+  }
+  requestAnimationFrame(tick);
+}
+
+/* input */
+$('#prev').addEventListener('click', () => go(cur - 1));
+$('#next').addEventListener('click', () => go(cur + 1));
+$('#pp').addEventListener('click', () => { paused = !paused; if (!paused && cur === slides.length - 1) go(0); setPP(); });
+$('#bars').addEventListener('click', e => { const b = e.target.closest('.seg'); if (b) go(+b.dataset.i); });
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); paused = !paused; setPP(); }
+});
+let downAt = 0;
+deck.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; downAt = performance.now(); held = true; });
+addEventListener('pointerup', () => { held = false; });
+addEventListener('pointercancel', () => { held = false; });
+deck.addEventListener('click', e => {
+  if (e.target.closest('button,a')) return;
+  if (performance.now() - downAt > 350) return;
+  if (getSelection().toString()) return;
+  e.clientX < innerWidth * .33 ? go(cur - 1) : go(cur + 1);
+});
+addEventListener('resize', () => { lock = performance.now() + 300; deck.scrollTo({left: cur * deck.clientWidth}); });
+
+/* intro unwrap */
+$('#start').addEventListener('click', () => {
+  $('#gift').classList.add('opened');
+  confetti(slides[0], 120);
+  paused = false; setPP();
+  setTimeout(() => go(1), reduce ? 0 : 1100);
+});
+
+/* outro buttons */
+const summary = 'My 2026 Unemployment Wrapped: about 903 applications to 741 companies, roughly 13,750 minutes of applying, golden hour 1 PM, top company a department store chain (9), top genre Product Management, 75 rejection emails, 5 companies that called back, and a job-hunting robot that scouted 1,351 roles. Still going.';
+$('#copy').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(summary); b.textContent = 'Copied'; }
+  catch (err) { b.textContent = 'Copy blocked here'; }
+  setTimeout(() => { b.textContent = 'Copy my Wrapped'; }, 2200);
+});
+$('#replay').addEventListener('click', () => { $('#gift').classList.remove('opened'); paused = false; setPP(); go(0); setTimeout(() => go(1), 1200); });
+
+activate(0);
+setPP();
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

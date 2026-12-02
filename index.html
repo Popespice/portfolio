@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P8+40tXkKkxj0YJRRkTU9GiWPlCrSwj8SIJlYQSxIMs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-W9IHmnSawrFPcp04xveclMP39O2YbFU0UX61X3sPozc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -134,6 +134,22 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .card:hover .thumb img { scale: 1.035; }
 .thumb.pl img { object-position: center; opacity: 0; transition: opacity .7s ease, scale .5s ease; }
 .thumb.pl img.on { opacity: 1; }
+.feature { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); margin: 0 0 14px; }
+.feature .thumb { aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
+.fpill { display: inline-block; margin-right: .55rem; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--red); padding: .12rem .5rem; border-radius: 999px; }
+.feature .c-body { justify-content: center; gap: .55rem; padding: 1.5rem 1.7rem; }
+.feature .c-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.feature .c-desc { font-size: 15.5px; max-width: 34rem; }
+.f-stats { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .2rem; font-size: 13.5px; color: var(--soft); }
+.f-stats span { display: flex; align-items: baseline; gap: .35rem; white-space: nowrap; }
+.f-stats b { font-family: var(--serif); font-size: 1.6rem; font-weight: 450; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums; }
+@media (max-width: 700px) {
+  .feature { grid-template-columns: minmax(0, 1fr); }
+  .feature .thumb { aspect-ratio: 16 / 9; min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .feature .c-body { padding: .95rem 1rem 1rem; }
+}
+.thumb.uw img { object-position: center; opacity: 0; transition: opacity .5s ease, scale .5s ease; }
+.thumb.uw img.on { opacity: 1; }
 .c-body { display: flex; flex-direction: column; gap: .35rem; padding: .85rem .95rem .9rem; }
 .c-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: 12.5px; color: var(--faint); }
 .c-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 450; line-height: 1.1; letter-spacing: -.015em; }
@@ -420,12 +436,22 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
   <section class="sec" id="board" aria-labelledby="h-board">
     <div class="wrap">
       <div class="sec-head">
-        <div><h2 id="h-board">Projects</h2><p>Six things I&rsquo;ve built to test my product judgment. Open any card for details and an interactive preview.</p></div>
+        <div><h2 id="h-board">Projects</h2><p>Seven things I&rsquo;ve built to test my product judgment. Open any card for details and an interactive preview.</p></div>
         <div class="seg" role="group" aria-label="View">
           <button type="button" data-view="board" aria-pressed="true"><svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="2" width="3" height="10" rx="1"/><rect x="5.5" y="2" width="3" height="7" rx="1"/><rect x="9.5" y="2" width="3" height="8.5" rx="1"/></svg>Board</button>
           <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3.5h10M2 7h10M2 10.5h10"/></svg>List</button>
         </div>
       </div>
+      <button class="card feature" type="button" data-p="wrapped" aria-haspopup="dialog">
+        <span class="thumb uw"><img class="on" src="assets/uw_00.webp" alt="" width="1100" height="619"><img src="assets/uw_01.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_04.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_10.webp" alt="" width="1100" height="619" loading="lazy"></span>
+        <span class="c-body">
+          <span class="c-top"><span class="kind"><span class="fpill">Featured</span>Data story</span><span class="pill green">Shipped</span></span>
+          <span class="c-title">Unemployment Wrapped</span>
+          <span class="c-desc">My 2026 job hunt told as an animated year in review, the way a music app wraps up your listening: seventeen cards on what I sent, when, to whom, and how rarely anyone wrote back.</span>
+          <span class="f-stats"><span><b>903</b>applications</span><span><b>13,750</b>minutes</span><span><b>1</b>very busy robot</span></span>
+          <span class="c-foot"><span class="tags"><span>Canvas</span><span>CSS motion</span><span>Claude agents</span></span><span class="metric"><b>Dec</b> 2026</span></span>
+        </span>
+      </button>
       <div class="kanban" id="kanban">
         <div class="col" data-col="progress">
           <div class="col-h"><i class="st half" aria-hidden="true"></i><span>In progress</span><span class="n">1</span></div>
@@ -513,6 +539,7 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
             <p>Product judgment, tested by building. Real systems with real users, prototyped with AI in the loop and decided on data.</p>
             <ul class="changes">
               <li><span class="tag b">Running</span><span>A job search agent that reads a few hundred postings every weekday and keeps my application tracker current</span></li>
+              <li><span class="tag g">Shipped</span><span>Unemployment Wrapped, my 2026 job hunt told as an animated year in review</span></li>
               <li><span class="tag g">Shipped</span><span>The River Overhead, an illustrated atlas of fall bird migration through the Northeast</span></li>
               <li><span class="tag g">Shipped</span><span>Painted Leaves, a field guide to fall color with watercolors painted in code</span></li>
               <li><span class="tag g">Released</span><span>Grackle v0.11.0, backed by about 1,700 tests and 28 architecture decision records</span></li>
@@ -1246,6 +1273,11 @@ const Kit = (() => {
 
   const OUT = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5h6.5V9M11.5 2.5 3 11"/></svg>';
   const P = {
+    wrapped: { name: 'Unemployment Wrapped', kind: 'Data story', demo: null, shot: ['assets/wrapped.webp', 'Unemployment Wrapped opening on a bright cobalt card with a gift box, under the title Unemployment Wrapped'],
+      desc: 'My 2026 job hunt, told the way a music app tells you about your year: seventeen animated cards on applications sent, minutes spent, the busiest month, the companies I kept coming back to, and how rarely anyone wrote back. The numbers come from my real data, pulled and reconciled with Claude and a few subagents, and company names are swapped for descriptions.',
+      props: [['Released', 'December 2026'], ['Type', 'Animated year in review'], ['Data', 'LinkedIn Job tracker, confirmation emails, my application tracker and the job agent\u2019s logs'], ['Stack', 'HTML, CSS motion, Canvas, Claude subagents']],
+      hl: ['Two data sources merged company by company: every card in my LinkedIn Job tracker plus the confirmation emails still in my inbox', 'A Sonnet subagent pulled the tracker, a Haiku subagent rebuilt the email list, and a second Haiku pass fact-checked every number before it shipped', 'Seventeen cards of motion design, with a single canvas drawing all 903 applications so the heaviest card stays smooth'],
+      links: [['Open Unemployment Wrapped', 'unemployment-wrapped/', 1]] },
     flyway: { name: 'The River Overhead', kind: 'Migration atlas', demo: 'flyway', shot: ['assets/flyway.webp', 'The River Overhead, opening on a watercolor of the Delaware Water Gap at dusk with migrating birds overhead'],
       desc: 'An illustrated atlas of fall bird migration along the Atlantic Flyway: who passes through the Northeast, what sets them moving, how they find the way, and when to look up. The landscapes are painted in code from elevation data, the 3D views run in WebGL, and it was built with Claude as a collaborator, from the research through a full adversarial review.',
       props: [['Released', 'October 2026'], ['Type', 'Interactive atlas'], ['Stack', 'Three.js, WebGL, Canvas, Python, OpenCV']],
@@ -1277,7 +1309,7 @@ const Kit = (() => {
       hl: ['Clock, weather and system readouts at a glance', 'Now playing, a focus timer and quick settings in one place', 'GitHub activity and a slot for the next calendar event'],
       links: [] },
   };
-  const ORDER = ['flyway', 'painted', 'grackle', 'lightshow', 'agent', 'dashboard'];
+  const ORDER = ['wrapped', 'flyway', 'painted', 'grackle', 'lightshow', 'agent', 'dashboard'];
 
   /* ---------- section tabs ---------- */
   const tabs = $$('.tabs a');
@@ -1315,6 +1347,12 @@ const Kit = (() => {
   const plCard = $('.card[data-p="painted"]');
   plCard.addEventListener('pointerenter', () => { if (Kit.reduce) return; clearInterval(plT); plT = setInterval(() => { plThumbs[plI].classList.remove('on'); plI = (plI + 1) % plThumbs.length; plThumbs[plI].classList.add('on'); }, 800); });
   plCard.addEventListener('pointerleave', () => { clearInterval(plT); });
+
+  /* Unemployment Wrapped card: flips through its story cards while you hover */
+  const uwThumbs = $$('.thumb.uw img'); let uwT = 0, uwI = 0;
+  const uwCard = $('.card[data-p="wrapped"]');
+  uwCard.addEventListener('pointerenter', () => { if (Kit.reduce) return; clearInterval(uwT); uwT = setInterval(() => { uwThumbs[uwI].classList.remove('on'); uwI = (uwI + 1) % uwThumbs.length; uwThumbs[uwI].classList.add('on'); }, 700); });
+  uwCard.addEventListener('pointerleave', () => { clearInterval(uwT); });
 
   /* The River Overhead card: birds head southwest across the painting while you hover */
   const flCard = $('.card[data-p="flyway"]');
@@ -1490,6 +1528,7 @@ const Kit = (() => {
   const go = id => () => { if (dlg.open) close(); document.getElementById(id).scrollIntoView({ behavior: Kit.reduce ? 'auto' : 'smooth', block: 'start' }); };
   const open = url => () => { location.href = url; };
   Kit.palette({ triggers: $$('[data-cmd]'), placeholder: 'Search projects, sections and actions', actions: [
+    { group: 'Projects', label: 'Unemployment Wrapped', hint: 'Data story', keys: 'job hunt year in review applications', run: () => openP('wrapped') },
     { group: 'Projects', label: 'The River Overhead', hint: 'Migration atlas', keys: 'birds flyway radar', run: () => openP('flyway') },
     { group: 'Projects', label: 'Painted Leaves', hint: 'Field guide', run: () => openP('painted') },
     { group: 'Projects', label: 'Grackle', hint: 'Code analysis', run: () => openP('grackle') },
@@ -1501,6 +1540,7 @@ const Kit = (() => {
     { group: 'Sections', label: 'Contact', hint: 'Draft an email', run: go('contact') },
     { group: 'Actions', label: 'Copy email address', hint: Kit.EMAIL, run: () => Kit.copyEmail($('[data-email]')) },
     { group: 'Actions', label: 'Switch to list view', hint: 'Projects', run: () => { go('board')(); $('.seg [data-view="list"]').click(); } },
+    { group: 'Actions', label: 'Open Unemployment Wrapped', hint: 'New page', run: open('unemployment-wrapped/') },
     { group: 'Actions', label: 'Open The River Overhead atlas', hint: 'New page', run: open('flyway/') },
     { group: 'Actions', label: 'Open the Painted Leaves field guide', hint: 'New page', run: open('painted-leaves/') },
     { group: 'Actions', label: 'See how the job search agent works', hint: 'New page', run: open('job-agent/') },
