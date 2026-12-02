@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oS/q3eT1L8hjbc7HOs25U7kzkMEBnNaFMeD2wm94xBo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TZ8BjB3WK1H5lLMAt3fabQ1au0l4Bg/eB/uVt06fX/k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -128,7 +128,6 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .card { position: relative; display: flex; flex-direction: column; width: 100%; padding: 0; text-align: left; border: 1px solid var(--line); border-radius: 11px; background: var(--card); cursor: pointer; overflow: hidden;
   box-shadow: 0 1px 2px rgba(60, 50, 30, .06); transition: box-shadow .2s ease, border-color .2s ease, translate .2s ease; will-change: transform; }
 .card:hover { border-color: var(--line-2); box-shadow: 0 10px 24px -14px rgba(60, 50, 30, .35); translate: 0 -2px; }
-.card.lifted { box-shadow: 0 26px 40px -18px rgba(60, 50, 30, .45), 0 0 0 1.5px var(--red); rotate: -1.6deg; scale: 1.025; z-index: 5; transition: rotate .25s ease, scale .25s ease, box-shadow .25s ease; }
 .thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #ddd5c4; overflow: hidden; border-bottom: 1px solid var(--line); }
 .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: scale .5s ease; }
 .card:hover .thumb img { scale: 1.035; }
@@ -159,8 +158,6 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .tags span { font-size: 11.5px; font-weight: 600; color: var(--soft); background: var(--paper); border: 1px solid var(--line); padding: .05rem .42rem; border-radius: 5px; }
 .metric { font-size: 12.5px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .metric b { color: var(--ink); font-weight: 700; }
-.fresh { position: absolute; top: 10px; left: 10px; z-index: 2; font-size: 11.5px; font-weight: 700; color: #fff; background: var(--red); padding: .12rem .5rem; border-radius: 999px; opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s ease; }
-.card.just .fresh { opacity: 1; transform: none; }
 .pill.flash { animation: pop .6s ease; }
 @keyframes pop { 30% { scale: 1.18; } }
 
@@ -179,7 +176,6 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .kanban.list .c-desc { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kanban.list .c-foot { order: 2; margin: 0; flex: none; }
 .kanban.list .c-foot .tags { display: none; }
-.kanban.list .fresh { display: none; }
 @media (max-width: 1000px) { .c-title { font-size: 1.32rem; } .c-body { padding: .75rem .8rem .8rem; } }
 @media (max-width: 700px) {
   .kanban { grid-template-columns: minmax(0, 1fr); }
@@ -191,9 +187,6 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 @media (max-width: 560px) { .kanban.list .thumb { width: 72px; } .kanban.list .c-foot { display: none; } .kanban.list .c-title { font-size: 1.15rem; } }
 
 /* the colleague's cursor */
-.ghost { position: absolute; left: 0; top: 0; z-index: 9; pointer-events: none; opacity: 0; will-change: transform; }
-.ghost svg { width: 22px; height: 22px; display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
-.ghost span { position: absolute; left: 16px; top: 18px; background: var(--red); color: #fff; font-size: 12px; font-weight: 650; padding: .14rem .5rem; border-radius: 4px 999px 999px 999px; white-space: nowrap; }
 
 /* changelog */
 .log { list-style: none; margin: 0; padding: 0; }
@@ -442,11 +435,11 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
           <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 3.5h10M2 7h10M2 10.5h10"/></svg>List</button>
         </div>
       </div>
-      <button class="card feature" type="button" data-p="wrapped" aria-haspopup="dialog" aria-label="Unemployment Wrapped, featured data story: my 2026 job hunt as an animated year in review. Open details">
+      <button class="card feature" type="button" data-p="wrapped" aria-haspopup="dialog" aria-label="Unemployment Wrapped 2026, featured data story: my 2026 job hunt as an animated year in review. Open details">
         <span class="thumb uw"><img class="on" src="assets/uw_00.webp" alt="" width="1100" height="619"><img src="assets/uw_01.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_04.webp" alt="" width="1100" height="619" loading="lazy"><img src="assets/uw_10.webp" alt="" width="1100" height="619" loading="lazy"></span>
         <span class="c-body">
           <span class="c-top"><span class="kind"><span class="fpill">Featured</span>Data story</span><span class="pill green">Shipped</span></span>
-          <span class="c-title">Unemployment Wrapped</span>
+          <span class="c-title">Unemployment Wrapped 2026</span>
           <span class="c-desc">My 2026 job hunt told as an animated year in review, the way a music app wraps up your listening: seventeen cards on what I sent, when, to whom, and how rarely anyone wrote back.</span>
           <span class="f-stats"><span><b>903</b>applications</span><span><b>13,750</b>minutes</span><span><b>1</b>very busy robot</span></span>
           <span class="c-foot"><span class="tags"><span>Canvas</span><span>CSS motion</span><span>Claude agents</span></span><span class="metric"><b>Dec</b> 2026</span></span>
@@ -471,7 +464,6 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
           <div class="col-h"><i class="st full" aria-hidden="true"></i><span>Shipped</span><span class="n">3</span></div>
           <div class="cards">
             <button class="card" type="button" data-p="flyway" aria-haspopup="dialog">
-              <span class="fresh" aria-hidden="true">Just shipped</span>
               <span class="thumb fl"><img src="assets/flyway_card.webp" alt="" width="1100" height="619"><canvas aria-hidden="true"></canvas></span>
               <span class="c-body">
                 <span class="c-top"><span class="kind">Migration atlas</span><span class="pill green" data-status>Shipped</span></span>
@@ -523,7 +515,6 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
             </button>
           </div>
         </div>
-        <div class="ghost" id="ghost" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M3 2 L18 10 L11 12 L8 19 Z" fill="#d2462a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Connor</span></div>
       </div>
     </div>
   </section>
@@ -1273,7 +1264,7 @@ const Kit = (() => {
 
   const OUT = '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2.5h6.5V9M11.5 2.5 3 11"/></svg>';
   const P = {
-    wrapped: { name: 'Unemployment Wrapped', kind: 'Data story', demo: null, shot: ['assets/wrapped.webp', 'Unemployment Wrapped opening on a bright cobalt card with a gift box, under the title Unemployment Wrapped'],
+    wrapped: { name: 'Unemployment Wrapped 2026', kind: 'Data story', demo: null, shot: ['assets/wrapped.webp', 'Unemployment Wrapped opening on a bright cobalt card with a gift box, under the title Unemployment Wrapped'],
       desc: 'My 2026 job hunt, told the way a music app tells you about your year: seventeen animated cards on applications sent, minutes spent, the busiest month, the companies I kept coming back to, and how rarely anyone wrote back. The numbers come from my real data, pulled and reconciled with Claude and a few subagents, and company names are swapped for descriptions.',
       props: [['Released', 'December 2026'], ['Type', 'Animated year in review'], ['Data', 'LinkedIn Job tracker, confirmation emails, my application tracker and the job agent\u2019s logs'], ['Stack', 'HTML, CSS motion, Canvas, Claude subagents']],
       hl: ['Two data sources merged company by company: every card in my LinkedIn Job tracker plus the confirmation emails still in my inbox', 'A Sonnet subagent pulled the tracker, a Haiku subagent rebuilt the email list, and a second Haiku pass fact-checked every number before it shipped', 'Seventeen cards of motion design, with a single canvas drawing all 903 applications so the heaviest card stays smooth'],
@@ -1362,60 +1353,6 @@ const Kit = (() => {
   const jaCard = $('.card[data-p="agent"]');
   Kit.jobThumb(jaCard.querySelector('canvas'), jaCard);
 
-  /* ---------- the move: a colleague's cursor ships the newest project ---------- */
-  const ghost = $('#ghost');
-  const shipCard = flCard, SHIP_NAME = 'The River Overhead';
-  let shipped = false;
-  const FRESH_UNTIL = Date.parse('2026-12-15');
-  function markShipped(flash) {
-    const pill = shipCard.querySelector('[data-status]');
-    pill.className = 'pill green' + (flash ? ' flash' : ''); pill.textContent = 'Shipped';
-    if (Date.now() < FRESH_UNTIL) shipCard.classList.add('just');
-    counts();
-  }
-  function stage() {
-    const pill = shipCard.querySelector('[data-status]');
-    pill.className = 'pill amber'; pill.textContent = 'In progress';
-    $('.col[data-col="progress"] .cards').prepend(shipCard); counts();
-  }
-  function shipNow() {
-    if (shipped) return; shipped = true;
-    $('.col[data-col="shipped"] .cards').prepend(shipCard); markShipped(false);
-  }
-  async function shipWithCursor() {
-    if (shipped) return; shipped = true;
-    const K = kanban.getBoundingClientRect();
-    const at = el => { const r = el.getBoundingClientRect(); return [r.left - K.left, r.top - K.top, r.width, r.height]; };
-    const [cx0, cy0, cw] = at(shipCard);
-    const start = [K.width * .62, K.height + 40], grab = [cx0 + cw * .55, cy0 + 70];
-    const move = (from, to, ms) => ghost.animate([{ transform: `translate(${from[0]}px, ${from[1]}px)` }, { transform: `translate(${to[0]}px, ${to[1]}px)` }], { duration: ms, easing: 'cubic-bezier(.45, 0, .2, 1)', fill: 'forwards' }).finished;
-    ghost.style.opacity = 1;
-    await move(start, grab, 950);
-    shipCard.classList.add('lifted');
-    await new Promise(r => setTimeout(r, 260));
-    const others = cards.filter(c => c !== shipCard);
-    const target = $('.col[data-col="shipped"] .cards');
-    const before = shipCard.getBoundingClientRect();
-    const otherFirst = new Map(others.map(el => [el, el.getBoundingClientRect()]));
-    target.prepend(shipCard); counts();
-    const after = shipCard.getBoundingClientRect();
-    const dx = before.left - after.left, dy = before.top - after.top;
-    others.forEach(el => { const a = otherFirst.get(el), b = el.getBoundingClientRect(); if (Math.abs(a.top - b.top) > .5 || Math.abs(a.left - b.left) > .5) el.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.2, .8, .2, 1)' }); });
-    const cardAnim = shipCard.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.45, 0, .2, 1)' });
-    const g2 = [grab[0] - dx, grab[1] - dy];
-    await Promise.all([move(grab, g2, 900), cardAnim.finished.catch(() => {})]);
-    shipCard.classList.remove('lifted'); markShipped(true);
-    const kr = kanban.getBoundingClientRect(); if (kr.bottom > 80 && kr.top < innerHeight - 80) Kit.toast(`Connor moved ${SHIP_NAME} to Shipped`);
-    await move(g2, [g2[0] + 70, g2[1] + 120], 700);
-    ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' });
-  }
-  const wide = matchMedia('(min-width: 701px)');
-  if (Kit.reduce || !wide.matches) shipNow();
-  else {
-    stage();
-    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(() => shipWithCursor(), 500); } }, { threshold: .4 });
-    io.observe(kanban);
-  }
 
   /* ---------- drawer ---------- */
   const dlg = $('#drawer');
@@ -1451,7 +1388,6 @@ const Kit = (() => {
   let opener = null;
   function openP(id) {
     if (!P[id]) return;
-    shipNow();
     fill(id);
     if (!dlg.open) { opener = document.activeElement; dlg.showModal(); $('#dClose').focus(); }
   }
@@ -1528,7 +1464,7 @@ const Kit = (() => {
   const go = id => () => { if (dlg.open) close(); document.getElementById(id).scrollIntoView({ behavior: Kit.reduce ? 'auto' : 'smooth', block: 'start' }); };
   const open = url => () => { location.href = url; };
   Kit.palette({ triggers: $$('[data-cmd]'), placeholder: 'Search projects, sections and actions', actions: [
-    { group: 'Projects', label: 'Unemployment Wrapped', hint: 'Data story', keys: 'job hunt year in review applications', run: () => openP('wrapped') },
+    { group: 'Projects', label: 'Unemployment Wrapped 2026', hint: 'Data story', keys: 'job hunt year in review applications', run: () => openP('wrapped') },
     { group: 'Projects', label: 'The River Overhead', hint: 'Migration atlas', keys: 'birds flyway radar', run: () => openP('flyway') },
     { group: 'Projects', label: 'Painted Leaves', hint: 'Field guide', run: () => openP('painted') },
     { group: 'Projects', label: 'Grackle', hint: 'Code analysis', run: () => openP('grackle') },
