@@ -95,7 +95,7 @@
 
   /* ---------- strings of lights, hung from a rule ---------- */
   // at: where the rule sits on the host. pad: canvas room above the rule. span: hook spacing. per: bulbs per swag.
-  const HEADER = { at: 'fixed', kind: 'bulb', span: 162, sag: 13, per: 3, sc: 1.14, hang: 84, tuck: 24, windK: 1 };
+  const HEADER = { at: 'fixed', kind: 'bulb', span: 162, sag: 13, per: 3, sc: 1.14, hang: 84, tuck: 50, windK: 1 };
   const SECTION = { at: 'top', kind: 'fairy', span: 230, sag: 9, gap: 21, pad: 8, h: 44, windK: 0 };
   const SECTION_ACCENT = { at: 'top', kind: 'bulb', span: 176, sag: 10, per: 3, sc: .8, pad: 8, h: 62, windK: .8 };
   const FOOTER = { at: 'top', kind: 'bulb', span: 160, sag: 10, per: 3, sc: .88, pad: 8, h: 64, windK: .9 };
@@ -109,7 +109,7 @@
       cv.className = 'fx-strand'; cv.setAttribute('aria-hidden', 'true');
       this.tk = 0;
       if (o.at === 'fixed') {
-        // the header string lives just behind the frosted header, so whatever is tucked up there glows through the glass
+        // the header string lives just behind the header, so it can draw up out of sight beneath it
         cv.classList.add('fx-top'); document.body.appendChild(cv);
       } else { cv.style.height = o.h + 'px'; cv.style.top = `${-o.pad - 1}px`; host.appendChild(cv); }
       this.ctx = cv.getContext('2d');
@@ -156,13 +156,18 @@
       if (!this.vis) return;
       const { ctx, o, W } = this, D = dark(), dpr = this.dpr, isBulb = o.kind === 'bulb', sc = o.sc || 1;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, this.h);
-      // past the top of the page the header string draws up under the eave, out of the way of the text
+      // the header string is all or nothing: hanging at the top of the page, and once you scroll it draws all the way
+      // up under the eave and fades out, so no half-hidden bulbs ever sit over the text. Back at the top it drops again.
       let lift = 0;
       if (o.tuck) {
         const goal = scrollY > 40 ? 1 : 0, prev = this.tk;
-        this.tk += (goal - this.tk) * Math.min(1, dt * (reduce ? 99 : 4.5));
+        this.tk += (goal - this.tk) * Math.min(1, dt * (reduce ? 99 : 5));
+        if (Math.abs(goal - this.tk) < .004) this.tk = goal;
         const dk = this.tk - prev; if (Math.abs(dk) > .002 && !reduce) for (const b of this.bulbs) b.w += dk * rand(-14, 14);
-        lift = ss(this.tk) * o.tuck; ctx.translate(0, -lift);
+        const k = ss(this.tk), op = (1 - k).toFixed(3);
+        if (this.cv.style.opacity !== op) this.cv.style.opacity = op;
+        if (this.tk === 1) return; // fully stowed: nothing to draw
+        lift = k * o.tuck; ctx.translate(0, -lift);
       }
       const r = this.cv.getBoundingClientRect(), near = isBulb && ptr.y > r.top - 6 && ptr.y < r.bottom + 6 && Math.abs(ptr.vx) > .4;
       const chase = ((T % 21) / 6.5) * (W + 600) - 300; // a soft wave of brightness runs along now and then
