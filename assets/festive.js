@@ -88,8 +88,9 @@
   function makeSprites() {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     if (S.dpr === dpr) return; S.dpr = dpr;
-    S.bulbs = BULBS.map(c => ({ on: bulbSprite(c, true, dpr), off: bulbSprite(c, false, dpr), gD: glowSprite(c, 38, .7, dpr), gL: glowSprite(c, 22, .5, dpr) }));
-    S.fairyD = glowSprite('#ffc56b', 14, .85, dpr); S.fairyL = glowSprite('#ffa630', 9, .7, dpr);
+    S.bulbs = BULBS.map(c => ({ on: bulbSprite(c, true, dpr), off: bulbSprite(c, false, dpr), gD: glowSprite(c, 38, .7, dpr), gL: glowSprite(c, 22, .5, dpr),
+      // the mini lights on the section rules: same colors, in the same order, just smaller
+      mD: glowSprite(c, 14, .9, dpr), mL: glowSprite(c, 9, .75, dpr), bead: mix(c, -.66), hot: mix(c, .5) }));
     S.flakeD = flakeSprite(false); S.flakeL = flakeSprite(true); S.crysD = crystalSprite(false); S.crysL = crystalSprite(true);
   }
 
@@ -146,7 +147,7 @@
         }
       } else {
         for (let x = rand(3, o.gap); x < W - 2; x += o.gap * rand(.8, 1.2)) {
-          this.bulbs.push({ x, y: wy(x) + .6, f: rand(.7, 2.2), p: rand(0, 6.283), sp: 0, ign: .3 + x / W * 1.3 + rand(0, .3), v: 0, warm: Math.random() < .82 });
+          this.bulbs.push({ x, y: wy(x) + .6, c: (this.c0 + this.bulbs.length) % BULBS.length, f: rand(.7, 2.2), p: rand(0, 6.283), sp: 0, ign: .3 + x / W * 1.3 + rand(0, .3), v: 0 });
         }
       }
       // keep ignition progress when only the width changed
@@ -202,18 +203,18 @@
         if (b.v < .02) continue;
         let G, gx, gy;
         if (isBulb) { G = D ? S.bulbs[b.c].gD : S.bulbs[b.c].gL; const L = GLASS * sc; gx = b.x + Math.sin(b.th) * L; gy = b.y + Math.cos(b.th) * L; }
-        else { G = D ? S.fairyD : S.fairyL; gx = b.x; gy = b.y + 1.5; }
+        else { G = D ? S.bulbs[b.c].mD : S.bulbs[b.c].mL; gx = b.x; gy = b.y + 1.5; }
         const R = G.R * (isBulb ? sc : 1);
         ctx.globalAlpha = Math.min(1, b.v * (D ? .95 : (isBulb ? .7 : .8)));
         ctx.drawImage(G, gx - R, gy - R, 2 * R, 2 * R);
       }
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-      // the wire: a twisted pair, dark green for the big bulbs, fine copper for the fairy lights
+      // the wire: a twisted pair of dark green for the big bulbs, a single fine strand of the same green for the mini lights
       if (isBulb) {
         ctx.lineWidth = 1.35; ctx.strokeStyle = D ? '#3a4a36' : '#2b3a29'; ctx.stroke(this.path);
         ctx.lineWidth = .6; ctx.strokeStyle = D ? 'rgba(150,175,140,.3)' : 'rgba(255,255,255,.28)'; ctx.stroke(this.twist);
       } else {
-        ctx.lineWidth = .8; ctx.strokeStyle = D ? 'rgba(178,140,86,.55)' : 'rgba(140,104,58,.55)'; ctx.stroke(this.path);
+        ctx.lineWidth = .85; ctx.strokeStyle = D ? 'rgba(74,94,70,.9)' : 'rgba(43,58,41,.75)'; ctx.stroke(this.path);
       }
       // little clips where the wire meets the rule
       ctx.fillStyle = D ? '#4a5745' : '#2b3a29';
@@ -230,9 +231,13 @@
       } else {
         for (const b of this.bulbs) {
           const y = b.y + 1.5;
-          ctx.globalAlpha = 1; ctx.fillStyle = D ? '#3b3226' : '#a8916a';
-          ctx.beginPath(); ctx.arc(b.x, y, 1.45, 0, 6.283); ctx.fill();
-          if (b.v > .02) { ctx.globalAlpha = Math.min(1, b.v); ctx.fillStyle = D ? (b.warm ? '#fff1c6' : '#ffd9a8') : (b.warm ? '#ffb43c' : '#ff9b3d'); ctx.beginPath(); ctx.arc(b.x, y, 1.3, 0, 6.283); ctx.fill(); }
+          const m = S.bulbs[b.c];
+          ctx.globalAlpha = 1; ctx.fillStyle = m.bead;
+          ctx.beginPath(); ctx.arc(b.x, y, 1.65, 0, 6.283); ctx.fill();
+          if (b.v > .02) {
+            ctx.globalAlpha = Math.min(1, b.v); ctx.fillStyle = BULBS[b.c]; ctx.beginPath(); ctx.arc(b.x, y, 1.5, 0, 6.283); ctx.fill();
+            ctx.fillStyle = m.hot; ctx.beginPath(); ctx.arc(b.x - .3, y - .3, .75, 0, 6.283); ctx.fill(); // a bright core, like a lit LED
+          }
         }
         ctx.globalAlpha = 1;
       }
@@ -413,7 +418,7 @@
   function hosts() {
     const out = [], bar = document.querySelector('.bar'), foot = document.querySelector('.foot');
     if (bar) out.push([bar, HEADER]);
-    // fairy lights on most section rules; the contact section gets a second string of bulbs as a finale
+    // mini lights on most section rules; the contact section gets a second string of bulbs as a finale
     document.querySelectorAll('main .sec').forEach(s => out.push([s, s.id === 'contact' ? SECTION_ACCENT : SECTION]));
     if (foot) out.push([foot, FOOTER]);
     return out;
