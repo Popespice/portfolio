@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TZ8BjB3WK1H5lLMAt3fabQ1au0l4Bg/eB/uVt06fX/k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P3jCIIuP9G6TE2nOABlIttzS+9ajbCc9dwLzZtvh9tU=' 'sha256-jMcUOmghM8Yt2UheFmpSMtjHZMv9LDxUaEpd/prsKoU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -21,6 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>(()=>{const d=document.documentElement,dec=new Date().getMonth()===11;let t=null,f=null;try{t=localStorage.getItem('ca-theme');f=localStorage.getItem('ca-festive')}catch(e){}if(t!=='light'&&t!=='dark'&&t!=='auto')t=dec?'dark':'auto';d.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;if(d.dataset.theme==='dark'){const m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#141311'}if(f==='1'||(f!=='0'&&dec))d.setAttribute('data-festive','')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
@@ -43,7 +44,27 @@
   --red: #d2462a; --red-soft: #fbe3dc;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --ui: "Funnel Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --ink-2: #2c2924; --ink-3: #3a362f; --ink-hover: #000; --thumb: #ddd5c4; --hint: #aaa293;
+  --shade: 60, 50, 30; --shade-2: 40, 30, 10;
   color-scheme: light;
+}
+/* Dark: the same paper and ink, after hours. Warm near-black rather than blue-grey, so the serif still reads as print */
+:root[data-theme="dark"] {
+  --paper: #141311;
+  --paper-2: #1c1a17;
+  --card: #201e1a;
+  --ink: #eee8dc;
+  --soft: #aba394;
+  --faint: #7f786c;
+  --line: #2b2823;
+  --line-2: #3a362f;
+  --green: #66c78e; --green-soft: #1a2b20;
+  --amber: #e3a752; --amber-soft: #2d2416;
+  --blue: #96a4ff; --blue-soft: #1f2238;
+  --red: #f2765c; --red-soft: #34201a;
+  --ink-2: #ddd6c9; --ink-3: #cfc8bb; --ink-hover: #fff; --thumb: #29261f; --hint: #6c665b;
+  --shade: 0, 0, 0; --shade-2: 0, 0, 0;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -53,7 +74,7 @@ a { color: inherit; }
 img { max-width: 100%; height: auto; display: block; }
 button, input, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-::selection { background: #1c1a16; color: var(--paper); }
+::selection { background: var(--ink); color: var(--paper); }
 kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--soft); background: var(--card); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; padding: 0 .35rem; line-height: 1.55; }
 .wrap { max-width: 76rem; margin: 0 auto; padding: 0 16px; }
 .av { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--ui); font-size: 11px; font-weight: 700; letter-spacing: .02em; flex: none; }
@@ -66,7 +87,7 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; height: 38px; padding: 0 1rem; border-radius: 9px; border: 1px solid var(--line-2); background: var(--card); font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
 .btn:hover { border-color: var(--ink); }
 .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.btn.primary:hover { background: #000; }
+.btn.primary:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
 .btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* top bar */
@@ -86,6 +107,57 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .cmdk:hover { color: var(--ink); border-color: var(--ink); }
 .cmdk svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 @media (max-width: 960px) { .tabs { display: none; } }
+
+/* appearance: one quiet button, a popover with the theme and the festive switch */
+.ap { position: relative; }
+.ap-btn { position: relative; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 9px; border: 1px solid var(--line-2); background: var(--card); color: var(--soft); cursor: pointer; }
+.ap-btn:hover, .ap-btn[aria-expanded="true"] { color: var(--ink); border-color: var(--ink); }
+.ap-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+.ap-btn .i-moon, :root[data-theme="dark"] .ap-btn .i-sun { display: none; }
+:root[data-theme="dark"] .ap-btn .i-moon { display: block; }
+.ap-dot { position: absolute; top: -4px; right: -4px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--paper); background: #ff4a3d; display: none; animation: ap-dot 4.8s linear infinite; }
+:root[data-festive] .ap-dot { display: block; }
+@keyframes ap-dot { 0%, 30% { background: #ff4a3d; box-shadow: 0 0 7px 1px rgba(255, 74, 61, .8); } 33%, 63% { background: #2fd27a; box-shadow: 0 0 7px 1px rgba(47, 210, 122, .8); } 66%, 96% { background: #ffb22e; box-shadow: 0 0 7px 1px rgba(255, 178, 46, .8); } 100% { background: #ff4a3d; } }
+.ap-pop { position: absolute; right: 0; top: calc(100% + 10px); z-index: 40; width: 292px; padding: .5rem; border: 1px solid var(--line-2); border-radius: 14px; background: var(--card); color: var(--ink);
+  box-shadow: 0 26px 50px -22px rgba(var(--shade-2), .5), 0 2px 6px rgba(var(--shade), .08); transform-origin: calc(100% - 17px) -10px; }
+.ap-pop.in { animation: ap-in .2s cubic-bezier(.2, .8, .2, 1); }
+@keyframes ap-in { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
+.ap-h { padding: .25rem .4rem .5rem; font-size: 12px; font-weight: 650; color: var(--faint); }
+.ap-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+.ap-seg button { justify-content: center; padding: 0 .3rem; }
+.ap-fest { display: flex; align-items: center; gap: .75rem; width: 100%; margin-top: .5rem; padding: .65rem .5rem .6rem; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: transparent; text-align: left; cursor: pointer; }
+.ap-fest:hover { background: var(--paper); }
+.ap-txt { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
+.ap-txt b { font-size: 14px; font-weight: 650; }
+.ap-txt small { font-size: 12.5px; color: var(--faint); }
+.ap-str { width: 44px; height: 24px; flex: none; overflow: visible; }
+.ap-str .w { fill: none; stroke: var(--soft); stroke-width: 1; }
+.ap-str rect { fill: var(--soft); }
+.ap-str .b { fill: var(--line-2); transition: fill .3s ease, filter .3s ease; }
+.ap-fest[aria-checked="true"] .b1 { fill: #ff4a3d; filter: drop-shadow(0 0 2.5px #ff4a3d); }
+.ap-fest[aria-checked="true"] .b2 { fill: #ffb22e; filter: drop-shadow(0 0 2.5px #ffb22e); transition-delay: .12s; }
+.ap-fest[aria-checked="true"] .b3 { fill: #2fd27a; filter: drop-shadow(0 0 2.5px #2fd27a); transition-delay: .24s; }
+.ap-sw { position: relative; width: 34px; height: 20px; flex: none; border-radius: 999px; background: var(--line-2); transition: background .2s ease; }
+.ap-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: translate .22s cubic-bezier(.3, .7, .3, 1.3); }
+.ap-fest[aria-checked="true"] .ap-sw { background: var(--red); }
+.ap-fest[aria-checked="true"] .ap-sw::after { translate: 14px 0; }
+@media (max-width: 560px) { .ap-btn { width: 36px; } .ap-pop { position: fixed; right: 16px; left: 16px; top: 66px; width: auto; transform-origin: calc(100% - 18px) -10px; } }
+
+/* festive: the rules become wires, snow falls in front, and a few small things dress up */
+:root[data-festive] .sec, :root[data-festive] .foot { position: relative; }
+:root[data-festive] .foot { padding-top: 3.4rem; }
+.fx-strand { position: absolute; left: 0; width: 100%; pointer-events: none; }
+.fx-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 19; pointer-events: none; }
+.fx-top { position: fixed; top: 0; left: 0; width: 100%; z-index: 18; pointer-events: none; }
+.fx-caps { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 4; pointer-events: none; transition: opacity .8s ease; }
+.fx-caps canvas { position: absolute; }
+.fx-caps.out { opacity: 0; }
+:root[data-festive] .ws .av { position: relative; }
+:root[data-festive] .ws .av::after { content: ""; position: absolute; left: 7px; top: -12px; width: 24px; height: 19px; rotate: 16deg; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 19'%3E%3Cpath d='M2.5 14.5C3 8 7 2.6 13 2.2c3.6-.2 6 2 7.3 5.6-1.4-1.2-3-1.6-4.4-1 1.2 2.2 1.8 5 1.6 7.7Z' fill='%23d2462a'/%3E%3Cpath d='M13 2.2c3.6-.2 6 2 7.3 5.6-1.4-1.2-3-1.6-4.4-1' fill='none' stroke='%23a3311c' stroke-width='.6' opacity='.6'/%3E%3Crect x='1' y='13' width='18' height='4.6' rx='2.3' fill='%23fbf7f0'/%3E%3Ccircle cx='20.6' cy='8.4' r='2.5' fill='%23fbf7f0'/%3E%3C/svg%3E") no-repeat center / contain;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .18)); }
+:root[data-festive] .bar .pill.green::before { animation: fx-led 2.4s ease-in-out infinite; }
+@keyframes fx-led { 50% { box-shadow: 0 0 6px 1.5px currentColor; } }
 @media (max-width: 560px) { .bar-r .pill { display: none; } .ws span.sub { display: none; } .cmdk span { display: none; } .cmdk kbd { display: none; } .cmdk { width: 36px; justify-content: center; padding: 0; } }
 
 /* hero */
@@ -109,7 +181,7 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .sec-head p { margin: .55rem 0 0; color: var(--soft); max-width: 36rem; }
 .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--paper-2); border: 1px solid var(--line); }
 .seg button { display: inline-flex; align-items: center; gap: .4rem; height: 30px; padding: 0 .8rem; border: 0; border-radius: 7px; background: transparent; font-size: 13.5px; font-weight: 600; color: var(--soft); cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(60, 50, 30, .12), 0 0 0 1px var(--line); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(var(--shade), .12), 0 0 0 1px var(--line); }
 .seg svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 
 /* board */
@@ -126,9 +198,9 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .col-h .col-note { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--faint); }
 .cards { display: flex; flex-direction: column; gap: 10px; min-height: 40px; }
 .card { position: relative; display: flex; flex-direction: column; width: 100%; padding: 0; text-align: left; border: 1px solid var(--line); border-radius: 11px; background: var(--card); cursor: pointer; overflow: hidden;
-  box-shadow: 0 1px 2px rgba(60, 50, 30, .06); transition: box-shadow .2s ease, border-color .2s ease, translate .2s ease; will-change: transform; }
-.card:hover { border-color: var(--line-2); box-shadow: 0 10px 24px -14px rgba(60, 50, 30, .35); translate: 0 -2px; }
-.thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: #ddd5c4; overflow: hidden; border-bottom: 1px solid var(--line); }
+  box-shadow: 0 1px 2px rgba(var(--shade), .06); transition: box-shadow .2s ease, border-color .2s ease, translate .2s ease; will-change: transform; }
+.card:hover { border-color: var(--line-2); box-shadow: 0 10px 24px -14px rgba(var(--shade), .35); translate: 0 -2px; }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--thumb); overflow: hidden; border-bottom: 1px solid var(--line); }
 .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: scale .5s ease; }
 .card:hover .thumb img { scale: 1.035; }
 .thumb.pl img { object-position: center; opacity: 0; transition: opacity .7s ease, scale .5s ease; }
@@ -197,7 +269,7 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .when .yr small { display: block; margin-top: .3rem; font-family: var(--ui); font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--faint); }
 .entry h3 { margin: 0; font-family: var(--serif); font-weight: 480; font-size: clamp(1.6rem, 2.8vw, 2.05rem); line-height: 1.08; letter-spacing: -.015em; }
 .entry .role { margin: .3rem 0 .9rem; color: var(--soft); font-size: 14.5px; }
-.entry > p:not(.role) { margin: 0 0 1rem; font-family: var(--serif); font-size: 1.16rem; line-height: 1.5; max-width: 40rem; color: #2c2924; }
+.entry > p:not(.role) { margin: 0 0 1rem; font-family: var(--serif); font-size: 1.16rem; line-height: 1.5; max-width: 40rem; color: var(--ink-2); }
 .changes { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; max-width: 44rem; }
 .changes li { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: .8rem; align-items: baseline; font-size: 15px; }
 .tag { justify-self: start; font-size: 12px; font-weight: 700; padding: .08rem .5rem; border-radius: 5px; }
@@ -232,13 +304,13 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .contact-l p { margin: 1.1rem 0 1.4rem; color: var(--soft); max-width: 28rem; }
 .mail { font-size: 1.15rem; font-weight: 650; text-decoration: none; border-bottom: 2px solid var(--ink); overflow-wrap: anywhere; }
 .reach { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
-.composer { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 50px -32px rgba(60, 50, 30, .45); overflow: hidden; }
+.composer { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 50px -32px rgba(var(--shade), .45); overflow: hidden; }
 .cp-head { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 650; }
 .cp-head .to { margin-left: auto; display: inline-flex; align-items: center; gap: .45rem; font-weight: 500; color: var(--soft); font-size: 13px; }
 .composer input, .composer textarea { display: block; width: 100%; border: 0; background: transparent; outline: none; padding: 0 1rem; }
 .composer input { font-family: var(--serif); font-size: 1.45rem; font-weight: 450; padding-top: 1rem; letter-spacing: -.01em; }
 .composer textarea { min-height: 7.5rem; resize: vertical; padding-top: .6rem; padding-bottom: .6rem; font-size: 15px; line-height: 1.55; }
-.composer ::placeholder { color: #aaa293; }
+.composer ::placeholder { color: var(--hint); }
 .cp-labels { display: flex; flex-wrap: wrap; gap: .4rem; padding: .2rem 1rem .9rem; }
 .cp-labels button { display: inline-flex; align-items: center; gap: .35rem; height: 28px; padding: 0 .6rem; border-radius: 999px; border: 1px dashed var(--line-2); background: transparent; font-size: 12.5px; font-weight: 600; color: var(--soft); cursor: pointer; }
 .cp-labels button::before { content: "+"; font-weight: 500; }
@@ -252,12 +324,12 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 
 /* drawer */
 .drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(620px, 100%); height: 100dvh; max-height: none; max-width: 100%; padding: 0; border: 0; border-left: 1px solid var(--line-2); background: var(--card); color: var(--ink);
-  box-shadow: -40px 0 80px -40px rgba(40, 30, 10, .4); overflow: hidden; }
+  box-shadow: -40px 0 80px -40px rgba(var(--shade-2), .4); overflow: hidden; }
 .drawer[open] { display: flex; flex-direction: column; animation: slidein .34s cubic-bezier(.2, .8, .2, 1); }
 .drawer.closing { animation: slideout .22s ease-in forwards; }
 @keyframes slidein { from { transform: translateX(40px); opacity: 0; } }
 @keyframes slideout { to { transform: translateX(40px); opacity: 0; } }
-.drawer::backdrop { background: rgba(40, 32, 18, .28); }
+.drawer::backdrop { background: rgba(var(--shade-2), .28); }
 .d-head { display: flex; align-items: center; gap: .6rem; padding: 0 1rem 0 1.4rem; height: 58px; border-bottom: 1px solid var(--line); flex: none; }
 .d-crumb { font-size: 13.5px; color: var(--faint); display: flex; gap: .5rem; align-items: center; min-width: 0; }
 .d-crumb b { color: var(--ink); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -271,7 +343,7 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .d-body h2 { margin: .5rem 0 1.1rem; font-family: var(--serif); font-size: clamp(2.1rem, 5vw, 2.9rem); font-weight: 420; line-height: 1; letter-spacing: -.022em; }
 .d-tabs { margin-bottom: .8rem; }
 .stagebox { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
-.d-desc { margin: 1.2rem 0 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.5; color: #2c2924; }
+.d-desc { margin: 1.2rem 0 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.5; color: var(--ink-2); }
 .d-props { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .55rem 1rem; margin: 1.4rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); font-size: 14px; }
 .d-props dt { color: var(--faint); }
 .d-props dd { margin: 0; }
@@ -291,7 +363,7 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 }
 
 /* demos inside the drawer */
-.frames { position: relative; aspect-ratio: 1100 / 473; background: #f3f1ea; }
+.frames { position: relative; aspect-ratio: 1100 / 473; background: var(--paper-2); }
 .frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .scrub { padding: .8rem 1rem 1rem; background: var(--card); border-top: 1px solid var(--line); }
 .scrub-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .2rem; }
@@ -305,7 +377,7 @@ kbd { font-family: var(--ui); font-size: 11px; font-weight: 600; color: var(--so
 .ticks { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--faint); }
 @media (max-width: 520px) { .ticks span:nth-child(even) { display: none; } }
 canvas.cv { display: block; width: 100%; touch-action: none; }
-#graph { height: 320px; background: #fffdf9; }
+#graph { height: 320px; background: var(--card); }
 @media (max-width: 520px) { #graph { height: 400px; } }
 .legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: .7rem 1rem; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--soft); background: var(--card); }
 .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .35rem; }
@@ -343,7 +415,7 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
 @media (max-width: 520px) { .rd { grid-template-columns: minmax(0, 1fr); } .rd canvas { max-width: 330px; justify-self: center; } .rd-side p { min-height: 0; } }
 
 /* Job search agent: the card runs a tiny version of the pipeline; the drawer scores a posting live */
-.thumb.ja { background: #f3efe6; }
+.thumb.ja { background: var(--paper); }
 .thumb.ja canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ja-box { position: relative; aspect-ratio: 480 / 520; background: var(--paper); overflow: hidden; }
 .ja-inner { position: absolute; left: 50%; top: 50%; width: 480px; height: 520px; transform-origin: 0 0; }
@@ -351,12 +423,12 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
 .ja-ctl .seg button { height: 28px; font-size: 13px; padding: 0 .7rem; }
 .ja-ctl .round svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .scorer { position: absolute; inset: 0; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-.sx-post { position: absolute; left: 18px; right: 18px; top: 14px; padding: .7rem .9rem .6rem; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); box-shadow: 0 10px 26px -20px rgba(60, 50, 30, .5); }
+.sx-post { position: absolute; left: 18px; right: 18px; top: 14px; padding: .7rem .9rem .6rem; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); box-shadow: 0 10px 26px -20px rgba(var(--shade), .5); }
 .sx-head b { display: block; font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
 .sx-head span { display: block; margin-top: .2rem; font-size: 12.5px; color: var(--soft); }
 .sx-head small { font-size: 11px; color: var(--faint); font-family: var(--mono); }
 .sx-lines { list-style: none; margin: .55rem 0 0; padding: .45rem 0 0; border-top: 1px dashed var(--line-2); display: grid; gap: .22rem; }
-.sx-lines li { font-size: 12.4px; line-height: 1.36; color: #3a362f; transition: opacity .3s ease; }
+.sx-lines li { font-size: 12.4px; line-height: 1.36; color: var(--ink-3); transition: opacity .3s ease; }
 .sx-lines li.dim { opacity: .3; }
 .sx-lines mark { background: linear-gradient(var(--hl, #f5e8d1), var(--hl, #f5e8d1)) no-repeat 0 85% / calc(var(--h, 0) * 100%) 72%; color: inherit; padding: 0 1px; border-radius: 2px; }
 .sx-lines li[data-kind="plus"] mark { --hl: #cfe6d6; } .sx-lines li[data-kind="minus"] mark { --hl: #f8d3c8; }
@@ -381,8 +453,8 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
 
 /* palette + toast */
 .kit-cmd { border: 1px solid var(--line-2); border-radius: 14px; padding: 0; width: min(36rem, calc(100% - 32px)); background: var(--card); color: var(--ink); margin-top: 12vh; font-family: var(--ui);
-  box-shadow: 0 30px 70px -20px rgba(40, 30, 10, .4); }
-.kit-cmd::backdrop { background: rgba(40, 32, 18, .25); backdrop-filter: blur(2px); }
+  box-shadow: 0 30px 70px -20px rgba(var(--shade-2), .4); }
+.kit-cmd::backdrop { background: rgba(var(--shade-2), .25); backdrop-filter: blur(2px); }
 .kit-cmd-in { display: flex; align-items: center; gap: .6rem; padding: .9rem 1rem; border-bottom: 1px solid var(--line); }
 .kit-cmd input { flex: 1; min-width: 0; border: 0; background: transparent; font-family: var(--serif); font-size: 1.25rem; color: var(--ink); outline: none; }
 .kit-cmd ul { list-style: none; margin: 0; padding: .35rem; max-height: 52vh; overflow-y: auto; }
@@ -397,6 +469,17 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
 .kit-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 200%); visibility: hidden; display: flex; align-items: center; gap: .55rem; background: var(--ink); color: var(--paper);
   padding: .6rem 1rem; border-radius: 10px; font-size: 14px; font-weight: 550; z-index: 60; transition: transform .3s ease, visibility 0s .3s; box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .5); }
 .kit-toast.show { transform: translate(-50%, 0); visibility: visible; transition: transform .3s ease; }
+/* dark touch-ups for things painted in fixed colors */
+:root[data-theme="dark"] .fpill { background: #c9452b; }
+:root[data-theme="dark"] .thumb img { filter: brightness(.9) saturate(.95); }
+:root[data-theme="dark"] .sx-lines mark { --hl: rgba(227, 167, 82, .3); }
+:root[data-theme="dark"] .sx-lines li[data-kind="plus"] mark { --hl: rgba(102, 199, 142, .28); }
+:root[data-theme="dark"] .sx-lines li[data-kind="minus"] mark { --hl: rgba(242, 118, 92, .3); }
+:root[data-theme="dark"] .sx-lines li[data-kind="pass"] mark { --hl: rgba(150, 164, 255, .28); }
+:root[data-theme="dark"] .sx-lines li[data-kind="zero"] mark { --hl: rgba(238, 232, 220, .12); }
+:root[data-theme="dark"] .kit-cmd::backdrop, :root[data-theme="dark"] .drawer::backdrop { background: rgba(0, 0, 0, .55); }
+/* the theme switch draws its reveal as a circle growing out of the button */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -411,6 +494,26 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
     <div class="bar-r">
       <span class="pill green">Open to new roles</span>
       <button class="cmdk" type="button" data-cmd aria-label="Search or jump"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4"/><path d="m9 9 3.5 3.5"/></svg><span>Search</span><kbd class="kbd">Ctrl K</kbd></button>
+      <div class="ap">
+        <button class="ap-btn" type="button" id="apBtn" aria-haspopup="true" aria-expanded="false" aria-controls="apPop" aria-label="Appearance">
+          <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1 1M11.5 11.5l1 1M3.5 12.5l1-1M11.5 4.5l1-1"/></svg>
+          <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3Z"/></svg>
+          <i class="ap-dot" aria-hidden="true"></i>
+        </button>
+        <div class="ap-pop" id="apPop" role="dialog" aria-label="Appearance" hidden>
+          <div class="ap-h">Appearance</div>
+          <div class="seg ap-seg" role="group" aria-label="Theme">
+            <button type="button" data-pick="light" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 2v1.3M8 12.7V14M2 8h1.3M12.7 8H14M3.8 3.8l.9.9M11.3 11.3l.9.9M3.8 12.2l.9-.9M11.3 4.7l.9-.9"/></svg>Light</button>
+            <button type="button" data-pick="dark" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.8 9.9A5.2 5.2 0 0 1 6.1 3.2a5.2 5.2 0 1 0 6.7 6.7Z"/></svg>Dark</button>
+            <button type="button" data-pick="auto" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.4"/><path d="M8 2.6v10.8A5.4 5.4 0 0 0 8 2.6Z" fill="currentColor" stroke="none"/></svg>Auto</button>
+          </div>
+          <button class="ap-fest" type="button" role="switch" aria-checked="false" id="apFest">
+            <svg class="ap-str" viewBox="0 0 44 24" aria-hidden="true"><path class="w" d="M1 4.5Q11 11 22 4.5T43 4.5"/><g transform="translate(7.5 7.6) rotate(14)"><rect x="-1.3" y="0" width="2.6" height="2.6" rx=".6"/><path class="b b1" d="M-1.4 2.4C-3 4-2.6 8.6 0 10.6 2.6 8.6 3 4 1.4 2.4Z"/></g><g transform="translate(22 4.4)"><rect x="-1.3" y="0" width="2.6" height="2.6" rx=".6"/><path class="b b2" d="M-1.4 2.4C-3 4-2.6 8.6 0 10.6 2.6 8.6 3 4 1.4 2.4Z"/></g><g transform="translate(36.5 7.6) rotate(-14)"><rect x="-1.3" y="0" width="2.6" height="2.6" rx=".6"/><path class="b b3" d="M-1.4 2.4C-3 4-2.6 8.6 0 10.6 2.6 8.6 3 4 1.4 2.4Z"/></g></svg>
+            <span class="ap-txt"><b>Festive mode</b><small>Lights and a little snow</small></span>
+            <span class="ap-sw" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -731,6 +834,12 @@ const Kit = (() => {
     const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx, W, H };
   }
+  /* theme: colors live in CSS tokens; canvases read them by name and repaint when the theme flips */
+  const root = document.documentElement, themeSubs = new Set();
+  const cssv = name => getComputedStyle(root).getPropertyValue(name).trim();
+  const isDark = () => root.dataset.theme === 'dark';
+  const onTheme = cb => themeSubs.add(cb);
+  const themeChanged = () => themeSubs.forEach(cb => { try { cb(); } catch (e) { /* one canvas failing should not stop the rest */ } });
   function onVisible(el, cb) {
     let vis = false;
     new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v !== vis) { vis = v; cb(v); } }, { rootMargin: '80px' }).observe(el);
@@ -993,6 +1102,10 @@ const Kit = (() => {
     const mcx = (ST.lon - MAP.lon0) * pxLon, mcy = (MAP.lat1 - ST.lat) * pxLat;
     const halfX = RKM / (111.32 * Math.cos(ST.lat * RAD)) * pxLon, halfY = RKM / 111.32 * pxLat;
     let ctx, W = 0, H = 0, S = 0, t = 3, wind = 'nw', playing = false, vis = false, raf = 0, last = 0, sweep = 0, key = '';
+    const pal = () => isDark()
+      ? { bg: '#1d1b18', map: 'grayscale(1) invert(1) contrast(.8) brightness(.9)', mapA: .3, ink: '238,232,220', halo: 'rgba(32,30,26,.9)', label: '#aba394' }
+      : { bg: '#e9e4d8', map: 'grayscale(1) contrast(.9)', mapA: .5, ink: '28,26,22', halo: 'rgba(243,239,230,.9)', label: '#4c473f' };
+    let C = pal();
     function field() {
       const k = wind + '|' + t.toFixed(2); if (k === key) return; key = k;
       const w = WIND[wind], I = w.level * curve(t), tr = w.track * RAD, mx = Math.sin(tr) * w.speed * t, my = -Math.cos(tr) * w.speed * t, d = img.data;
@@ -1012,8 +1125,8 @@ const Kit = (() => {
       bg.width = Math.round(W * dpr); bg.height = Math.round(H * dpr); bctx = bg.getContext('2d'); bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const c = S / 2, x0 = (W - S) / 2, y0 = (H - S) / 2;
       bctx.save(); bctx.beginPath(); bctx.arc(x0 + c, y0 + c, c, 0, Math.PI * 2); bctx.clip();
-      bctx.fillStyle = '#e9e4d8'; bctx.fillRect(x0, y0, S, S);
-      if (map.complete && map.naturalWidth) { bctx.globalAlpha = .5; bctx.filter = 'grayscale(1) contrast(.9)'; bctx.drawImage(map, mcx - halfX, mcy - halfY, halfX * 2, halfY * 2, x0, y0, S, S); bctx.filter = 'none'; bctx.globalAlpha = 1; }
+      bctx.fillStyle = C.bg; bctx.fillRect(x0, y0, S, S);
+      if (map.complete && map.naturalWidth) { bctx.globalAlpha = C.mapA; bctx.filter = C.map; bctx.drawImage(map, mcx - halfX, mcy - halfY, halfX * 2, halfY * 2, x0, y0, S, S); bctx.filter = 'none'; bctx.globalAlpha = 1; }
       bctx.restore();
     }
     function draw() {
@@ -1024,23 +1137,23 @@ const Kit = (() => {
       ctx.imageSmoothingEnabled = true; ctx.drawImage(off, x0, y0, S, S);
       if (playing && !reduce) {
         const a = sweep - Math.PI / 2, g = ctx.createConicGradient ? ctx.createConicGradient(a - .5, cx, cy) : null;
-        if (g) { g.addColorStop(0, 'rgba(28,26,22,0)'); g.addColorStop(.08, 'rgba(28,26,22,.10)'); g.addColorStop(.0801, 'rgba(28,26,22,0)'); ctx.fillStyle = g; ctx.fillRect(x0, y0, S, S); }
+        if (g) { g.addColorStop(0, `rgba(${C.ink},0)`); g.addColorStop(.08, `rgba(${C.ink},.10)`); g.addColorStop(.0801, `rgba(${C.ink},0)`); ctx.fillStyle = g; ctx.fillRect(x0, y0, S, S); }
       }
       ctx.restore();
       // range rings, every 50 km, labelled inside the ring
-      ctx.strokeStyle = 'rgba(28,26,22,.32)'; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = `rgba(${C.ink},.32)`; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
       for (let km = 50; km < RKM; km += 50) { ctx.beginPath(); ctx.arc(cx, cy, km / RKM * c, 0, Math.PI * 2); ctx.stroke(); }
-      ctx.setLineDash([]); ctx.strokeStyle = 'rgba(28,26,22,.45)'; ctx.beginPath(); ctx.arc(cx, cy, c - .5, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]); ctx.strokeStyle = `rgba(${C.ink},.45)`; ctx.beginPath(); ctx.arc(cx, cy, c - .5, 0, Math.PI * 2); ctx.stroke();
       ctx.font = '600 10.5px "Funnel Sans", system-ui, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      const tag = (txt, x, y, al = 'right') => { ctx.textAlign = al; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(243,239,230,.9)'; ctx.strokeText(txt, x, y); ctx.fillStyle = '#4c473f'; ctx.fillText(txt, x, y); };
+      const tag = (txt, x, y, al = 'right') => { ctx.textAlign = al; ctx.lineWidth = 3; ctx.strokeStyle = C.halo; ctx.strokeText(txt, x, y); ctx.fillStyle = C.label; ctx.fillText(txt, x, y); };
       [100, 200].forEach(km => { const r = km / RKM * c * .7071; tag(km + ' km', cx + r - 3, cy - r - 4); });
       tag('N', cx, y0 + 11, 'center');
-      ctx.fillStyle = '#1c1a16'; ctx.beginPath(); ctx.arc(cx, cy, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgb(${C.ink})`; ctx.beginPath(); ctx.arc(cx, cy, 2.6, 0, Math.PI * 2); ctx.fill();
       tag('KDIX, Fort Dix', cx + 7, cy + 12, 'left');
       // which way the echoes are moving
       const w = WIND[wind], I = w.level * curve(t);
       if (I > .06) {
-        const a = (w.track - 90) * RAD, Ld = Math.max(9, S / 26); ctx.strokeStyle = 'rgba(28,26,22,.7)'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+        const a = (w.track - 90) * RAD, Ld = Math.max(9, S / 26); ctx.strokeStyle = `rgba(${C.ink},.7)`; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
         for (let k = 0; k < 6; k++) {
           const ang = k / 6 * Math.PI * 2 + .4, px = cx + Math.cos(ang) * c * .8, py = cy + Math.sin(ang) * c * .8, dx = Math.cos(a) * Ld, dy = Math.sin(a) * Ld, hx = px + dx / 2, hy = py + dy / 2;
           ctx.beginPath(); ctx.moveTo(px - dx / 2, py - dy / 2); ctx.lineTo(hx, hy);
@@ -1081,6 +1194,7 @@ const Kit = (() => {
     windGroup.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; windGroup.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); wind = b.dataset.w; key = ''; words(); draw(); });
     button.addEventListener('click', () => setPlaying(!playing));
     new ResizeObserver(size).observe(cv);
+    onTheme(() => { C = pal(); paintBg(); draw(); });
     onVisible(cv, v => { vis = v; if (v && playing && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } });
     size(); words(); setPlaying(!reduce);
     return { setPlaying };
@@ -1090,10 +1204,13 @@ const Kit = (() => {
   function jobThumb(cv, host) {
     let W = 0, H = 0, ctx, raf = 0, last = 0, on = false, parts = [], acc = 0, seeded = false;
     let sd = 945; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
-    const GX = [.26, .55, .8], END = .9, PASS = [.15, .3, .2], COLS = ['#3b52cf', '#2c7a4c', '#a9690f', '#d2462a', '#6d5ae6'];
+    const GX = [.26, .55, .8], END = .9, PASS = [.15, .3, .2];
+    const pal = () => ({ ink: cssv('--ink'), soft: cssv('--soft'), green: cssv('--green'), red: cssv('--red'), cols: [cssv('--blue'), cssv('--green'), cssv('--amber'), cssv('--red'), isDark() ? '#a594ff' : '#6d5ae6'],
+      funnel: isDark() ? 'rgba(238, 232, 220, .06)' : 'rgba(216, 207, 189, .5)', gate: isDark() ? 'rgba(171, 163, 148, .35)' : 'rgba(145, 138, 125, .6)', glow: isDark() ? 'rgba(102, 199, 142, .22)' : 'rgba(44, 122, 76, .18)' });
+    let C = pal();
     const ss = (x, a, b) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
     const halfH = x => { let h = .36; [.19, .09, .035].forEach((v, i) => { h += (v - h) * ss(x, GX[i] - .03, GX[i] + .05); }); return h * (1 - ss(x, .84, END)); };
-    function spawn(x0) { let fate = 3; for (let g = 0; g < 3; g++) if (rnd() > PASS[g]) { fate = g; break; } parts.push({ x: x0 == null ? -.01 : x0, v: rnd() * 2 - 1, sp: .09 + rnd() * .05, ph: rnd() * 6.28, fate, die: -1, c: COLS[Math.floor(rnd() * 5)] }); }
+    function spawn(x0) { let fate = 3; for (let g = 0; g < 3; g++) if (rnd() > PASS[g]) { fate = g; break; } parts.push({ x: x0 == null ? -.01 : x0, v: rnd() * 2 - 1, sp: .09 + rnd() * .05, ph: rnd() * 6.28, fate, die: -1, c: Math.floor(rnd() * 5) }); }
     function step(dt) {
       acc += dt * 34; while (acc > 1) { acc--; spawn(); }
       for (const q of parts) { q.x += q.sp * dt * (q.x > GX[2] ? .8 : 1); if (q.die < 0 && q.fate < 3 && q.x > GX[q.fate]) q.die = 0; if (q.die >= 0) q.die += dt; }
@@ -1105,31 +1222,31 @@ const Kit = (() => {
       ctx.beginPath();
       for (let i = 0; i <= 90; i++) { const x = i / 90 * END; ctx.lineTo(x * W, cy - halfH(x) * bh); }
       for (let i = 90; i >= 0; i--) { const x = i / 90 * END; ctx.lineTo(x * W, cy + halfH(x) * bh); }
-      ctx.closePath(); ctx.fillStyle = 'rgba(216, 207, 189, .5)'; ctx.fill();
-      ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(145, 138, 125, .6)'; ctx.lineWidth = 1;
+      ctx.closePath(); ctx.fillStyle = C.funnel; ctx.fill();
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = C.gate; ctx.lineWidth = 1;
       GX.forEach(g => { ctx.beginPath(); ctx.moveTo(g * W, cy - bh * .44); ctx.lineTo(g * W, cy + bh * .44); ctx.stroke(); });
       ctx.setLineDash([]);
       const r0 = Math.max(1.5, W / 240);
       for (const q of parts) {
         const hx = halfH(Math.min(q.x, END)); let y = cy + (q.v * .9 + Math.sin(t * 1.3 + q.ph) * .06) * hx * bh, x = q.x * W, a = ss(q.x, -.01, .03), r = r0;
-        let col = q.x < GX[0] ? q.c : q.x < GX[2] ? '#1c1a16' : '#2c7a4c';
-        if (q.die >= 0) { const k = q.die / .8; y += k * k * H * .32; x += k * 10; a *= 1 - k; col = '#d2462a'; r *= 1 - k * .4; }
+        let col = q.x < GX[0] ? C.cols[q.c] : q.x < GX[2] ? C.ink : C.green;
+        if (q.die >= 0) { const k = q.die / .8; y += k * k * H * .32; x += k * 10; a *= 1 - k; col = C.red; r *= 1 - k * .4; }
         if (q.x > .84 && q.die < 0) { const k = ss(q.x, .84, END); y += (cy + (Math.round(q.v + 1) - 1) * H * .06 - y) * k; }
         ctx.globalAlpha = a * .85; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
       }
       ctx.globalAlpha = 1;
       for (let k = -1; k <= 1; k++) {
         const px = END * W + 3, py = cy + k * H * .06, g = r0 * (2.6 + Math.sin(t * 2.2 + k) * .8);
-        ctx.fillStyle = 'rgba(44, 122, 76, .18)'; ctx.beginPath(); ctx.arc(px, py, g, 0, 7); ctx.fill();
-        ctx.fillStyle = '#2c7a4c'; ctx.beginPath(); ctx.arc(px, py, r0 * 1.5, 0, 7); ctx.fill();
+        ctx.fillStyle = C.glow; ctx.beginPath(); ctx.arc(px, py, g, 0, 7); ctx.fill();
+        ctx.fillStyle = C.green; ctx.beginPath(); ctx.arc(px, py, r0 * 1.5, 0, 7); ctx.fill();
       }
       const fs = Math.max(10, W / 30);
-      ctx.font = `400 ${fs * 1.9}px Newsreader, Georgia, serif`; ctx.fillStyle = '#1c1a16'; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      ctx.font = `400 ${fs * 1.9}px Newsreader, Georgia, serif`; ctx.fillStyle = C.ink; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
       ctx.fillText('9:45', W * .045, H * .2);
-      ctx.font = `600 ${fs}px "Funnel Sans", system-ui, sans-serif`; ctx.fillStyle = '#5f594f';
+      ctx.font = `600 ${fs}px "Funnel Sans", system-ui, sans-serif`; ctx.fillStyle = C.soft;
       ctx.fillText('weekdays', W * .045 + ctx.measureText('9:45').width * 1.95 + fs * .2, H * .2);
-      ctx.textAlign = 'center'; ctx.fillStyle = '#5f594f';
-      [['386 in', .12], ['58 read', .4], ['17 checked', .675], ['3 to me', END]].forEach(([s, x], i) => { ctx.fillStyle = i === 3 ? '#2c7a4c' : '#5f594f'; ctx.fillText(s, x * W, H * .93); });
+      ctx.textAlign = 'center';
+      [['386 in', .12], ['58 read', .4], ['17 checked', .675], ['3 to me', END]].forEach(([s, x], i) => { ctx.fillStyle = i === 3 ? C.green : C.soft; ctx.fillText(s, x * W, H * .93); });
     }
     function size() {
       ({ ctx, W, H } = fitCanvas(cv));
@@ -1140,6 +1257,7 @@ const Kit = (() => {
     size(); draw(0);
     new ResizeObserver(() => { size(); draw(performance.now() / 1000); }).observe(cv);
     if (document.fonts) document.fonts.ready.then(() => draw(performance.now() / 1000));
+    onTheme(() => { C = pal(); draw(performance.now() / 1000); });
     host.addEventListener('pointerenter', () => set(true)); host.addEventListener('pointerleave', () => set(false));
     host.addEventListener('focus', () => set(true)); host.addEventListener('blur', () => set(false));
     if (matchMedia('(hover: none)').matches) onVisible(host, v => set(v));
@@ -1181,7 +1299,7 @@ const Kit = (() => {
       return `<li class="${l.kind}"><b>${w}</b><span>${l.note}</span></li>`;
     }).join('');
     host.innerHTML = `<div class="sx-post"><div class="sx-head"><b>${P.title}</b><span>${P.meta}</span><small>${P.src}</small></div><ul class="sx-lines">${lines}</ul></div><div class="sx-verdict"></div>
-      <div class="sx-calc"><ol class="sx-ledger">${led}</ol><div class="sx-gauge"><svg viewBox="0 0 150 104" aria-hidden="true"><path d="M15 88 A60 60 0 0 1 135 88" fill="none" stroke="#ece6d9" stroke-width="10" stroke-linecap="round"/><path class="g-arc" d="M15 88 A60 60 0 0 1 135 88" fill="none" stroke="#1c1a16" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><line class="g-bar" stroke="#2c7a4c" stroke-width="2.5" stroke-linecap="round"/><line class="g-cap" stroke="#a9690f" stroke-width="3" stroke-linecap="round" opacity="0"/></svg><output>0<small>/10</small></output><span class="cap6">bar at 6</span></div></div>`;
+      <div class="sx-calc"><ol class="sx-ledger">${led}</ol><div class="sx-gauge"><svg viewBox="0 0 150 104" aria-hidden="true"><path d="M15 88 A60 60 0 0 1 135 88" fill="none" style="stroke: var(--paper-2)" stroke-width="10" stroke-linecap="round"/><path class="g-arc" d="M15 88 A60 60 0 0 1 135 88" fill="none" style="stroke: var(--ink)" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><line class="g-bar" style="stroke: var(--green)" stroke-width="2.5" stroke-linecap="round"/><line class="g-cap" style="stroke: var(--amber)" stroke-width="3" stroke-linecap="round" opacity="0"/></svg><output>0<small>/10</small></output><span class="cap6">bar at 6</span></div></div>`;
     const tick = (el, v, r0, r1) => { const a = Math.PI * (1 - v / 10); el.setAttribute('x1', 75 + Math.cos(a) * r0); el.setAttribute('y1', 88 - Math.sin(a) * r0); el.setAttribute('x2', 75 + Math.cos(a) * r1); el.setAttribute('y2', 88 - Math.sin(a) * r1); };
     tick(host.querySelector('.g-bar'), 6, 48, 72);
     const E = { lines: [...host.querySelectorAll('.sx-lines li')], led: [...host.querySelectorAll('.sx-ledger li')], arc: host.querySelector('.g-arc'), out: host.querySelector('output'), verdict: host.querySelector('.sx-verdict'), cap: host.querySelector('.g-cap'), post: host.querySelector('.sx-post') };
@@ -1203,7 +1321,7 @@ const Kit = (() => {
       if (capAt) val = lerp(val, Math.min(val, capAt.v), capAt.k);
       val = clamp(val, 0, 10);
       E.arc.setAttribute('stroke-dashoffset', (1 - val / 10).toFixed(4));
-      E.arc.setAttribute('stroke', val >= 6 ? '#2c7a4c' : failed ? '#d2462a' : capAt ? '#a9690f' : '#1c1a16');
+      E.arc.style.stroke = val >= 6 ? 'var(--green)' : failed ? 'var(--red)' : capAt ? 'var(--amber)' : 'var(--ink)';
       const shown = Math.round(val);
       if (shown !== lastVal) { const up = lastVal >= 0; lastVal = shown; E.out.innerHTML = `${shown}<small>/10</small>`; if (up && !reduce) { E.out.classList.remove('tick'); void E.out.offsetWidth; E.out.classList.add('tick'); } }
       if (capAt) { tick(E.cap, capAt.v, 50, 70); E.cap.setAttribute('opacity', capAt.k.toFixed(2)); } else E.cap.setAttribute('opacity', 0);
@@ -1211,6 +1329,59 @@ const Kit = (() => {
     }
     set(0);
     return { set };
+  }
+
+  /* appearance: light, dark or follow the system, plus a festive layer that loads only when switched on */
+  function appearance({ btn, pop }) {
+    const mq = matchMedia('(prefers-color-scheme: dark)'), meta = document.querySelector('meta[name="theme-color"]');
+    const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const put = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private mode: the choice lasts for this visit */ } };
+    // in December a first-time visitor gets the dark theme with festive mode on; any choice they make is kept from then on
+    const december = new Date().getMonth() === 11;
+    let pref = get('ca-theme'); if (pref !== 'light' && pref !== 'dark' && pref !== 'auto') pref = december ? 'dark' : 'auto';
+    let festive = root.hasAttribute('data-festive'), loading = null;
+    const picks = [...pop.querySelectorAll('[data-pick]')], fest = pop.querySelector('[role="switch"]');
+    const resolved = () => pref === 'auto' ? (mq.matches ? 'dark' : 'light') : pref;
+    function sync() {
+      picks.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pick === pref)));
+      fest.setAttribute('aria-checked', String(festive));
+      btn.setAttribute('aria-label', `Appearance: ${resolved()} theme${festive ? ', festive mode on' : ''}`);
+    }
+    function paint() { root.dataset.theme = resolved(); if (meta) meta.content = cssv('--paper'); themeChanged(); sync(); }
+    function setTheme(p, from) {
+      if (p === pref) return;
+      const was = resolved(); pref = p; put('ca-theme', p);
+      if (resolved() === was) { sync(); return; }
+      if (!document.startViewTransition || reduce) { paint(); return; }
+      // the new theme spreads out as a circle from whatever was pressed
+      const r = (from || btn).getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const vt = document.startViewTransition(paint);
+      vt.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(.3, .6, .2, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    }
+    function load() {
+      if (window.Festive) return Promise.resolve(window.Festive);
+      if (!loading) loading = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'assets/festive.js'; s.onload = () => ok(window.Festive); s.onerror = no; document.head.appendChild(s); });
+      return loading;
+    }
+    function setFestive(on) {
+      festive = on; put('ca-festive', on ? '1' : '0'); root.toggleAttribute('data-festive', on); sync();
+      if (on) load().then(F => { if (festive && F) F.start(); }).catch(() => { loading = null; });
+      else if (window.Festive) window.Festive.stop();
+    }
+    function open() { pop.hidden = false; pop.classList.remove('in'); void pop.offsetWidth; pop.classList.add('in'); btn.setAttribute('aria-expanded', 'true'); (picks.find(b => b.dataset.pick === pref) || picks[0]).focus({ preventScroll: true }); }
+    function close(refocus) { if (pop.hidden) return; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus({ preventScroll: true }); }
+    btn.addEventListener('click', () => (pop.hidden ? open() : close()));
+    document.addEventListener('pointerdown', e => { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) close(); });
+    pop.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(true); } });
+    pop.addEventListener('focusout', e => { if (e.relatedTarget && !pop.contains(e.relatedTarget) && e.relatedTarget !== btn) close(); });
+    picks.forEach(b => b.addEventListener('click', () => setTheme(b.dataset.pick, b)));
+    fest.addEventListener('click', () => setFestive(!festive));
+    mq.addEventListener('change', () => { if (pref === 'auto') paint(); });
+    paint();
+    if (festive) load().then(F => F && F.start()).catch(() => {});
+    return { setTheme, setFestive, get festive() { return festive; } };
   }
 
   /* command palette */
@@ -1253,7 +1424,7 @@ const Kit = (() => {
     return { open };
   }
 
-  return { reduce, EMAIL, shortcut, isMac, toast, copyEmail, clock, scrubber, PL_LABELS, PL_SHORT, graph, sequencer, flock, radar, jobThumb, scorer, palette, onVisible, fitCanvas };
+  return { reduce, EMAIL, shortcut, isMac, cssv, isDark, onTheme, appearance, toast, copyEmail, clock, scrubber, PL_LABELS, PL_SHORT, graph, sequencer, flock, radar, jobThumb, scorer, palette, onVisible, fitCanvas };
 })();
 
 (() => {
@@ -1410,10 +1581,12 @@ const Kit = (() => {
   cards.forEach(c => c.addEventListener('click', () => openP(c.dataset.p)));
 
   function makeGraph() {
-    Kit.graph($('#graph'), {
-      font: (matchMedia('(max-width: 520px)').matches ? '500 11px' : '500 12px') + ' "Funnel Sans", system-ui, sans-serif', label: '#2a2620', edge: '#dcd4c4', edgeHot: '#d2462a', grid: '#f1ece2', glow: true, edgeWidth: 1.15,
-      kinds: { file: '#6d5ae6', fn: '#c98a1b', method: '#cf4a6e', struct: '#2c7a4c', iface: '#2a8bb0' },
-    });
+    const tone = () => Kit.isDark()
+      ? { label: '#ddd6c9', edge: '#3a362f', edgeHot: '#f2765c', grid: '#29261f', kinds: { file: '#9d8cff', fn: '#e3a752', method: '#ee7398', struct: '#66c78e', iface: '#5cc0e0' } }
+      : { label: '#2a2620', edge: '#dcd4c4', edgeHot: '#d2462a', grid: '#f1ece2', kinds: { file: '#6d5ae6', fn: '#c98a1b', method: '#cf4a6e', struct: '#2c7a4c', iface: '#2a8bb0' } };
+    const th = Object.assign({ font: (matchMedia('(max-width: 520px)').matches ? '500 11px' : '500 12px') + ' "Funnel Sans", system-ui, sans-serif', glow: true, edgeWidth: 1.15 }, tone());
+    const g = Kit.graph($('#graph'), th);
+    Kit.onTheme(() => { Object.assign(th, tone()); g.resize(); });
   }
   function makeRadar() {
     Kit.radar({ cv: $('#rdr'), range: $('#rdRange'), out: $('#rdOut'), level: $('#rdLevel'), head: $('#rdHead'), say: $('#rdSay'), button: $('#rdPlay'), wind: $('#rdWind'), mapSrc: 'flyway/assets/map-northeast.jpg' });
@@ -1460,6 +1633,9 @@ const Kit = (() => {
   $$('[data-email]').forEach(a => { a.href = 'mailto:' + Kit.EMAIL; a.textContent = Kit.EMAIL; });
   $$('[data-copy]').forEach(b => b.addEventListener('click', () => Kit.copyEmail($('[data-email]'))));
 
+  /* ---------- appearance ---------- */
+  const ap = Kit.appearance({ btn: $('#apBtn'), pop: $('#apPop') });
+
   /* ---------- palette ---------- */
   const go = id => () => { if (dlg.open) close(); document.getElementById(id).scrollIntoView({ behavior: Kit.reduce ? 'auto' : 'smooth', block: 'start' }); };
   const open = url => () => { location.href = url; };
@@ -1482,6 +1658,10 @@ const Kit = (() => {
     { group: 'Actions', label: 'See how the job search agent works', hint: 'New page', run: open('job-agent/') },
     { group: 'Actions', label: 'Open GitHub', hint: 'Popespice', run: open('https://github.com/Popespice') },
     { group: 'Actions', label: 'Open LinkedIn', hint: 'Connor Allen', run: open('https://www.linkedin.com/in/connor-allen-a2785b79/') },
+    { group: 'Appearance', label: 'Dark theme', hint: 'Appearance', keys: 'night mode theme', run: () => ap.setTheme('dark') },
+    { group: 'Appearance', label: 'Light theme', hint: 'Appearance', keys: 'day mode theme', run: () => ap.setTheme('light') },
+    { group: 'Appearance', label: 'Match system theme', hint: 'Appearance', keys: 'auto theme os', run: () => ap.setTheme('auto') },
+    { group: 'Appearance', label: 'Festive mode', hint: 'Lights and snow', keys: 'christmas holiday xmas snow lights winter', run: () => ap.setFestive(!ap.festive) },
   ] });
 
   /* deep link: #p-grackle opens that card */
