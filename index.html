@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Aix6JNkCaG3etzQ/6x9CvNU7lSxSf1ha7DvD21s9qog=' 'sha256-eYPxnkhcPoZJMS8EBmN77j1NZbAax/YzJI3WLa0bxTs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P3jCIIuP9G6TE2nOABlIttzS+9ajbCc9dwLzZtvh9tU=' 'sha256-jMcUOmghM8Yt2UheFmpSMtjHZMv9LDxUaEpd/prsKoU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script>(()=>{const d=document.documentElement;let t=null,f=null;try{t=localStorage.getItem('ca-theme');f=localStorage.getItem('ca-festive')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(d.dataset.theme==='dark'){const m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#141311'}if(f==='1')d.setAttribute('data-festive','')})()</script>
+<script>(()=>{const d=document.documentElement,dec=new Date().getMonth()===11;let t=null,f=null;try{t=localStorage.getItem('ca-theme');f=localStorage.getItem('ca-festive')}catch(e){}if(t!=='light'&&t!=='dark'&&t!=='auto')t=dec?'dark':'auto';d.dataset.theme=t==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t;if(d.dataset.theme==='dark'){const m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#141311'}if(f==='1'||(f!=='0'&&dec))d.setAttribute('data-festive','')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
@@ -1336,7 +1336,9 @@ const Kit = (() => {
     const mq = matchMedia('(prefers-color-scheme: dark)'), meta = document.querySelector('meta[name="theme-color"]');
     const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
     const put = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* private mode: the choice lasts for this visit */ } };
-    let pref = get('ca-theme'); if (pref !== 'light' && pref !== 'dark') pref = 'auto';
+    // in December a first-time visitor gets the dark theme with festive mode on; any choice they make is kept from then on
+    const december = new Date().getMonth() === 11;
+    let pref = get('ca-theme'); if (pref !== 'light' && pref !== 'dark' && pref !== 'auto') pref = december ? 'dark' : 'auto';
     let festive = root.hasAttribute('data-festive'), loading = null;
     const picks = [...pop.querySelectorAll('[data-pick]')], fest = pop.querySelector('[role="switch"]');
     const resolved = () => pref === 'auto' ? (mq.matches ? 'dark' : 'light') : pref;
@@ -1348,7 +1350,7 @@ const Kit = (() => {
     function paint() { root.dataset.theme = resolved(); if (meta) meta.content = cssv('--paper'); themeChanged(); sync(); }
     function setTheme(p, from) {
       if (p === pref) return;
-      const was = resolved(); pref = p; put('ca-theme', p === 'auto' ? null : p);
+      const was = resolved(); pref = p; put('ca-theme', p);
       if (resolved() === was) { sync(); return; }
       if (!document.startViewTransition || reduce) { paint(); return; }
       // the new theme spreads out as a circle from whatever was pressed
@@ -1364,7 +1366,7 @@ const Kit = (() => {
       return loading;
     }
     function setFestive(on) {
-      festive = on; put('ca-festive', on ? '1' : null); root.toggleAttribute('data-festive', on); sync();
+      festive = on; put('ca-festive', on ? '1' : '0'); root.toggleAttribute('data-festive', on); sync();
       if (on) load().then(F => { if (festive && F) F.start(); }).catch(() => { loading = null; });
       else if (window.Festive) window.Festive.stop();
     }

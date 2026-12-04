@@ -284,7 +284,7 @@
         if (d2 < 7225 && d2 > 1) { const d = Math.sqrt(d2), k = (1 - d / 85) ** 2 * (55 + f.z * 120) * dt; f.x += dx / d * k; f.y += dy / d * k * .45; }
         if (f.x < -30) f.x += W + 60; else if (f.x > W + 30) f.x -= W + 60;
         if (f.y < -70) { f.y += H + 80; f.py = f.y; }
-        if (f.y > H + 12 || (caps && f.z > .42 && !f.cr && caps.catch(f))) { if (this.spawning) this.make(f, false); else f.dead = true; }
+        if (f.y > H + 12 || (caps && f.z > .2 && !f.cr && caps.catch(f))) { if (this.spawning) this.make(f, false); else f.dead = true; }
       }
       for (const p of this.debris) { p.vy += 560 * dt; p.vx *= .985; p.x += (p.vx + WIND * .4) * dt; p.y += p.vy * dt - dS; p.life += dt; }
       if (this.debris.length) this.debris = this.debris.filter(p => p.y < H + 10 && p.life < 2.5);
@@ -309,6 +309,8 @@
 
   /* ---------- caps: snow that settles on the cards ---------- */
   const COL = 2, CAPH = 15; // heightmap resolution in px, and canvas room above a ledge
+  // the floor is the bottom of the footer, measured from the footer so the drift's own canvas never makes the page longer
+  const groundRect = foot => { const r = foot.getBoundingClientRect(); return { left: 0, top: r.bottom, width: document.documentElement.clientWidth, height: 1 }; };
   class Caps {
     constructor(snow) {
       this.snow = snow; this.list = [];
@@ -316,37 +318,42 @@
       layer.className = 'fx-caps'; layer.setAttribute('aria-hidden', 'true');
       document.body.appendChild(layer);
       this.kanban = document.getElementById('kanban');
-      const add = (el, max, shakes) => {
+      const add = (el, max, shakes, ground) => {
         const cv = document.createElement('canvas'); layer.appendChild(cv);
-        const L = { el, cv, ctx: cv.getContext('2d'), max, on: false, dirty: true, w: 0 };
+        const L = { el, cv, ctx: cv.getContext('2d'), max, on: false, dirty: true, w: 0, ground: !!ground, caph: ground ? 40 : CAPH };
         this.list.push(L);
         if (shakes) { L.enter = () => this.shake(L); el.addEventListener('pointerenter', L.enter); }
       };
       document.querySelectorAll('.card').forEach(el => add(el, 9, true));
       [['.hero-meta', 5.5], ['.caps', 8.5], ['.composer', 9]].forEach(([q, m]) => { const el = document.querySelector(q); if (el) add(el, m, false); });
+      // and a drift along the very bottom of the page, under the footer, that every flake reaching the floor adds to
+      const foot = document.querySelector('.foot'); if (foot) add(foot, 30, false, true);
       this.layout();
     }
     seed(L) {
       const n = L.n, ph = [rand(0, 9), rand(0, 9), rand(0, 9)], nz = i => .5 + .22 * Math.sin(i * .09 + ph[0]) + .18 * Math.sin(i * .23 + ph[1]) + .1 * Math.sin(i * .61 + ph[2]);
-      const lump = []; for (let k = 0; k < n / 14; k++) lump.push([rand(0, n), rand(4, 11), rand(.15, .4)]);
+      const lump = [];
+      if (L.ground) for (let k = 0; k < n / 45; k++) lump.push([rand(0, n), rand(16, 60), rand(.15, .45)]); // broad dunes
+      else for (let k = 0; k < n / 14; k++) lump.push([rand(0, n), rand(4, 11), rand(.15, .4)]);
       const bump = i => lump.reduce((a, [c, w, h]) => a + h * Math.exp(-(((i - c) / w) ** 2)), 0);
       L.lim = Float32Array.from({ length: n }, (_, i) => .7 + .3 * nz(i) + .25 * bump(i));
       L.h = Float32Array.from({ length: n }, (_, i) => Math.min(L.max * L.lim[i], L.max * (.3 + .28 * nz(i + 40) + bump(i))));
+      if (L.ground) for (let it = 0; it < 40; it++) for (let i = 1; i < n - 1; i++) L.h[i] = (L.h[i - 1] + 2 * L.h[i] + L.h[i + 1]) / 4; // start it smooth
     }
     layout() {
       const listView = this.kanban && this.kanban.classList.contains('list');
       for (const L of this.list) {
-        const r = L.el.getBoundingClientRect();
+        const r = L.ground ? groundRect(L.el) : L.el.getBoundingClientRect();
         const on = r.width > 40 && r.height > 0 && !(listView && this.kanban.contains(L.el));
         if (on !== L.on) { L.on = on; L.cv.style.display = on ? '' : 'none'; }
         if (!on) continue;
         const w = Math.round(r.width), x0 = r.left + scrollX, top = Math.round(r.top + scrollY);
         if (w !== L.w) {
           L.w = w; L.n = Math.ceil(w / COL) + 1;
-          L.rad = L.el.classList.contains('hero-meta') ? 0 : parseFloat(getComputedStyle(L.el).borderTopLeftRadius) || 0;
+          L.rad = L.ground || L.el.classList.contains('hero-meta') ? 0 : parseFloat(getComputedStyle(L.el).borderTopLeftRadius) || 0;
           this.seed(L); L.dirty = true;
         }
-        if (x0 !== L.x0 || top !== L.top) { L.x0 = x0; L.top = top; L.cv.style.left = (x0 - 1) + 'px'; L.cv.style.top = (top - CAPH) + 'px'; }
+        if (x0 !== L.x0 || top !== L.top) { L.x0 = x0; L.top = top; L.cv.style.left = (x0 - 1) + 'px'; L.cv.style.top = (top - L.caph) + 'px'; }
       }
     }
     catch(f) {
@@ -354,9 +361,10 @@
         if (!L.on) continue;
         const y = L.top - scrollY;
         if (y < 70 || f.py > y || f.y < y) continue; // only a flake that crossed this ledge in this frame
+        if (!L.ground && f.z < .42) continue; // far flakes fall behind the cards, but everything reaches the floor
         const x = f.x - (L.x0 - scrollX);
-        if (x < 2 || x > L.w - 2 || Math.random() > .55) continue; // most fall past in front
-        if (L.el.matches(':hover')) continue;
+        if (x < 2 || x > L.w - 2 || Math.random() > (L.ground ? .9 : .55)) continue; // most fall past the cards in front
+        if (!L.ground && L.el.matches(':hover')) continue;
         this.land(L, x, f.r); return true;
       }
       return false;
@@ -366,9 +374,10 @@
       const i0 = Math.max(0, Math.floor(c - sp * 2.5)), i1 = Math.min(n - 1, Math.ceil(c + sp * 2.5));
       for (let i = i0; i <= i1; i++) { const d = (i - c) / sp; h[i] = Math.min(L.max * lim[i], h[i] + amp * Math.exp(-d * d)); }
       // let it slump to a natural angle so it mounds instead of spiking
-      for (let it = 0; it < 3; it++) for (let i = Math.max(0, i0 - 4); i < Math.min(n - 1, i1 + 4); i++) {
+      const rest = L.ground ? .45 : .9, reach = L.ground ? 10 : 4; // the floor drift settles flatter, into soft dunes
+      for (let it = 0; it < (L.ground ? 6 : 3); it++) for (let i = Math.max(0, i0 - reach); i < Math.min(n - 1, i1 + reach); i++) {
         const d = h[i] - h[i + 1];
-        if (Math.abs(d) > .9) { const m = (Math.abs(d) - .9) / 2 * Math.sign(d); h[i] -= m; h[i + 1] += m; }
+        if (Math.abs(d) > rest) { const m = (Math.abs(d) - rest) / 2 * Math.sign(d); h[i] -= m; h[i + 1] += m; }
       }
       L.dirty = true;
     }
@@ -385,12 +394,12 @@
     dirtyAll() { this.list.forEach(L => { L.dirty = true; }); }
     flush() { for (const L of this.list) if (L.on && L.dirty) { L.dirty = false; this.paint(L); } }
     paint(L) {
-      const dpr = Math.min(2, window.devicePixelRatio || 1), R = L.rad, w = L.w + 2, Hc = CAPH + R + 3, D = dark();
+      const dpr = Math.min(2, window.devicePixelRatio || 1), R = L.rad, w = L.w + 2, CH = L.caph, Hc = L.ground ? CH : CH + R + 3, D = dark(); // the floor drift must not reach past the page end
       const cv = L.cv, g = L.ctx;
       if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(Hc * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(Hc * dpr); cv.style.width = w + 'px'; cv.style.height = Hc + 'px'; }
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, Hc);
-      const W0 = L.w, base = x => { if (R <= 0) return CAPH; const d = x < R ? R - x : x > W0 - R ? x - (W0 - R) : 0; return CAPH + (R - Math.sqrt(Math.max(0, R * R - d * d))); };
-      const edge = x => { const e = R * .85 + 3; return .2 + .8 * ss(clamp(x / e, 0, 1)) * ss(clamp((W0 - x) / e, 0, 1)); };
+      const W0 = L.w, base = x => { if (R <= 0) return CH; const d = x < R ? R - x : x > W0 - R ? x - (W0 - R) : 0; return CH + (R - Math.sqrt(Math.max(0, R * R - d * d))); };
+      const edge = x => { if (L.ground) return 1; const e = R * .85 + 3; return .2 + .8 * ss(clamp(x / e, 0, 1)) * ss(clamp((W0 - x) / e, 0, 1)); };
       const pts = [];
       for (let i = 0; i < L.n; i++) { const x = Math.min(W0, i * COL); pts.push([x + 1, base(x) - L.h[i] * edge(x)]); }
       g.beginPath(); g.moveTo(pts[0][0], base(0) + .4);
@@ -399,7 +408,7 @@
       const lp = pts[pts.length - 1]; g.lineTo(lp[0], lp[1]);
       for (let x = W0; x >= 0; x -= 2) g.lineTo(x + 1, base(x) + .4);
       g.closePath();
-      const gr = g.createLinearGradient(0, CAPH - L.max, 0, CAPH + 1);
+      const gr = g.createLinearGradient(0, CH - L.max, 0, CH + 1);
       if (D) { gr.addColorStop(0, '#f7faff'); gr.addColorStop(.6, '#e3e9f2'); gr.addColorStop(1, '#b9c4d3'); }
       else { gr.addColorStop(0, '#ffffff'); gr.addColorStop(.55, '#f4f7fb'); gr.addColorStop(1, '#cdd6e3'); }
       g.save(); g.shadowColor = D ? 'rgba(0,0,0,.5)' : 'rgba(64,78,104,.28)'; g.shadowBlur = D ? 3 : 3.5; g.shadowOffsetY = 1;
