@@ -20,6 +20,8 @@
 
   /* ---------- weather: one slow, gusty wind shared by the snow and the bulbs ---------- */
   let T = 0, WIND = 0;
+  // every lit bulb on screen this frame, in viewport coordinates, so passing snow can pick up its color
+  let LIGHTS = [];
   const windSeed = rand(0, 500);
   const windAt = t => { t += windSeed; return 9 * Math.sin(t * .067) + 6 * Math.sin(t * .17 + 1.3) + 7 * Math.sin(t * .43 + 4.1) * Math.max(0, Math.sin(t * .041 + .6)) ** 2; };
 
@@ -91,6 +93,10 @@
     S.bulbs = BULBS.map(c => ({ on: bulbSprite(c, true, dpr), off: bulbSprite(c, false, dpr), gD: glowSprite(c, 38, .7, dpr), gL: glowSprite(c, 22, .5, dpr),
       // the mini lights on the section rules: same colors, in the same order, just smaller
       mD: glowSprite(c, 14, .9, dpr), mL: glowSprite(c, 9, .75, dpr), bead: mix(c, -.66), hot: mix(c, .5) }));
+    // a flake caught in a bulb's light: white at the heart, the bulb's color around it
+    S.tint = BULBS.map(c => { const R = 32, t = canvas(2 * R, 2 * R), g = t.getContext('2d'), rg = g.createRadialGradient(R, R, 0, R, R, R);
+      rg.addColorStop(0, 'rgba(255,255,255,.85)'); rg.addColorStop(.2, rgba(c, .95)); rg.addColorStop(.5, rgba(c, .38)); rg.addColorStop(1, rgba(c, 0));
+      g.fillStyle = rg; g.fillRect(0, 0, 2 * R, 2 * R); return t; });
     S.flakeD = flakeSprite(false); S.flakeL = flakeSprite(true); S.crysD = crystalSprite(false); S.crysL = crystalSprite(true);
   }
 
@@ -159,13 +165,13 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, this.h);
       // the header string is all or nothing: hanging at the top of the page, and once you scroll it draws all the way
       // up under the eave and fades out, so no half-hidden bulbs ever sit over the text. Back at the top it drops again.
-      let lift = 0;
+      let lift = 0, shown = 1;
       if (o.tuck) {
         const goal = scrollY > 40 ? 1 : 0, prev = this.tk;
         this.tk += (goal - this.tk) * Math.min(1, dt * (reduce ? 99 : 5));
         if (Math.abs(goal - this.tk) < .004) this.tk = goal;
         const dk = this.tk - prev; if (Math.abs(dk) > .002 && !reduce) for (const b of this.bulbs) b.w += dk * rand(-14, 14);
-        const k = ss(this.tk), op = (1 - k).toFixed(3);
+        const k = ss(this.tk), op = (1 - k).toFixed(3); shown = 1 - k;
         if (this.cv.style.opacity !== op) this.cv.style.opacity = op;
         if (this.tk === 1) return; // fully stowed: nothing to draw
         lift = k * o.tuck; ctx.translate(0, -lift);
@@ -205,6 +211,8 @@
         if (isBulb) { G = D ? S.bulbs[b.c].gD : S.bulbs[b.c].gL; const L = GLASS * sc; gx = b.x + Math.sin(b.th) * L; gy = b.y + Math.cos(b.th) * L; }
         else { G = D ? S.bulbs[b.c].mD : S.bulbs[b.c].mL; gx = b.x; gy = b.y + 1.5; }
         const R = G.R * (isBulb ? sc : 1);
+        const lx = r.left + gx, ly = r.top - lift + gy, reach = isBulb ? (D ? 64 : 44) * sc : (D ? 28 : 20);
+        if (shown > .05 && lx > -reach && lx < innerWidth + reach) LIGHTS.push({ x: lx, y: ly, c: b.c, v: b.v * shown, R: reach });
         ctx.globalAlpha = Math.min(1, b.v * (D ? .95 : (isBulb ? .7 : .8)));
         ctx.drawImage(G, gx - R, gy - R, 2 * R, 2 * R);
       }
@@ -300,6 +308,25 @@
         ctx.globalAlpha = a;
         if (f.cr) { const s = f.r * 1.5; ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(crys, -s, -s, 2 * s, 2 * s); ctx.restore(); }
         else { const s = f.r * 2.7; ctx.drawImage(dot, f.x - s, f.y - s, 2 * s, 2 * s); }
+      }
+      // flakes drifting past a lit bulb catch its color, brighter the closer they pass and in step with its twinkle
+      if (LIGHTS.length) {
+        let y0 = 1e9, y1 = -1e9; for (const L of LIGHTS) { if (L.y - L.R < y0) y0 = L.y - L.R; if (L.y + L.R > y1) y1 = L.y + L.R; }
+        ctx.globalCompositeOperation = D ? 'lighter' : 'source-over';
+        for (const f of this.flakes) {
+          if (f.dead || f.y < y0 || f.y > y1) continue;
+          const a = f.a * fade * clamp((T - f.born) / 1.4, 0, 1);
+          for (const L of LIGHTS) {
+            const dx = f.x - L.x, dy = f.y - L.y;
+            if (dx > L.R || dx < -L.R || dy > L.R || dy < -L.R) continue;
+            const d = Math.sqrt(dx * dx + dy * dy); if (d >= L.R) continue;
+            const k = 1 - d / L.R, al = a * Math.min(1, L.v) * (k * k * .7 + k * .3) * (D ? 1.35 : 1.1);
+            if (al < .02) continue;
+            const ts = (f.cr ? f.r * 1.3 : f.r * 2.7) * (D ? 1.6 : 1.3);
+            ctx.globalAlpha = Math.min(1, al); ctx.drawImage(S.tint[L.c], f.x - ts, f.y - ts, 2 * ts, 2 * ts);
+          }
+        }
+        ctx.globalCompositeOperation = 'source-over';
       }
       for (const p of this.debris) { const s = p.r * 2.7; ctx.globalAlpha = .95 * fade * (1 - p.life / 2.5); ctx.drawImage(dot, p.x - s, p.y - s, 2 * s, 2 * s); }
       ctx.globalAlpha = 1;
@@ -441,7 +468,7 @@
     }, 120);
   }
   function render(dt) {
-    WIND = windAt(T);
+    WIND = windAt(T); LIGHTS = [];
     const dS = scrollY - lastScroll; lastScroll = scrollY;
     ptr.vx *= .8;
     const fade = offAt == null ? 1 : Math.max(0, 1 - (T - offAt) / 1.1);
