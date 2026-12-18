@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- hardening -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UgpkWdWtIsNiqcWxSPodjBZ6LBgJVEWlyEJ6JjW9Q3c=' 'sha256-ysRZfogXlxawiIWfKBuUvk70uo71lbSjpW3k4AQhWl8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noai, noimageai">
+<!-- /hardening -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow, from cloud to curb</title>
+<meta name="description" content="A data-rich, interactive field guide to snow in the United States: grow 3D ice crystals, steer a flake through a cloud, and explore where and why snow piles up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snow, from cloud to curb">
+<meta property="og:description" content="A data-rich, interactive field guide to snow in the United States: grow 3D ice crystals, steer a flake through a cloud, and explore where and why snow piles up.">
+<meta property="og:url" content="https://popespice.github.io/portfolio/snow/">
+<meta property="og:image" content="https://popespice.github.io/portfolio/snow/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Connor Allen">
+<link rel="canonical" href="https://popespice.github.io/portfolio/snow/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg stroke='%233b9ad9' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M16 8l-3-3M16 8l3-3M16 24l-3 3M16 24l3 3'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+// Low-power mode: lower pixel density for every 3D and 2D canvas. Set by the footer switch or by a slow first frame rate.
+(function(){var on=false;try{on=localStorage.getItem('snowLow')==='1'}catch(e){}
+window.__snowLow=on;window.__snowDpr=function(){return window.__snowLow?1:Math.min(window.devicePixelRatio||1,2)}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;600;700&family=Raleway:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f8fc;--ink:#0c2236;--muted:#47607a;--line:#c9dbe9;--card:#ffffff;--blue:#1d6bb0;--accent:#d62f47;--deep:#0b2440;
+--sky1:#8fc0e6;--sky2:#e6f2fb;--earth:#7d8b80;--water:#2f78b6;--rock:#7d8b99;--land:#a9b8ad;--ice:#3b9ad9;--head:'Raleway',system-ui,sans-serif;--body:'Mulish',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a1724;--ink:#e8f1f8;--muted:#9fb5c8;--line:#24394e;--card:#10233a;--blue:#6cb8ff;--accent:#ff5a6e;--sky1:#122b47;--sky2:#2a4b6e;--earth:#33433c;--water:#1c4d7a;--rock:#45566a;--land:#3a4d44;--ice:#8fd6ff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a1724;--ink:#e8f1f8;--muted:#9fb5c8;--line:#24394e;--card:#10233a;--blue:#6cb8ff;--accent:#ff5a6e;--sky1:#122b47;--sky2:#2a4b6e;--earth:#33433c;--water:#1c4d7a;--rock:#45566a;--land:#3a4d44;--ice:#8fd6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip;font-variant-numeric:lining-nums}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0 0 .5em;letter-spacing:.005em;font-variant-numeric:lining-nums}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:300}
+h3{font-size:20px;font-weight:600}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+.lede{font-size:19px;max-width:66ch;color:var(--muted);margin:0 0 28px}
+.note{font-size:14px;color:var(--muted)}
+button,.btn{font:600 15px var(--body);min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--ice);height:28px}
+label.ctl{display:block;font-weight:700;font-size:15px;margin:0 0 14px}
+label.ctl span{float:right;font-weight:400;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+@media (max-width:640px){#filters,#presets,#pPresets,#mPresets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 6px;scroll-padding-inline:16px}#filters::-webkit-scrollbar,#presets::-webkit-scrollbar,#pPresets::-webkit-scrollbar,#mPresets::-webkit-scrollbar{display:none}#filters button,#presets button,#pPresets button,#mPresets button{flex:none;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:radial-gradient(120% 90% at 70% 40%,#1b4f80 0%,#0b2440 55%,#071728 100%);color:#fff;min-height:min(86vh,760px);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.crumb{pointer-events:auto;font-size:15px;color:#a9c7e2;margin:0 0 18px}.crumb a{color:#fff;text-decoration:none;border-bottom:1px solid #6a93bb}.crumb a:hover{border-color:#fff}.crumb span{margin:0 8px}
+.hero .wrap{position:relative;pointer-events:none;padding-top:clamp(48px,9vh,110px);padding-bottom:48px}
+.hero h1{font-size:clamp(42px,7vw,84px);font-weight:200;max-width:11.5em;color:#fff;letter-spacing:.01em}
+.hero h1 b{font-weight:500}
+.hero p{max-width:31em;font-size:clamp(17px,1.6vw,20px);color:#d4e6f6;margin:0 0 26px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;pointer-events:auto}
+.hero .btn{display:inline-flex;align-items:center;text-decoration:none;background:#fff;color:#0b2440;border-color:#fff}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#8fb6da}
+.hero .cap{position:absolute;right:clamp(16px,4vw,40px);bottom:18px;font-size:14px;color:#c4dbef;text-align:right;max-width:22em;text-shadow:0 1px 3px #071728,0 0 12px #071728}
+.hero .habit{font-weight:700;color:#fff}
+@media (max-width:760px){.hero{min-height:880px}.hero .cap{bottom:12px}.hero h1{max-width:none}.hero .cap{left:16px;right:16px;text-align:left}}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.toc a{flex:none;padding:13px 12px;font-weight:700;font-size:15px;color:var(--muted);text-decoration:none;white-space:nowrap}
+nav.toc a:hover{color:var(--ink)}
+@media (max-width:900px){nav.toc{position:static}}
+</style>
+<header class="hero" id="top">
+  <canvas id="heroCanvas" aria-label="A slowly turning 3D snow crystal with snow falling behind it. Drag sideways to turn it."></canvas>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="../">Connor Allen</a><span>/</span>Snow</nav>
+    <h1>Snow, from <b>cloud</b> to <b>curb</b></h1>
+    <p>Most snowflakes start as a speck of dust in a cloud colder than freezing. Grow your own crystal, see why upstate New York outsnows Chicago, and find out what a foot of powder weighs on your driveway.</p>
+    <div class="acts">
+      <button class="btn" id="newFlake" type="button">Grow a new flake</button>
+      <a class="btn ghost" href="#formation">Start exploring</a>
+      <button class="btn ghost" id="tourBtn" type="button">Take the tour</button>
+    </div>
+  </div>
+  <div class="cap"><span class="habit">A stellar crystal</span>, grown fresh on every load. Drag sideways to turn it.</div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="wrap scroll">
+  <a href="#formation">How it forms</a><a href="#lab">Crystal lab</a><a href="#steer">Steer a flake</a><a href="#falling">Snow or sleet</a><a href="#cooling">Cooling</a><a href="#map">Snow map</a><a href="#engines">Snow machines</a><a href="#season">This winter</a><a href="#math">Snow math</a><a href="#deep">How deep</a><a href="#impacts">Impacts</a><a href="#records">Records</a><a href="#quiz">Quiz</a>
+</div></nav>
+
+<style>
+.cloudbox{position:relative;border-radius:20px;overflow:hidden;margin:0 0 16px;background:#0f2a47}
+#cloudCanvas{display:block;width:100%;height:clamp(340px,42vw,460px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0 0 36px}
+.steps .card{cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .2s,transform .2s}
+.steps .card[aria-pressed=true]{border-color:var(--ice);box-shadow:0 0 0 2px var(--ice) inset,0 0 18px color-mix(in srgb,var(--ice) 35%,transparent)}
+.steps .card:hover{transform:translateY(-2px)}
+.steps .card{padding:18px 20px}
+.steps svg{width:100%;height:96px;display:block;margin:0 0 12px}
+.steps b{display:block;font-family:var(--head);font-weight:600;font-size:16px;color:var(--ice);margin:0 0 4px}
+.steps p{margin:0;font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fig{border-top:3px solid var(--ink);padding-top:12px}
+.fig strong{display:block;font-family:var(--head);font-weight:300;font-size:clamp(30px,3.8vw,44px);line-height:1.1}
+.fig span{color:var(--muted);font-size:15px}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps,.figs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.asides{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:28px 0 0}
+.aside{border-top:2px solid var(--ice);padding:12px 0 0}
+.aside .k{font:600 14px var(--body);color:var(--ice);margin:0 0 4px}
+.aside p{margin:0 0 6px;font-size:16px}
+.aside .src{font-size:13px;color:var(--muted)}
+.aside big{display:block;font:300 clamp(30px,3.4vw,40px)/1.1 var(--head);color:var(--ink);margin:2px 0 4px}
+blockquote.q{margin:28px 0 0;padding:4px 0 4px 20px;border-left:3px solid var(--ice);font:300 clamp(22px,2.6vw,30px)/1.35 var(--head)}
+blockquote.q footer{font:15px var(--body);color:var(--muted);margin-top:8px;background:none;padding:0}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:30px 0;margin:35px 0 0}
+.tl div{position:relative;padding:18px 14px 0 0;font-size:15px;border-top:2px solid var(--line)}
+.tl div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ice)}
+.tl b{display:block;font:400 22px var(--head);color:var(--ink)}
+.fallbars .hb{grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em}
+.fallbars .hb .t i{background:var(--ice)}
+.fallbars .hb.rain .t i{background:#3d8fe0}
+.ladder{display:flex;flex-direction:column;gap:6px;margin:12px 0 0}
+.ladder div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7em;gap:10px;align-items:center;font-size:15px}
+.ladder .bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.ladder .bar i{display:block;height:100%;background:linear-gradient(90deg,#e8f4ff,var(--ice))}
+@media (max-width:640px){.fallbars .hb,.ladder div{grid-template-columns:minmax(0,1fr) 6.5em}.fallbars .hb .t,.ladder .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="formation"><div class="wrap">
+  <p class="chap">I · Inside a winter cloud</p>
+  <h2>A snowflake starts with a speck of dust</h2>
+  <p class="lede">Clouds can be far below freezing and still be full of liquid droplets. Ice needs a seed, and once it gets one, it grows by stealing water from everything around it.</p>
+  <div class="cloudbox"><canvas id="cloudCanvas" aria-label="Animated close-up of a winter cloud. Tap the steps below to see seeding, vapor transfer, crystal growth and falling."></canvas></div>
+  <div class="steps" id="steps" role="group" aria-label="Steps of snowflake formation">
+    <div class="card" role="button" tabindex="0" aria-pressed="true" data-s="0">
+      <b>1. Seed</b>
+      <p>A droplet freezes when it meets an <button type="button" class="g" data-g="nucleus">ice nucleus</button>: a fleck of clay, desert dust or even bacteria. Ice usually gets going once the cloud is about 14°F (-10°C). Pure droplets with no seed can stay liquid down to about -36°F (-38°C).</p>
+    </div>
+    <div class="card" role="button" tabindex="0" aria-pressed="false" data-s="1">
+      <b>2. Steal</b>
+      <p>Air that is just saturated for liquid water is <button type="button" class="g" data-g="super">oversaturated</button> for ice. So droplets evaporate and their vapor deposits onto the ice crystal, which grows while its neighbors shrink. This is the <button type="button" class="g" data-g="wbf">Wegener-Bergeron-Findeisen process</button>.</p>
+    </div>
+    <div class="card" role="button" tabindex="0" aria-pressed="false" data-s="2">
+      <b>3. Grow</b>
+      <p>Water molecules lock into a <button type="button" class="g" data-g="lattice">hexagonal lattice</button>, which is why snow crystals have six sides. Temperature decides the basic shape. Humidity decides how elaborate it gets.</p>
+    </div>
+    <div class="card" role="button" tabindex="0" aria-pressed="false" data-s="3">
+      <b>4. Fall</b>
+      <p>Heavy enough at last, it drifts down at roughly 1 to 6 feet per second. From 10,000 feet that can take 45 minutes or more, and the air it falls through decides how it lands.</p>
+    </div>
+  </div>
+  <div class="figs">
+    <div class="fig"><strong>10<sup>19</sup></strong><span>water molecules in a typical snowflake, roughly. That is a 1 followed by 19 zeros: 10,000,000,000,000,000,000, or ten quintillion.</span></div>
+    <div class="fig"><strong>Under ½ in</strong><span>width of most flakes. Big ones near 2 in fall in calm, near-freezing air.</span></div>
+    <div class="fig"><strong>1885</strong><span>Wilson Bentley of Jericho, Vermont photographs his first snowflake through a microscope. He went on to take more than 5,000.</span></div>
+  </div>
+
+  <div class="asides">
+    <div class="aside"><p class="k">By the numbers</p><big>100,000</big><p>cloud droplets, each 10 to 20 microns across, evaporate to feed one large star-shaped crystal. Growing it takes about 15 to 60 minutes.</p><p class="src">Kenneth Libbrecht, Caltech</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Why do the fanciest crystals grow near 5°F (-15°C)? There, air saturated for liquid water is about 16% <button type="button" class="g" data-g="super">supersaturated</button> for ice, close to the biggest gap at any temperature. More spare vapor means faster growth and more branches.</p><p class="src">Roland Stull, Practical Meteorology (UBC)</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Clouds are full of liquid water far below freezing. Without a seed, a pure droplet can stay liquid to about -36°F. That is why a single speck of dust matters: it decides which droplet becomes ice first.</p><p class="src">NSIDC; Wikipedia, "Ice nucleus"</p></div>
+  </div>
+  <blockquote class="q">"How full of the creative genius is the air in which these are generated! I should hardly admire more if real stars fell and lodged on my coat."<footer>Henry David Thoreau, journal, January 5, 1856, on flakes "about a tenth of an inch in diameter, perfect little wheels with six spokes"</footer></blockquote>
+</div></section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:stretch}
+#diagram{width:100%;height:auto;display:block;touch-action:none;user-select:none;border-radius:14px}
+@media (pointer:coarse){#diagram{touch-action:pan-y}}
+#diagram text{font-family:var(--body);font-size:13px;fill:var(--ink)}
+#diagram .rl{font-weight:700;font-size:14px}
+@media (max-width:560px){#diagram text{font-size:19px}#diagram .rl{font-size:19px}#diagram .narrow,#diagram .tc,#diagram .ss{display:none}}
+.lab3d{position:relative;background:radial-gradient(90% 80% at 50% 45%,#1d4f7e,#0b2440 70%);border-radius:18px;min-height:420px;overflow:hidden;color:#fff}
+#labCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.lab3d .read{position:absolute;left:18px;right:18px;bottom:16px;pointer-events:none}
+.lab3d .read h3{font-size:24px;color:#fff;margin:0 0 4px}
+.lab3d .read p{margin:0;color:#cfe2f3;font-size:16px;max-width:34em}
+.lab3d .cond{position:absolute;left:18px;top:14px;font-weight:700;color:#a9c7e2;font-size:15px}
+.labctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;margin-top:16px}
+@media (max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}.lab3d{min-height:380px}}
+</style>
+<section id="lab"><div class="wrap">
+  <p class="chap">II · The crystal lab</p>
+  <h2>Temperature sets the shape, humidity sets the detail</h2>
+  <p class="lede">Starting in 1936, Japanese physicist Ukichiro Nakaya grew snow crystals in his lab and mapped which shapes appear in which conditions. Drag the marker across his diagram and the 3D crystal grows to match. Classic six-armed stars peak in a narrow, humid window near 5°F (-15°C).</p>
+  <div class="chips" id="presets" role="group" aria-label="Crystal presets"></div>
+  <div class="lab">
+    <div>
+      <svg id="diagram" viewBox="0 0 600 400" role="img" aria-label="Snow crystal morphology diagram: temperature from 32°F on the left to minus 40°F on the right, humidity from low at the bottom to high at the top."></svg>
+      <div class="labctl">
+        <label class="ctl" for="tempR">Cloud temperature <span id="tempV"></span><input type="range" id="tempR" min="-40" max="0" step="0.5" value="-15"></label>
+        <label class="ctl" for="humR">Humidity <span id="humV"></span><input type="range" id="humR" min="0" max="1" step="0.01" value="0.62"></label>
+      </div>
+    </div>
+    <div class="lab3d">
+      <canvas id="labCanvas" aria-label="3D model of the selected snow crystal. Drag to turn it."></canvas>
+      <div class="cond" id="labCond"></div>
+      <div class="read" aria-live="polite"><h3 id="habitName"></h3><p id="habitBlurb"></p></div>
+    </div>
+  </div>
+  <p class="note">Shapes follow the morphology diagram first mapped by Nakaya and refined by Caltech physicist Kenneth Libbrecht, who puts thin plates near 28°F (-2°C), columns and needles near 23°F (-5°C), plates and stars near 5°F (-15°C), and mixed plates and columns near -22°F (-30°C). The zone edges drawn here (25°F, 14°F and -8°F) are the approximate textbook bands, and real flakes drift through several zones on the way down, so most are lopsided.</p>
+  <div class="tl" role="list" aria-label="A short history of snow crystal science">
+    <div role="listitem"><b>1611</b>Johannes Kepler's New Year's gift pamphlet, "On the Six-Cornered Snowflake," asks why flakes have six corners and not five or seven.</div>
+    <div role="listitem"><b>1637</b>René Descartes publishes drawings of hexagonal plates, stars and twelve-armed forms in Les Météores.</div>
+    <div role="listitem"><b>1885</b>Wilson Bentley takes his first photograph of a snow crystal through a microscope, on January 15.</div>
+    <div role="listitem"><b>1931</b>Bentley and W. J. Humphreys publish Snow Crystals, with about 2,500 snow photographs.</div>
+    <div role="listitem"><b>1936</b>Ukichiro Nakaya grows the first artificial snow crystal on March 12, at Hokkaido University.</div>
+    <div role="listitem"><b>Today</b>Libbrecht's "designer snowflakes" are grown in about 45 minutes by switching the chamber between about 5°F and 10°F.</div>
+  </div>
+  <div class="asides">
+    <div class="aside"><p class="k">Are two ever alike?</p><p>A small crystal holds about 10<sup>18</sup> water molecules, and about 1 in 5,000 carries heavy hydrogen. A complex star has about 100 features that could each grow differently. Simple hexagonal prisms can look identical; complex stars almost certainly never repeat.</p><p class="src">Libbrecht, "Are Snowflakes Really All Different?"</p></div>
+    <div class="aside"><p class="k">By the numbers</p><big>4 mm</big><p>across: a well-formed natural star crystal. The largest single crystal Libbrecht has seen in the wild was about 10 mm. Flakes that look bigger are clumps of many crystals stuck together.</p><p class="src">Libbrecht, Snow Crystals (2019)</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Nature makes no four-, five- or eight-sided crystals. It does make twelve-sided ones, from two crystals joined at a 30-degree twist, and occasional triangles: about 5% of plates grown in Libbrecht's lab at 14°F came out triangular.</p><p class="src">Caltech SnowCrystals.com; Libbrecht and Arnold (2009)</p></div>
+  </div>
+  <blockquote class="q">"Every crystal was a masterpiece of design and no one design was ever repeated."<footer>Wilson Bentley, 1925, as quoted by The Public Domain Review</footer></blockquote>
+</div></section>
+
+<style>
+.steer{position:relative;border-radius:20px;overflow:hidden;background:#0d2440}
+#steerCanvas{display:block;width:100%;height:clamp(460px,62vh,640px);touch-action:none;cursor:grab}
+.steerbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0}
+#steerStatus{margin:0;color:var(--muted);flex:1 1 280px}
+</style>
+<section id="steer"><div class="wrap">
+  <p class="chap">III · A path of its own</p>
+  <h2>Steer a snowflake, and watch your path become its shape</h2>
+  <p class="lede">A real crystal can spend anywhere from several minutes to an hour growing as it drifts through a cloud, and every pocket of colder, warmer, drier or damper air it passes adds a new layer of growth. Because all six arms see the same air at the same moment, they grow alike, and because no two flakes take quite the same path, complex crystals essentially never come out alike. Guide one down and see what you make.</p>
+  <div class="steer"><canvas id="steerCanvas" aria-label="Game: steer a falling ice crystal left and right through zones of different temperature and humidity. Its shape grows from the conditions it passes through."></canvas></div>
+  <div class="steerbar"><button type="button" id="steerStart">Start a new flake</button><button type="button" id="steerAuto">Let it drift</button><p id="steerStatus" aria-live="polite">Drag or use the arrow keys to steer.</p></div>
+  <div class="asides">
+    <div class="aside"><p class="k">Try it in a lab</p><p>Kenneth Libbrecht does this for real. He grows a crystal on a needle tip and cycles the chamber between about 5°F, where arms shoot out as fast spikes, and 10°F, where they spread into slower plates. Repeat the same path and you can grow near-identical "twins."</p><p class="src">Caltech, "Designer Snowflakes"; Smithsonian Magazine</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Every arm grows in the same air at the same moment, which is why the six arms of one crystal match. A real flake also tumbles, breaks and collects frozen droplets, so most natural crystals end up lopsided or rimed into <button type="button" class="g" data-g="graupel">graupel</button>.</p><p class="src">Libbrecht; AMS Glossary of Meteorology</p></div>
+  </div>
+</div></section>
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:start}
+.duo canvas{width:100%;height:440px;display:block;border-radius:18px;border:1px solid var(--line)}
+.verdict{font-family:var(--head);font-size:clamp(28px,3.2vw,38px);font-weight:400;color:var(--ice);margin:4px 0 6px}
+.why{margin:0 0 18px;min-height:5.2em}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}.duo canvas{height:380px}}
+</style>
+<section id="falling"><div class="wrap">
+  <p class="chap">IV · The trip down</p>
+  <h2>Snow, sleet or freezing rain? It depends on the air a mile up</h2>
+  <p class="lede">Almost all winter precipitation starts as snow. What reaches you depends on whether it passes through a layer of warm air on the way down, and how much cold air waits below. Shape the temperature profile and watch the flakes.</p>
+  <div class="duo">
+    <div>
+      <div class="chips" id="pPresets" role="group" aria-label="Weather presets"></div>
+      <label class="ctl" for="pTa">Warmest air aloft <span id="pTaV"></span><input type="range" id="pTa" min="20" max="46" step="1" value="28"></label>
+      <label class="ctl" for="pTg">Temperature at the ground <span id="pTgV"></span><input type="range" id="pTg" min="20" max="46" step="1" value="29"></label>
+      <label class="ctl" for="pD">Depth of cold air at the ground <span id="pDV"></span><input type="range" id="pD" min="500" max="4000" step="100" value="1500"></label>
+      <div aria-live="polite"><div class="verdict" id="pName"></div><p class="why" id="pWhy"></p></div>
+      <p class="note">Simplified from National Weather Service rules of thumb: a warm layer under about 38°F (3°C) only partly melts snow, which tends to refreeze as <button type="button" class="g" data-g="sleet">sleet</button>, while a warmer layer melts it completely. With dry air, evaporating flakes can cool the air enough for snow in the upper 30s.</p>
+    </div>
+    <canvas id="profCanvas" aria-label="Temperature profile from the ground to 10,000 feet, with falling particles that change form as they pass through warm and cold layers."></canvas>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <h3>Snow drifts; rain plummets</h3>
+    <p class="note" style="margin:0 0 10px">Measured fall speeds in light wind. Most snow falls at a walking pace; big raindrops fall about as fast as a car on a city street.</p>
+    <div class="fallbars" id="fallBars"></div>
+    <p class="note">Snow: mean settling speeds measured in Minnesota, 2021 to 2023 (Li, Guala and Hong, 2024); powder figure from Nakaya and Terada as cited there. Rain: NASA Global Precipitation Measurement.</p>
+  </div>
+  <div class="asides">
+    <div class="aside"><p class="k">By the numbers</p><big>About 67 min</big><p>for a flake falling at 1 m/s (2.2 mph) to drop 13,000 ft. The biggest raindrops make the same trip in under 7 minutes.</p><p class="src">Arithmetic from NASA GPM and field measurements</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Rimed crystals and <button type="button" class="g" data-g="graupel">graupel</button> can fall up to about twice as fast as clean crystals of the same size.</p><p class="src">Locatelli and Hobbs (1974)</p></div>
+  </div></div></section>
+
+
+<style>
+.coolbox{position:relative;border-radius:20px;overflow:hidden;background:#0d2440;border:1px solid var(--line)}
+#coolCanvas{display:block;width:100%;height:clamp(440px,56vh,560px)}
+.coolctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin:16px 0 0}
+.coolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 0}
+#clStatus{margin:0;color:var(--muted);flex:1 1 280px}
+.wb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;margin-top:28px}
+.wb .out{font-family:var(--head);font-weight:300;font-size:clamp(40px,5vw,58px);line-height:1.05;color:var(--ice)}
+.wbgauge{position:relative;height:18px;border-radius:9px;background:linear-gradient(90deg,#8fd6ff 0%,#dff1fd 47%,#c9b8ff 53%,#c9b8ff 63%,#9cc8f0 70%,#3d8fe0 100%);margin:16px 0 6px}
+.wbgauge i{position:absolute;top:-6px;width:4px;height:30px;border-radius:2px;background:var(--ink);transition:left .3s}
+.wbscale{display:grid;grid-template-columns:50% 17% 33%;font-size:13px;color:var(--muted)}.wbscale span:nth-child(2){text-align:center}.wbscale span:last-child{text-align:right}
+@media (max-width:860px){.coolctl{grid-template-columns:minmax(0,1fr)}.wb{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="cooling"><div class="wrap">
+  <p class="chap">V · The cooling effect</p>
+  <h2>Falling snow chills the air it falls through, sometimes enough to turn rain into snow</h2>
+  <p class="lede">Melting and evaporating both take <button type="button" class="g" data-g="latent">latent heat</button>, and a falling flake takes it from the air around it. In a heavy storm, countless flakes melting in the same warm layer can cool it all the way to freezing, so the snow level sinks. Wind usually brings in new warm air, which holds the drop to a few hundred feet; when the wind is light and the snow is heavy, the snow level can fall all the way to the ground. Start the storm and watch the column of air change.</p>
+  <div class="coolbox"><canvas id="coolCanvas" aria-label="Simulated column of air from the ground to 8,000 feet during a storm. Falling snow melts and evaporates, cooling the air so the freezing level and snow level sink over time."></canvas></div>
+  <div class="coolctl">
+    <label class="ctl" for="clT">Temperature at the ground when it starts <span id="clTV"></span><input type="range" id="clT" min="33" max="46" step="1" value="40"></label>
+    <label class="ctl" for="clRH">Relative humidity near the ground <span id="clRHV"></span><input type="range" id="clRH" min="30" max="100" step="1" value="70"></label>
+    <label class="ctl" for="clP">How hard it is coming down <span id="clPV"></span><input type="range" id="clP" min="0.02" max="0.4" step="0.01" value="0.15"></label>
+  </div>
+  <div class="coolbar"><button type="button" id="clPlay">Start the storm</button><button type="button" id="clReset">Reset</button><p id="clStatus" aria-live="polite"></p></div>
+  <p class="note">This column has no wind bringing in new warm air, so it shows melting at full strength. In real storms warm air keeps arriving: radar studies of 21 major Sierra Nevada storms found the snow level typically dropped 100 to 200 m (330 to 660 ft) over the windward slopes, and sometimes more than 600 m (2,000 ft). Cooling rates scale with how hard it is snowing.</p>
+
+  <div class="wb card">
+    <div>
+      <h3>Wet-bulb temperature: the number forecasters watch</h3>
+      <p>The <button type="button" class="g" data-g="wetbulb">wet-bulb temperature</button> is how cold the air can get when precipitation evaporates into it. In dry air it sits well below the thermometer reading, which is why snow can fall at 38°F. Across about 6,900 Northern Hemisphere weather stations, rain and snow are equally likely at about 34°F on average; in air at 40 to 50% humidity the even-odds point climbs to about 40°F. Try your own conditions.</p>
+      <label class="ctl" for="wbT">Air temperature <span id="wbTV"></span><input type="range" id="wbT" min="20" max="50" step="1" value="38"></label>
+      <label class="ctl" for="wbRH">Relative humidity <span id="wbRHV"></span><input type="range" id="wbRH" min="10" max="100" step="1" value="50"></label>
+    </div>
+    <div>
+      <div class="out" id="wbOut" aria-live="polite"></div>
+      <p id="wbSay" style="margin:6px 0 0"></p>
+      <div class="wbgauge"><i id="wbMark"></i></div>
+      <div class="wbscale"><span>Snow (27 to 33°F)</span><span>Mix</span><span>Rain (35°F+)</span></div>
+      <p class="note" id="wbNote"></p>
+    </div>
+  </div>
+  <div class="asides">
+    <div class="aside"><p class="k">By the numbers</p><big>334 joules</big><p>to melt one gram of snow: enough heat to cool about 330 grams of air, roughly a quarter of a cubic meter, by 1°C (1.8°F). Evaporating the same gram of water takes about 7.5 times as much.</p><p class="src">OpenStax University Physics; Stull, Practical Meteorology</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Melting can cool air to 32°F but no colder, so a storm can lock a deep slab of air at exactly freezing. These <button type="button" class="g" data-g="isothermal">isothermal layers</button> are typically about 1 km (3,300 ft) deep and in extreme cases reach 3 km, a telltale vertical line on a weather balloon sounding.</p><p class="src">Kain, Goss and Baldwin (2000)</p></div>
+    <div class="aside"><p class="k">Case file: Tennessee, February 3 to 4, 1998</p><p>Nashville's temperature fell from about 44°F to 34°F in four hours as rain changed to snow, and up to about a foot fell nearby. A computer model of the storm showed melting drove the changeover: with melting switched off, the 32°F layer never formed.</p><p class="src">Kain, Goss and Baldwin (2000), Weather and Forecasting</p></div>
+    <div class="aside"><p class="k">Case file: Redding, California, January 18, 1996</p><p>Rain began near 40°F after very dry air the day before. As it evaporated into the dry air, it chilled the air until the rain turned to snow about six hours later, well ahead of the forecast. Redding got 5 to 7 in and Shasta Dam up to 9 in.</p><p class="src">NWS Western Region Technical Attachment 96-10</p></div>
+  </div>
+</div></section>
+
+<style>
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+.mapbox{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(100% 90% at 50% 30%,#1b4c7a,#0b1a2b 75%);min-height:560px}
+:root[data-theme=light] .mapbox{background:radial-gradient(100% 90% at 50% 30%,#ffffff,#cfe2f1 80%)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .mapbox{background:radial-gradient(100% 90% at 50% 30%,#ffffff,#cfe2f1 80%)}}
+#mapCanvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mlabel{position:absolute;left:0;top:0;font:700 12px var(--body);color:#0c2236;background:rgba(255,255,255,.88);padding:2px 7px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.mlabel.on{background:var(--ice);color:#0c2236;font-size:13px;z-index:2}
+.mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.mapctl button{width:44px;height:44px;padding:0;font-size:20px;line-height:1;background:var(--card);opacity:.95}
+.mapfind{position:absolute;left:12px;top:12px;right:68px;max-width:260px}
+.mapfind select{width:100%;min-height:44px;font:600 16px var(--body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
+.maphint{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--muted);background:var(--card);padding:4px 10px;border-radius:8px;opacity:.9}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.rank{list-style:none;margin:0;padding:0}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.rank li:hover b{color:var(--ice)}
+.rank .bar{grid-column:1/-1;height:7px;border-radius:4px}
+.rank em{font-style:normal;color:var(--muted);font-size:15px}
+#pick{margin:0 0 14px}
+#pick h3{font-size:22px;margin:0 0 2px}
+#pick .big{font-family:var(--head);font-size:50px;font-weight:300;color:var(--ice);line-height:1.1}
+@media (max-width:980px){.mapgrid{grid-template-columns:minmax(0,1fr)}.mapbox{min-height:440px}}
+</style>
+<style>
+.chap{font:600 15px var(--body);color:var(--ice);margin:0 0 6px}
+.you{margin:0 0 18px;display:grid;gap:10px}
+.you label b{font-family:var(--head);font-weight:600;font-size:20px;margin-right:8px}
+.yourow{display:flex;gap:10px;flex-wrap:wrap}
+.yousug{position:relative;flex:1 1 240px}
+.yousug input{width:100%;min-height:46px;font:16px var(--body);padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+#youSug{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 4px);list-style:none;margin:0;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#youSug li{padding:10px 12px;border-radius:8px;cursor:pointer}
+#youSug li[aria-selected=true],#youSug li:hover{background:color-mix(in srgb,var(--ice) 18%,transparent)}
+#youOut .big{font-family:var(--head);font-weight:300;font-size:clamp(34px,4.6vw,50px);color:var(--ice);line-height:1.1}
+.youstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0 0}
+.youstats div{border-top:2px solid var(--line);padding-top:6px;font-size:15px}
+.youstats b{display:block;font-family:var(--head);font-weight:400;font-size:22px}
+.mapmonth{position:absolute;left:14px;top:66px;font:600 15px var(--body);background:var(--card);border-radius:10px;padding:6px 12px;opacity:.95}
+.months{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+.mrow{display:flex;gap:4px;flex-wrap:wrap;flex:1 1 360px}
+.mrow button{min-width:52px;padding:0 10px}
+.mlabel.me{background:var(--ice);color:#06263d}
+.mlabel.rec{background:#06263d;color:#bfe9ff;border:1px solid #6cc8ff}
+.mini{display:flex;align-items:flex-end;gap:4px;height:70px;margin:12px 0 2px}
+.mini i{flex:1;background:var(--ice);border-radius:3px 3px 0 0;min-height:1px;opacity:.85}
+.mini i.on{opacity:1;outline:2px solid var(--ink);outline-offset:1px}
+.minil{display:flex;gap:4px;font-size:12px;color:var(--muted)}.minil span{flex:1;text-align:center}
+.pickstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 0;font-size:13px;color:var(--muted)}
+.pickstats b{display:block;font:400 18px var(--head);color:var(--ink)}
+.scatterwrap{margin:36px 0 10px}
+#scatter{width:100%;height:380px;display:block}
+#scatter text{font:12px var(--body);fill:var(--muted)}
+#scatter .dot{cursor:pointer}
+details.method{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+details.method summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media (max-width:640px){#monthBtns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#monthBtns button{flex:none}.mapmonth{top:auto;bottom:44px}}
+</style>
+<section id="map"><div class="wrap">
+  <p class="chap">VI · Where it piles up</p>
+  <h2>The snowiest places are lake shores and mountainsides, not the coldest towns</h2>
+  <p class="lede">Each column is a location's average snowfall in a year. Fairbanks is far colder than Syracuse but gets half the snow, because snow needs moisture as much as cold. Find your own place, turn the map, tap a column, or play the winter month by month.</p>
+  <form class="you card" id="youForm" autocomplete="off">
+    <label for="youQ"><b>Your snow</b> <span class="note">Type a US city or a ZIP code</span></label>
+    <div class="yourow"><div class="yousug"><input id="youQ" type="text" inputmode="search" placeholder="e.g. Pittsburgh or 07882" aria-describedby="youHelp" aria-autocomplete="list" aria-controls="youSug"><ul id="youSug" role="listbox" hidden></ul></div><button type="submit">Find my snow</button></div>
+    <div id="youOut" aria-live="polite"><p class="note" id="youHelp">The page compares you with the nearest of the 71 places on the map. Nothing you type leaves this page.</p></div>
+  </form>
+  <div class="chips" id="filters" role="group" aria-label="Filter by snow type"></div>
+  <div class="mapgrid">
+    <div class="mapbox">
+      <canvas id="mapCanvas" aria-label="3D map of the United States with a column for each location's average snowfall."></canvas>
+      <div id="labels"></div>
+      <div class="mapfind"><label class="sr" for="placeSel">Find a place</label><select id="placeSel"><option value="">Find a place…</option></select></div>
+      <div class="mapctl" role="group" aria-label="Map view"><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zHome" aria-label="Reset view" style="font-size:15px">⌂</button></div>
+      <div class="mapmonth" id="monthTag" aria-live="polite">Average year</div>
+      <div class="maphint">Drag to turn. Tap a column.</div>
+    </div>
+    <div>
+      <div class="card" id="pick" aria-live="polite"></div>
+      <ol class="rank" id="rank"></ol>
+    </div>
+  </div>
+  <div class="months" role="group" aria-label="Show a month">
+    <button type="button" id="mPlay" aria-label="Play the winter month by month">▶ Play the winter</button>
+    <div class="mrow" id="monthBtns"></div>
+    <button type="button" id="recToggle" aria-pressed="false">Show record setters</button>
+  </div>
+  <p class="note" id="monthNote">Month view stretches the columns 5 times taller so a single month is easy to compare. Record beams appear in the average-year view.</p>
+
+  <div class="scatterwrap">
+    <h3>Cold is not enough</h3>
+    <p class="note" style="margin:0 0 10px">Each dot is one place: its average January temperature against its average yearly snowfall. Below about 30°F, colder does not mean snowier. The tall outliers sit on lake shores and mountainsides where moisture is plentiful; the cold, dry plains stay modest. Tap a dot to see it on the map.</p>
+    <svg id="scatter" role="img" aria-label="Scatter chart of average January temperature against average yearly snowfall for the places on the map."></svg>
+  </div>
+  <div class="asides">
+    <div class="aside"><p class="k">By the numbers</p><big>73.2%</big><p>of the lower 48 was under snow on February 16, 2021, the most in NOAA's snow-cover database, which starts in 2003.</p><p class="src">NOAA NOHRSC, via The Weather Channel</p></div>
+    <div class="aside"><p class="k">By the numbers</p><big>18 million sq mi</big><p>of the Northern Hemisphere is snow covered in an average January, about 47 million square kilometers.</p><p class="src">NOAA Climate.gov; Rutgers Global Snow Lab</p></div>
+    <div class="aside"><p class="k">Try it</p><p>Play the winter and watch the Great Lakes columns peak in December and January while the mountains keep building into March and April.</p></div>
+  </div>
+  <details class="method"><summary>How the map is drawn</summary>
+    <p>Averages are NOAA 1991-2020 climate normals as listed in each place's Wikipedia climate table, from the station named there (usually the main airport). Tug Hill (12 NNW Hooker, NY) and South Bend use 1981-2010 tables. Donner Pass uses the Soda Springs station at 6,887 ft and Watertown the GHCN station in town. Monthly values are the same tables' monthly normals, so each place's months add up to its year. Alaska and Hawaii are shown as insets, not to scale. Sea-level cities with no measurable average, such as Miami and Los Angeles, are left off. "Your snow" uses a US city list from GeoNames (towns of 20,000 people or more) and the average location of each 3-digit ZIP code area, then picks the nearest place on the map, skipping mountain stations that are more than 25 miles away. Snowfall can change a lot over short distances, especially with elevation and near the Great Lakes, so your own total may differ.</p>
+  </details>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.panel{display:none}
+.panel.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:start}
+.panel canvas{width:100%;height:420px;display:block;border-radius:18px;border:1px solid var(--line)}
+.panel .stat{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 18px}
+.panel .stat div{border-top:3px solid var(--ink);padding-top:8px;flex:1 1 120px}
+.panel .stat strong{display:block;font-family:var(--head);font-weight:300;font-size:32px}
+.panel .stat span{font-size:14px;color:var(--muted)}
+.dt{font-weight:700;margin:4px 0}
+.zones{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.zones li{font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.zones li.heavy{background:var(--ink);color:var(--bg)}
+.zones li.rain{background:#2f86d6;color:#fff;border-color:#2f86d6}
+.zones li.mix{background:#8a5cff;color:#fff;border-color:#8a5cff}
+.south{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hb{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.hb .t{height:14px;border-radius:7px;background:var(--line)}
+.hb .t i{display:block;height:100%;border-radius:7px;background:var(--ice)}
+.hb b{text-align:right}
+@media (max-width:860px){.panel.on,.south{grid-template-columns:minmax(0,1fr)}.panel canvas{height:340px}}
+@media (max-width:640px){.hb{grid-template-columns:minmax(0,1fr) 4.5em}.hb .t{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="engines"><div class="wrap">
+  <p class="chap">VII · The snow machines</p>
+  <h2>Four ways the country gets buried</h2>
+  <p class="lede">Cold air is the easy part. The snowiest regions each have a machine that loads that cold air with moisture and forces it upward.</p>
+  <div class="tabs" role="tablist" aria-label="Snow machines">
+    <button role="tab" aria-pressed="true" data-p="lake">Lake effect</button>
+    <button role="tab" aria-pressed="false" data-p="mtn">Mountains</button>
+    <button role="tab" aria-pressed="false" data-p="coast">Nor'easters</button>
+    <button role="tab" aria-pressed="false" data-p="south">The rare South</button>
+  </div>
+
+  <div class="panel on" id="p-lake" role="tabpanel">
+    <div>
+      <h3>Lake effect: the Great Lakes snowbelts</h3>
+      <p>When frigid air crosses a lake that is still relatively warm, the lake heats and moistens the bottom of the air. It rises, cools and drops snow in narrow bands on the downwind shore. Hills wring out even more, which is why New York's Tug Hill Plateau often gets over 20 feet a winter.</p>
+      <div class="stat"><div><strong>240 in</strong><span>Tug Hill Plateau average (Hooker, NY)</span></div><div><strong>65 in</strong><span>in about two days, South Cheektowaga near Buffalo, Nov 2014</span></div></div>
+      <label class="ctl" for="lkW">Lake surface <span id="lkWV"></span><input type="range" id="lkW" min="33" max="60" value="45"></label>
+      <label class="ctl" for="lkA">Air about 5,000 ft up <span id="lkAV"></span><input type="range" id="lkA" min="-20" max="40" value="14"></label>
+      <label class="ctl" for="lkF">Distance over open water <span id="lkFV"></span><input type="range" id="lkF" min="20" max="200" step="5" value="130"></label>
+      <label class="ctl" style="display:flex;gap:10px;align-items:center" for="lkI"><input type="checkbox" id="lkI" style="width:22px;height:22px;accent-color:var(--ice)"> The lake has frozen over</label>
+      <div aria-live="polite"><p class="dt" id="lkDT"></p><div class="verdict" id="lkName"></div><p class="why" id="lkWhy"></p></div>
+    </div>
+    <canvas id="lakeCanvas" aria-label="Cross section of cold wind crossing a lake, with clouds building and snow falling on the downwind hills."></canvas>
+  </div>
+
+  <div class="panel" id="p-mtn" role="tabpanel">
+    <div>
+      <h3>Mountains: Pacific storms meet the Cascades and Sierra</h3>
+      <p>Moist ocean air slams into the mountains and is <button type="button" class="g" data-g="orographic">forced uphill</button>, where it cools and wrings out its moisture. The far side sits in a dry <button type="button" class="g" data-g="shadow">rain shadow</button>. Elevation is everything: Seattle averages 6.3 in of snow a year, while Paradise on Mount Rainier, about 60 miles away, averages 670.8 in.</p>
+      <div class="stat"><div><strong>670.8 in</strong><span>Paradise, Mount Rainier, 1991-2020 average</span></div><div><strong>1,122 in</strong><span>Paradise in the 1971-72 season</span></div></div>
+      <label class="ctl" for="mtM">Moisture in the storm <span id="mtMV"></span><input type="range" id="mtM" min="0" max="1" step="0.01" value="0.7"></label>
+      <label class="ctl" for="mtT">Temperature at the coast <span id="mtTV"></span><input type="range" id="mtT" min="34" max="58" value="44"></label>
+      <p class="why" id="mtWhy" aria-live="polite"></p>
+    </div>
+    <canvas id="mtnCanvas" aria-label="Cross section of a mountain range with clouds on the windward side, a snow level line and a dry rain shadow."></canvas>
+  </div>
+
+  <div class="panel" id="p-coast" role="tabpanel">
+    <div>
+      <h3>Nor'easters: the I-95 snowstorm</h3>
+      <p>A <button type="button" class="g" data-g="noreaster">nor'easter</button> is a coastal storm that pulls Atlantic moisture into cold air from Canada, with counterclockwise winds that blow from the northeast along the shore. Forecasters have long watched the "<button type="button" class="g" data-g="benchmark">benchmark</button>" at 40°N 70°W: a storm passing near it is the classic setup for heavy snow in the big Northeast cities.</p>
+      <div class="stat"><div><strong>27.5 in</strong><span>Central Park, Jan 2016, its biggest snowstorm on record</span></div><div><strong>1888</strong><span>The Great Blizzard: 58 in at Saratoga Springs</span></div></div>
+      <label class="ctl" for="csO">Storm track <span id="csOV"></span><input type="range" id="csO" min="-60" max="70" value="0"></label>
+      <ul class="zones" id="zones" aria-live="polite"></ul>
+      <p class="note">Simplified for illustration. Real outcomes also depend on how cold the air is ahead of the storm and how strong it gets.</p>
+    </div>
+    <canvas id="coastCanvas" aria-label="Map of the Northeast coast with a storm moving up the coast and bands of rain and snow to its northwest."></canvas>
+  </div>
+
+  <div class="panel" id="p-south" role="tabpanel">
+    <div>
+      <h3>The South: rare snow, outsized disruption</h3>
+      <p>Snow in the Deep South needs Arctic air and Gulf moisture to show up at the same time, which rarely happens. When it does, even a few inches can disrupt cities that rarely see snow. On January 21, 2025, a storm fed by the Gulf of Mexico, sometimes described as a Gulf version of lake effect, set snowfall records along the coast.</p>
+      <p>In February 2021, Winter Storm Uri left snow on most of the country, and more than 4.5 million Texas homes and businesses lost power. Texas officially counted 246 deaths.</p>
+    </div>
+    <div class="card">
+      <h3>January 21, 2025, against a normal year</h3>
+      <div id="southBars"></div>
+      <p class="note">Milton's 8.8 in beat Florida's previous record of 4 in (1954). New Orleans airport's 8 in beat 2.7 in from 1963. Averages are 1991-2020 normals.</p>
+    </div>
+  </div>
+
+  <div class="asides">
+    <div class="aside"><p class="k">Lake effect by the numbers</p><big>20 to 50 km</big><p>(12 to 30 mi): the typical width of a single lake-effect band, which can run 50 to 200 km downwind. Snowfall rates reach 2 to 3 in an hour; in the November 2014 Buffalo storm the band's edge neared 6 in an hour.</p><p class="src">NOAA/UCAR COMET MetEd; NWS Buffalo</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Forecasters compare the lake with the air at the <button type="button" class="g" data-g="mb850">850 mb level</button>, about 5,000 ft up: a difference of at least 13°C (23°F) makes bands. About 50 mi (80 km) of <button type="button" class="g" data-g="fetch">fetch</button> gives flurries; 100 mi (160 km) or more gives significant snow. An <button type="button" class="g" data-g="inversion">inversion</button> caps how tall the clouds can grow.</p><p class="src">MetEd; FOX Weather</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Ice shuts the machine off. The Great Lakes' average yearly maximum ice cover was about 53% from 1973 to 2023, and it has been shrinking about 5% per decade, leaving more open water for lake effect.</p><p class="src">NOAA GLERL; NOAA Research</p></div>
+  </div>
+</div></section>
+
+
+<style>
+.season{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.log{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.log li{position:relative;padding:0 0 22px 20px}
+.log li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ice);box-shadow:0 0 0 3px var(--bg)}
+.log .when{font-size:14px;color:var(--muted)}
+.log h3{margin:2px 0 4px;font-size:18px}
+.log p{margin:0;font-size:16px}
+.log .src{font-size:13px;color:var(--muted);margin-top:4px}
+.swe .hb{grid-template-columns:7.5em minmax(0,1fr) 4em}
+.swe .t{position:relative;overflow:visible}
+.swe .t::after{content:"";position:absolute;top:-4px;bottom:-4px;left:50%;width:2px;background:var(--ink);opacity:.5}
+.stamp{display:inline-block;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:0 0 16px}
+@media (max-width:900px){.season{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="season"><div class="wrap">
+  <p class="chap">VIII · This winter</p>
+  <h2>The 2026-27 season so far: a late start under a very strong El Niño</h2>
+  <p class="stamp">As of December 17, 2026</p>
+  <p class="lede">Alongside record-warm Great Lakes and a very strong El Niño, the Midwest and Great Lakes have had one of the slowest starts on record, with record-late first snows from Minneapolis to Chicago. Out West the season is split: California and Nevada started well above normal while Oregon and Washington lag far behind.</p>
+  <div class="season">
+    <ol class="log">
+      <li><div class="when">December 17 · national</div><h3>About a fifth of the map is white</h3><p>NOAA's national snow analysis showed about 20% of the area it covers under snow, up from about 5% a month earlier. The figures are provisional.</p><div class="src">NOAA NOHRSC National Snow Analyses</div></li>
+      <li><div class="when">December 14 · Chicago</div><h3>Latest first flakes on record</h3><p>Snow began at O'Hare at 9:25 a.m., the latest first observed snowfall in 142 years of records, beating December 5, 1999. Only 0.2 in fell at O'Hare.</p><div class="src">Chicago Sun-Times, citing the National Weather Service</div></li>
+      <li><div class="when">December 9 to 14 · Cascades and Rockies</div><h3>The West finally loads up</h3><p>The National Weather Service warned of 10 to 14 in for the Oregon and Washington Cascades. Resorts reported 5-day totals of 31 in at Stevens Pass, 30 in at Timberline, 21 in at Steamboat and 17 in at Alta.</p><div class="src">OPB, citing NWS Portland; OpenSnow (resort reports)</div></li>
+      <li><div class="when">December 12 · Minneapolis-St. Paul</div><h3>A three-week record</h3><p>The Twin Cities' first trace of snow came December 12, 21 days later than the previous latest first trace (November 21, 1953). Fall 2026 was Minnesota's warmest meteorological autumn on record.</p><div class="src">Minnesota DNR State Climatology Office</div></li>
+      <li><div class="when">December 10 · Great Lakes</div><h3>Record-warm lakes, no lake effect yet</h3><p>December lake temperatures were the highest in NOAA's satellite record back to 1995, with Lake Erie near 49°F, about 6°F above normal. Cleveland, Buffalo and Erie had yet to see measurable snow. Warm water loads more moisture into cold air, so once Arctic air arrives the <button type="button" class="g" data-g="lake">lake-effect</button> season could run long.</p><div class="src">AccuWeather, citing NOAA CoastWatch data</div></li>
+      <li><div class="when">December 10 · Pacific</div><h3>A very strong El Niño expected</h3><p>NOAA's Climate Prediction Center kept its <button type="button" class="g" data-g="enso">El Niño</button> advisory in place, with a very strong event expected to peak this winter and fade by spring 2027.</p><div class="src">NOAA Climate Prediction Center; summary by Watchers.news</div></li>
+      <li><div class="when">October 15 · national</div><h3>The outlook</h3><p>NOAA's winter outlook favored a warmer than average northern tier, Midwest and much of the East, wetter than average conditions across the southern tier and East Coast, and drier than average parts of the northern Rockies and Great Lakes. NOAA does not forecast seasonal snowfall totals.</p><div class="src">NOAA</div></li>
+    </ol>
+    <div class="card swe">
+      <h3>Western <button type="button" class="g" data-g="swe">snowpack</button> on December 1</h3>
+      <p class="note" style="margin:0 0 8px">Snow water equivalent as a percent of the December 1 median. The center line is a normal start.</p>
+      <div id="sweBars"></div>
+      <p class="note">NRCS SNOTEL data as reported by Unofficial Networks, preliminary. The December 3 Drought Monitor gave somewhat different regional numbers, so exact values depend on the product. Early-season percentages swing widely because the median is still small.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.math{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.glass{display:flex;gap:24px;align-items:flex-end;height:260px;padding:16px 8px 0;border-bottom:3px solid var(--ink)}
+.glass div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:15px;color:var(--muted);text-align:center}
+.glass b{color:var(--ink);font:600 16px var(--body)}
+.glass i{display:block;width:70%;border-radius:10px 10px 0 0;transition:height .35s}
+#gW{background:#3d8fe0}#gS{background:repeating-linear-gradient(135deg,#fff 0 8px,#e7f1fa 8px 16px);border:1.5px solid var(--line);border-bottom:0}
+.out{font-family:var(--head);font-size:clamp(36px,5.2vw,58px);font-weight:300;line-height:1.05;color:var(--ice)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+@media (max-width:860px){.math{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="math"><div class="wrap">
+  <p class="chap">IX · Snow math</p>
+  <h2>An inch of water can fall as ten inches of snow, or twenty-five</h2>
+  <p class="lede">The textbook <button type="button" class="g" data-g="ratio">snow-to-liquid ratio</button> says 10 inches of snow melts down to 1 inch of water, but real snow runs from about 10 to 1 to 25 to 1 or more, and wet snow near freezing can pack even denser. The fluffiest snow falls when it is near 15°F at the ground. Set up a storm, then see what it puts on your driveway.</p>
+  <div class="math">
+    <div class="card">
+      <div class="chips" id="mPresets" role="group" aria-label="Storm presets"></div>
+      <label class="ctl" for="mL">Water in the storm <span id="mLV"></span><input type="range" id="mL" min="0.1" max="2" step="0.05" value="0.8"></label>
+      <label class="ctl" for="mT">Temperature while it snows <span id="mTV"></span><input type="range" id="mT" min="2" max="34" value="24"></label>
+      <div class="glass"><div><b id="gWv"></b><i id="gW"></i>Melted water</div><div><b id="gSv"></b><i id="gS"></i>Snow on the ground</div></div>
+      <p><span class="out" id="mDepth"></span><br><span id="mRatio" class="note"></span></p>
+    </div>
+    <div class="card">
+      <h3>What it weighs on your driveway</h3>
+      <div class="row2">
+        <label class="ctl" for="mDl">Length <span id="mDlV"></span><input type="range" id="mDl" min="10" max="100" step="5" value="40"></label>
+        <label class="ctl" for="mDw">Width <span id="mDwV"></span><input type="range" id="mDw" min="8" max="40" step="2" value="20"></label>
+      </div>
+      <div class="out" id="mWeight"></div>
+      <p id="mWhy"></p>
+      <p class="note">Weight depends only on the water: every inch of melted water spread over a square foot weighs about 5.2 lb, no matter how fluffy the snow. Ratios here are a simplified curve based on NOAA Weather Prediction Center guidance and regional averages of about 10 to 15:1.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <h3>From powder to glacier ice</h3>
+    <p class="note" style="margin:0 0 6px">Density in kilograms per cubic meter. Fresh powder is mostly air; as snow settles and recrystallizes it squeezes the air out, until at 917 it is solid ice.</p>
+    <div class="ladder" id="ladder"></div>
+    <p class="note">Roland Stull, Practical Meteorology, Table 7-6. Measured fresh snow in Colorado and Wyoming averaged 72 to 103 kg/m³ by site, with single days from 10 to 257 (Judson and Doesken).</p>
+  </div>
+  <div class="asides">
+    <div class="aside"><p class="k">By the numbers</p><big>About 95% air</big><p>by volume in a fresh, fluffy snowpack. All those pores trap sound, which is why a snowy street goes quiet, until a crust forms and reflects it again.</p><p class="src">Capelli et al. (2016); AccuWeather</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Fresh snow conducts heat about as poorly as mineral wool insulation, roughly 55 times worse than solid ice. That blanket keeps soil, roots and hibernating animals far warmer than the air above.</p><p class="src">University of Zurich; Sturm et al. (1997)</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Fresh snow reflects 80 to 90% of sunlight (its <button type="button" class="g" data-g="albedo">albedo</button>); melting snow about 40%. Snow that survives keeps the ground cold by bouncing sunlight back to space.</p><p class="src">IPCC AR4; NASA Earthdata; Wikipedia, "Albedo"</p></div>
+    <div class="aside"><p class="k">How it is measured</p><p>In the West, automated <button type="button" class="g" data-g="snotel">SNOTEL</button> stations weigh the snowpack on fluid-filled "snow pillows" and report its water content, more than 800 sites in remote watersheds.</p><p class="src">USDA NRCS; drought.gov</p></div>
+  </div>
+</div></section>
+
+
+<style>
+.deepbox{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+#deepCanvas{display:block;width:100%;height:clamp(460px,62vh,640px);touch-action:pan-y}
+.deepbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;margin:16px 0 0}
+#deepStatus{margin:0;color:var(--muted)}
+@media (max-width:640px){#deepPresets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 6px}#deepPresets button{flex:none;white-space:nowrap}}
+</style>
+<section id="deep"><div class="wrap">
+  <p class="chap">X · How deep is that?</p>
+  <h2>Stack up a year of Syracuse snow and it would stand as tall as a school bus. Mount Baker's record season would bury a nine-story apartment building.</h2>
+  <p class="lede">Snowfall totals add up every inch that falls, as if none of it ever settled or melted. Real snowpacks compress and thaw, so the snow on the ground is always shallower. Still, stacking the totals next to familiar things shows just how much falls.</p>
+  <div class="chips" id="deepPresets" role="group" aria-label="Snowfall examples"></div>
+  <div class="deepbox"><canvas id="deepCanvas" aria-label="Scale drawing comparing a depth of snow with a person, a car, a mailbox, a house, a school bus and other familiar objects."></canvas></div>
+  <div class="deepbar">
+    <label class="ctl" for="deepR" style="margin:0">Snow depth <span id="deepV"></span><input type="range" id="deepR" min="0" max="1200" step="1" value="128"></label>
+  </div>
+  <p id="deepStatus" aria-live="polite"></p>
+</div></section>
+
+<style>
+.regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.regions .card{display:flex;flex-direction:column;gap:6px}
+.regions strong{font-family:var(--head);font-weight:300;font-size:clamp(32px,3.6vw,46px);line-height:1.05;color:var(--ice)}
+.regions h3{margin:0;font-size:17px}
+.regions p{margin:0;font-size:16px}
+.regions .wide{grid-column:span 2}
+.trend-chart{margin-top:16px}
+#trendBars .hb{grid-template-columns:8.5em minmax(0,1fr) 9em}
+@media(max-width:640px){#trendBars .hb{grid-template-columns:minmax(0,1fr) 9em}#trendBars .hb .t{grid-column:1/-1;grid-row:2}}
+#trendBars .hb .t{background:transparent;direction:rtl}
+#trendBars .hb .t i{background:#e0663c}
+@media (max-width:900px){.regions{grid-template-columns:minmax(0,1fr)}.regions .wide{grid-column:auto}}
+</style>
+<section id="impacts"><div class="wrap">
+  <p class="chap">XI · What snow does</p>
+  <h2>The same snow means water in the West and gridlock in the East</h2>
+  <p class="lede">Where snow falls changes what it does. In the mountains it is a reservoir, on the lake shores it is a way of life, and in the South a few inches can close a city.</p>
+  <div class="regions">
+    <div class="card wide"><h3>The West: snowpack is the water supply</h3><strong>60 to 80%</strong><p>of the annual water supply for more than 70 million people in the western US comes from Rocky Mountain <button type="button" class="g" data-g="swe">snowpack</button> melting in spring and summer, according to the USGS. Snow is a reservoir that fills in winter and drains when farms and cities need it.</p></div>
+    <div class="card"><h3>Great Lakes: built for it</h3><strong>127.8 in</strong><p>Syracuse's average snowfall, the most of any city over 100,000 people on this page's map. Even snowbelt cities can be overwhelmed: Buffalo's December 2022 blizzard killed at least 31 people in Erie County.</p></div>
+    <div class="card"><h3>When the roads shut down</h3><strong>$300 to 700M</strong><p>lost per state when a major snowstorm shuts roads for a day, in a 2010 study for the American Highway Users Alliance. Hourly workers bore nearly two-thirds of the direct losses.</p></div>
+    <div class="card"><h3>The South</h3><strong>4.5 million+</strong><p>Texas homes and businesses lost power in the February 2021 winter storm, when Dallas-Fort Worth fell to -2°F.</p></div>
+    <div class="card"><h3>Everywhere: the roads</h3><strong>1,300+ deaths</strong><p>and about 116,800 injuries a year in crashes on snowy, slushy or icy pavement, per the Federal Highway Administration. State and local agencies spend over $2.3 billion a year on snow and ice control.</p></div>
+  </div>
+  <div class="card trend-chart">
+    <h3>Western snowpack has shrunk at most of the places it is measured</h3>
+    <p class="note" style="margin:0 0 12px">Average change in April 1 <button type="button" class="g" data-g="swe">snow water equivalent</button>, 1955 to 2020, at long-term measurement sites, by state. From 1955 to 2020, April snowpack declined at 86% of about 665 sites, an average drop of about 19%. Oregon's sites lost the most: 52 of 54 declined.</p>
+    <div id="trendBars"></div>
+    <p class="note">US EPA Climate Change Indicators: Snowpack (data from the EPA indicator map service). States with fewer than 20 sites are left out. Bars show each state's mean percent change across its sites.</p>
+  </div>
+
+  <div class="asides">
+    <div class="aside"><p class="k">By the numbers</p><big>23</big><p>people die in avalanches in the US in an average winter, over the last 10 seasons. The worst recent season, 2020-21, had 37.</p><p class="src">Colorado Avalanche Information Center</p></div>
+    <div class="aside"><p class="k">Field note</p><p>Snowpack is a reservoir that fills in winter and drains through spring and summer, right when farms and cities need water most. A warmer winter can bring the same precipitation as rain, which runs off early.</p><p class="src">USGS; US EPA</p></div>
+  </div>
+</div></section>
+
+<style>
+.rec .hb{grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em}
+.rec .hb .t i{background:var(--blue)}
+.rec .hb small{display:block;color:var(--muted);font-size:13px}
+@media (max-width:640px){.rec .hb{grid-template-columns:minmax(0,1fr) 5.5em}.rec .hb .t{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="records" class="rec"><div class="wrap">
+  <p class="chap">XII · The record book</p>
+  <h2>The record book is written in the mountains</h2>
+  <p class="lede">Nearly all of the deepest US snow records come from Pacific mountains and Colorado's high country, where storms stall against the slopes.</p>
+  <div id="recBars"></div>
+  <p class="note">A 77 in 24-hour total at Montague, NY in January 1997 was reviewed and rejected because the snow board was measured too often, so Silver Lake's 1921 record stands. The 15 in Fort Keogh flake is an eyewitness account, not a measurement.</p>
+
+  <div class="asides">
+    <div class="aside"><p class="k">Lake-effect records</p><big>199.4 in</big><p>Buffalo's snowiest season, 1976-77. In the 2014-15 winter, Hooker on the Tug Hill Plateau logged 274.0 in.</p><p class="src">NWS Buffalo</p></div>
+    <div class="aside"><p class="k">Field note</p><p>New York's official 24-hour record is 49 in at Watertown, November 14 to 15, 1900.</p><p class="src">Weather Underground (Christopher Burt); The Weather Channel</p></div>
+  </div>
+</div></section>
+
+<style>
+.quiz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.quiz .card{display:flex;flex-direction:column;gap:10px}
+.quiz h3{font-size:17px;margin:0}
+.quiz .opts{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.quiz .opts button{text-align:left;border-radius:12px;padding:10px 14px;min-height:44px}
+.quiz .opts button.right{background:#1f9d6b;border-color:#1f9d6b;color:#fff}
+.quiz .opts button.wrong{background:var(--accent);border-color:var(--accent);color:#fff}
+.quiz .ans{display:none;margin:0;font-size:16px}
+.quiz .card.done .ans{display:block}
+.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 20px;font-size:18px}
+.score b{font-family:var(--head);font-weight:300;font-size:34px;color:var(--ice)}
+@media (max-width:900px){.quiz{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.quiz{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="quiz"><div class="wrap">
+  <p class="chap">XIII · Test yourself</p>
+  <h2>Snow or no? Test yourself</h2>
+  <p class="score" aria-live="polite"><span><b id="qScore">0</b> of <span id="qOf">8</span> right</span><button type="button" id="qReset">Start over</button></p>
+  <div class="quiz" id="quizGrid"></div>
+</div></section>
+
+<style>
+footer{background:var(--deep);color:#d4e6f6;padding:48px 0 60px}
+footer h2{color:#fff;font-size:24px}
+footer ul{columns:2 320px;gap:28px;padding-left:18px;margin:0;font-size:15px}
+footer li{margin:0 0 6px;break-inside:avoid}
+footer a{color:#9fd0ff}
+</style>
+<style>
+#gpop{position:absolute;z-index:30;max-width:min(340px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.25);font-size:15px}
+#gpop b{display:block;font:600 17px var(--head);margin:0 0 4px}
+button.g{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:0;border-radius:0;border-bottom:1.5px dotted var(--ice);cursor:help}
+button.g:hover{color:var(--ice)}
+#tour{position:fixed;z-index:40;left:50%;bottom:16px;transform:translateX(-50%);width:min(680px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 18px 50px rgba(0,0,0,.3);display:grid;gap:10px}
+#tour[hidden]{display:none}
+#tour p{margin:0}
+#tour .tn{font-size:14px;color:var(--muted)}
+#tour .tb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#tour .tb button:last-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lowpow{display:flex;gap:10px;align-items:center;margin:20px 0 0;font-size:15px}
+.lowpow input{width:22px;height:22px;accent-color:var(--ice)}
+</style>
+<div id="gpop" role="dialog" aria-modal="false" hidden><b id="gpopT"></b><span id="gpopD"></span></div>
+<div id="tour" role="dialog" aria-label="Guided tour" hidden><p class="tn" id="tourN"></p><p id="tourT"></p><div class="tb"><button type="button" id="tourX">Exit</button><button type="button" id="tourB">Back</button><button type="button" id="tourF">Next</button></div></div>
+<footer id="sources"><div class="wrap">
+  <p style="margin:0 0 28px;max-width:70ch">Designed and built by <a href="../">Connor Allen</a> with Claude (Anthropic) as a collaborator, December 2026: Claude Opus as the orchestrator over Sonnet and Haiku subagents for research, data gathering, simulator builds and three independent fact-checks. Snowfall averages are NOAA 1991-2020 climate normals; season notes are dated and reflect reports published on or before December 17, 2026. 3D graphics use three.js (MIT license).</p>
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.its.caltech.edu/~atomic/snowcrystals/primer/primer-old.htm">Snowflake Primer, K. Libbrecht, Caltech</a></li>
+    <li><a href="https://nsidc.org/learn/parts-cryosphere/snow/science-snow">Science of Snow, NSIDC</a></li>
+    <li><a href="https://www.weather.gov/ama/winterpreciptypes">Winter precipitation types, NWS Amarillo</a></li>
+    <li><a href="https://www.weather.gov/arx/why_wintrymix">Why a wintry mix, NWS La Crosse</a></li>
+    <li><a href="https://www.wpc.ncep.noaa.gov/research/snow2a/tsld030.htm">Snow-to-liquid ratios, NOAA Weather Prediction Center</a></li>
+    <li><a href="https://weather.com/storms/winter/news/2024-01-22-snow-ratio-forecast-snowfall-united-states">Regional snow ratios, The Weather Channel</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Lake-effect_snow">Lake-effect snow, Wikipedia</a></li>
+    <li><a href="https://www.weather.gov/buf/lake1415_stormb.html">November 2014 lake-effect storm, NWS Buffalo</a></li>
+    <li><a href="https://www.npr.org/2022/12/27/1145589871/buffalo-winter-storm-aftermath">Buffalo blizzard aftermath, NPR</a></li>
+    <li><a href="https://www.nesdis.noaa.gov/about/k-12-education/severe-weather/what-noreaster">What is a nor'easter, NOAA NESDIS</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/January_2016_United_States_blizzard">January 2016 blizzard, Wikipedia</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Blizzard_of_1888">Blizzard of 1888, Wikipedia</a></li>
+    <li><a href="https://weather.com/storms/winter/news/2022-11-18-snowfall-records-united-states-days-month-season">US snowfall records, The Weather Channel</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Paradise,_Washington">Paradise, Washington, Wikipedia</a></li>
+    <li><a href="https://currentresults.com/Weather-Extremes/US/snowiest-cities.php">Snowiest US cities, Current Results</a></li>
+    <li><a href="https://www.scientificamerican.com/article/rare-record-florida-snow-explained/">Record Florida snow explained, Scientific American</a></li>
+    <li><a href="https://www.cbsnews.com/news/maps-snow-totals-2025-southern-us">2025 Southern snow totals, CBS News</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/2021_Texas_power_crisis">2021 Texas power crisis, Wikipedia</a></li>
+    <li><a href="https://www.usgs.gov/news/featured-story/april-showers-may-bring-may-flowers-winter-snow-water-bank">Snow as a water bank, USGS</a></li>
+    <li><a href="https://prnewswire.com/news-releases/on-heels-of-polar-vortex-several-snow-falls-american-highway-users-alliance-releases-new-data-highlighting-importance-and-benefits-of-safe-winter-road-operations-242549231.html">Cost of snowstorm shutdowns, American Highway Users Alliance</a></li>
+    <li><a href="https://ops.fhwa.dot.gov/Weather/weather_events/snow_ice.htm">Snow and ice, Federal Highway Administration</a></li>
+    <li><a href="https://epa.gov/climate-indicators/climate-change-indicators-snowpack">Snowpack indicator, US EPA</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Ukichiro_Nakaya">Ukichiro Nakaya, Wikipedia</a></li>
+    <li><a href="https://weather.com/storms/winter/news/2024-02-12-northeast-snow-40-70-benchmark">The 40/70 benchmark, The Weather Channel</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Wilson_Bentley">Wilson Bentley, Wikipedia</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Snowflake">Snowflake, Wikipedia</a></li>
+    <li><a href="https://www.koaa.com/weather-science/2019/03/22/how-can-it-possibly-snow-when-it-is-40-or-even-50-degrees-outside/">Snow in the 40s, KOAA</a></li>
+    <li><a href="https://wgntv.com/weather/weather-blog/how-fast-do-snowflakes-usually-fall/amp/">How fast snowflakes fall, WGN-TV</a></li>
+    <li><a href="https://www.nationalgeographic.com/environment/article/thundersnow-lightning-winter-weather-phenomenon">Thundersnow, National Geographic</a></li>
+    <li><a href="https://arcticnet.ca/get-to-know-watermelon-snow/">Watermelon snow, ArcticNet</a></li>
+    <li>City averages and monthly normals: NOAA 1991-2020 normals from each place's Wikipedia climate table (Soda Springs station for Donner Pass; Tug Hill from the 12 NNW Hooker, NY 1981-2010 table)</li>
+    <li>"Your snow" city list: GeoNames (CC BY 4.0) via the all-the-cities package; ZIP code areas from the zipcodes package</li>
+    <li><a href="https://www.nohrsc.noaa.gov/nsa/">National Snow Analyses, NOAA NOHRSC</a></li>
+    <li><a href="https://chicago.suntimes.com/weather/2026/12/14/first-snow-record">Chicago's latest first snow, Chicago Sun-Times</a></li>
+    <li><a href="https://www.dnr.state.mn.us/climate/journal/late-first-snows-2026.html">Late first snows of 2026, Minnesota DNR</a></li>
+    <li><a href="https://www.accuweather.com/en/winter-weather/great-lakes-heat-wave-could-lead-to-heavy-lake-effect-snow/1972309">Record-warm Great Lakes, AccuWeather</a></li>
+    <li><a href="https://www.opb.org/article/2026/12/09/weather-oregon-cascades-snow-safety/">Cascades winter storm warning, OPB</a> and <a href="https://opensnow.com/dailysnow/usandcanada/post/45602">resort totals, OpenSnow</a></li>
+    <li><a href="https://unofficialnetworks.com/2026/12/01/california-snowpack-december-2026-washington-oregon/">December 1 western snowpack, Unofficial Networks (NRCS data)</a></li>
+    <li><a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">ENSO discussion, NOAA Climate Prediction Center</a> and <a href="https://watchers.news/2026/12/10/noaa-lowers-chance-of-historic-strength-el-nino-to-25-but-very-strong-event-remains-likely/">summary, Watchers.news</a></li>
+    <li><a href="https://www.noaa.gov/node/16809">2026-27 winter outlook, NOAA</a></li>
+    <li><a href="https://www.snowcrystals.com/">SnowCrystals.com</a>, <a href="https://www.its.caltech.edu/~atomic/snowcrystals/alike/alike.htm">"Are Snowflakes Really All Different?"</a> and <a href="https://www.its.caltech.edu/~atomic/snowcrystals/designer1/designer1.htm">"Designer Snowflakes"</a>, K. Libbrecht</li>
+    <li><a href="https://arxiv.org/pdf/1910.06389">Snow Crystals (2019), K. Libbrecht, arXiv</a> and <a href="https://ar5iv.arxiv.org/html/0911.4267">triangular crystals, Libbrecht and Arnold</a></li>
+    <li><a href="https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet102/Ch07-precipitation-v102.pdf">Practical Meteorology, ch. 7, R. Stull, UBC</a></li>
+    <li><a href="https://www.arxiv.org/pdf/2406.08737">Snow settling speeds in Minnesota, Li, Guala and Hong (2024)</a> and <a href="https://gpm.nasa.gov/resources/faq/how-fast-do-raindrops-fall">raindrop speeds, NASA GPM</a></li>
+    <li><a href="https://www.inscc.utah.edu/~garrett/ewExternalFiles/Fall%20speeds%20and%20masses%20of%20solid%20precipitation%20particles.pdf">Fall speeds of solid precipitation, Locatelli and Hobbs (1974)</a></li>
+    <li><a href="https://mountainscholar.org/handle/10217/169849">Density of fresh snow, Judson and Doesken</a>; <a href="https://microsite.geo.uzh.ch/alpecole/static/course/lessons/04/04q.htm">thermal conductivity, University of Zurich</a></li>
+    <li><a href="https://www.slf.ch/fileadmin/user_upload/WSL/Mitarbeitende/schweizj/Capelli_etal_Acoustics_waves_snow_CRST_2016.pdf">Acoustic waves in snow, Capelli et al. (2016)</a>; <a href="https://archive.ipcc.ch/publications_and_data/ar4/wg1/en/ch4s4-2.html">snow albedo, IPCC AR4</a></li>
+    <li><a href="https://www.seh.ox.ac.uk/blog/johannes-kepler-on-snowflakes">Kepler on snowflakes, Oxford</a>; <a href="https://www.its.caltech.edu/~atomic/snowcrystals/earlyobs/earlyobs.htm">early snow crystal observations, Caltech</a></li>
+    <li><a href="https://publicdomainreview.org/essay/the-snowflake-man-of-vermont">The Snowflake Man of Vermont, The Public Domain Review</a></li>
+    <li><a href="https://archive.org/stream/writingshenrydav14thor/writingshenrydav14thor_djvu.txt">Thoreau's journal, 1855-56, Internet Archive</a></li>
+    <li><a href="https://www.meted.ucar.edu/norlat/snow/ocean_effect_case/topics.php">Lake-effect snow, NOAA/UCAR COMET MetEd</a>; <a href="https://www.glerl.noaa.gov/data/ice">Great Lakes ice cover, NOAA GLERL</a></li>
+    <li><a href="https://weather.com/storms/winter/news/2021-02-17-snow-cover-united-states-most-widespread-since-2003">Record US snow cover, The Weather Channel</a>; <a href="https://www.climate.gov/news-features/blogs/beyond-data/happy-snow-new-year-ncei">Northern Hemisphere snow cover, Climate.gov</a></li>
+    <li><a href="https://avalanche.state.co.us/accidents/statistics-and-reporting">Avalanche statistics, Colorado Avalanche Information Center</a>; <a href="https://www.nrcs.usda.gov/resources/education-and-teaching-materials/water-and-climate-data-collection-and-stewardship">SNOTEL, USDA NRCS</a></li>
+    <li><a href="https://www.weather.gov/buf/BuffaloSnow">Buffalo snowfall records, NWS Buffalo</a>; <a href="https://www.wunderground.com/cat6/Summary-US-State-Historical-Snowfall-Extremes">state snowfall extremes, Weather Underground</a></li>
+    <li><a href="https://www.spc.noaa.gov/publications/goss/kaingoss.pdf">The melting effect as a factor in precipitation-type forecasting, Kain, Goss and Baldwin (2000)</a></li>
+    <li><a href="https://www.atmos.albany.edu/facstaff/jminder/research/minder_kingsmill_2013.pdf">Snow-level lowering in Sierra Nevada storms, Minder and Kingsmill (2013)</a></li>
+    <li><a href="https://www.nature.com/articles/s41467-018-03629-7">Rain-snow temperature thresholds, Jennings et al. (2018), Nature Communications</a></li>
+    <li><a href="https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet/Ch04-Moist.pdf">Practical Meteorology, ch. 4 (wet-bulb formula of Stull, 2011), R. Stull, UBC</a></li>
+    <li><a href="https://www.weather.gov/media/wrh/online_publications/TAs/ta9610.pdf">Redding snow of January 1996, NWS Western Region</a>; <a href="https://www.weather.gov/media/wrh/online_publications/TAs/TA1901.pdf">wet-bulb snow levels, NWS Western Region</a></li>
+    <li><a href="https://openstax.org/books/physics/pages/11-3-phase-change-and-latent-heat">Phase change and latent heat, OpenStax</a></li>
+    <li>Object heights: CDC FastStats (adult height), Kelley Blue Book (Toyota Camry and RAV4), USPS (mailboxes), MUTCD (stop signs), NBA rules (rim), Blue Bird (school bus), Smithsonian (giraffe), NPS (moose); house heights are typical ranges</li>
+  </ul>
+  <label class="lowpow" for="lowPow"><input type="checkbox" id="lowPow"> Low-power mode (lighter graphics for older phones; turns on by itself if the page runs slowly)</label>
+</div></footer>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
