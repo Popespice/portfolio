@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- hardening -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P3jCIIuP9G6TE2nOABlIttzS+9ajbCc9dwLzZtvh9tU=' 'sha256-jMcUOmghM8Yt2UheFmpSMtjHZMv9LDxUaEpd/prsKoU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-P3jCIIuP9G6TE2nOABlIttzS+9ajbCc9dwLzZtvh9tU=' 'sha256-kIR/HVdOP1CJq/vG9kWnOibXg8epH+tswoasN9p9KTE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <!-- /hardening -->
@@ -564,8 +564,17 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
           </div>
         </div>
         <div class="col" data-col="shipped">
-          <div class="col-h"><i class="st full" aria-hidden="true"></i><span>Shipped</span><span class="n">3</span></div>
+          <div class="col-h"><i class="st full" aria-hidden="true"></i><span>Shipped</span><span class="n">4</span></div>
           <div class="cards">
+            <button class="card" type="button" data-p="snow" aria-haspopup="dialog">
+              <span class="thumb"><img src="assets/snow_card.webp" alt="" width="1100" height="619" loading="lazy"></span>
+              <span class="c-body">
+                <span class="c-top"><span class="kind">Field guide</span><span class="pill green">Shipped</span></span>
+                <span class="c-title">Snow, from cloud to curb</span>
+                <span class="c-desc">An interactive field guide to snow in the US, with glassy 3D ice crystals, live weather simulators and a 3D snowfall map.</span>
+                <span class="c-foot"><span class="tags"><span>Three.js</span><span>WebGL</span><span>Canvas</span></span><span class="metric"><b>Dec</b> 2026</span></span>
+              </span>
+            </button>
             <button class="card" type="button" data-p="flyway" aria-haspopup="dialog">
               <span class="thumb fl"><img src="assets/flyway_card.webp" alt="" width="1100" height="619"><canvas aria-hidden="true"></canvas></span>
               <span class="c-body">
@@ -634,6 +643,7 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
             <ul class="changes">
               <li><span class="tag b">Running</span><span>A job search agent that reads a few hundred postings every weekday and keeps my application tracker current</span></li>
               <li><span class="tag g">Shipped</span><span>Unemployment Wrapped, my 2026 job hunt told as an animated year in review</span></li>
+              <li><span class="tag g">Shipped</span><span>Snow, from cloud to curb, an interactive field guide to snow with 3D ice crystals and live weather simulators</span></li>
               <li><span class="tag g">Shipped</span><span>The River Overhead, an illustrated atlas of fall bird migration through the Northeast</span></li>
               <li><span class="tag g">Shipped</span><span>Painted Leaves, a field guide to fall color with watercolors painted in code</span></li>
               <li><span class="tag g">Released</span><span>Grackle v0.11.0, backed by about 1,700 tests and 28 architecture decision records</span></li>
@@ -699,7 +709,7 @@ canvas.cv { display: block; width: 100%; touch-action: none; }
         <tbody>
           <tr><th scope="row">Product</th><td><div class="chips"><span>Roadmap strategy</span><span>Requirements and PRDs</span><span>A/B testing</span><span>Agile and Scrum</span></div></td><td class="ev">Pricing experiments and checkout flows on Elder Scrolls Online</td></tr>
           <tr><th scope="row">Analytics</th><td><div class="chips"><span>SQL</span><span>Tableau</span><span>Grafana</span><span>Splunk</span><span>ARPU, LTV and churn forecasting</span></div></td><td class="ev">Weekly performance and forecast decks and churn forecasting at Zenimax; Fortnite&rsquo;s SQL ingest and export at Epic</td></tr>
-          <tr><th scope="row">AI and operations</th><td><div class="chips"><span>LLM-assisted development</span><span>Workflow automation</span><span>API troubleshooting</span><span>Incident management</span></div></td><td class="ev">Primary stakeholder for LLM-assisted tools at Epic; a daily job search agent built on Claude scheduled tasks and subagents; Painted Leaves and The River Overhead, built with Claude</td></tr>
+          <tr><th scope="row">AI and operations</th><td><div class="chips"><span>LLM-assisted development</span><span>Workflow automation</span><span>API troubleshooting</span><span>Incident management</span></div></td><td class="ev">Primary stakeholder for LLM-assisted tools at Epic; a daily job search agent built on Claude scheduled tasks and subagents; Painted Leaves, The River Overhead and a field guide to snow, built with Claude</td></tr>
           <tr><th scope="row">Tools</th><td><div class="chips"><span>Jira</span><span>Confluence</span><span>Salesforce</span><span>Statsig</span><span>GitHub Actions</span><span>Figma</span><span>Miro</span><span>Slack</span></div></td><td class="ev">Day to day</td></tr>
         </tbody>
       </table>
@@ -1440,6 +1450,11 @@ const Kit = (() => {
       props: [['Released', 'December 2026'], ['Type', 'Animated year in review'], ['Data', 'LinkedIn Job tracker, confirmation emails, my application tracker and the job agent\u2019s logs'], ['Stack', 'HTML, CSS motion, Canvas, Claude subagents']],
       hl: ['Two data sources merged company by company: every card in my LinkedIn Job tracker plus the confirmation emails still in my inbox', 'A Sonnet subagent pulled the tracker, a Haiku subagent rebuilt the email list, and a second Haiku pass fact-checked every number before it shipped', 'Seventeen cards of motion design, with a single canvas drawing all 903 applications so the heaviest card stays smooth'],
       links: [['Open Unemployment Wrapped', 'unemployment-wrapped/', 1]] },
+    snow: { name: 'Snow, from cloud to curb', kind: 'Field guide', demo: null, shot: ['assets/snow.webp', 'Snow, from cloud to curb, opening on a glassy 3D snowflake turning against a night sky'],
+      desc: 'An interactive field guide to snow in the United States: how a crystal grows, why it falls as snow, sleet or rain, where it piles up and what it does when it lands. Built with Claude as a collaborator, with Opus orchestrating Sonnet and Haiku subagents for the research, data gathering, simulators and three independent fact-checks.',
+      props: [['Released', 'December 2026'], ['Type', 'Field guide'], ['Data', 'NOAA 1991-2020 climate normals, NWS case studies, EPA snowpack trends'], ['Stack', 'Three.js, WebGL, Canvas, Claude subagents']],
+      hl: ['A three.js crystal lab grows glassy snowflakes across the Nakaya diagram, and a steering game turns your flake\u2019s path through the cloud into its shape', 'A 3D map of snowfall normals for 71 places, month by month, with a lookup for about 2,500 towns and every ZIP code prefix', 'Live simulators for lake-effect bands, mountain snow, nor\u2019easters and a column of air cooled by melting snow until rain turns to snow'],
+      links: [['Open the field guide', 'snow/', 1]] },
     flyway: { name: 'The River Overhead', kind: 'Migration atlas', demo: 'flyway', shot: ['assets/flyway.webp', 'The River Overhead, opening on a watercolor of the Delaware Water Gap at dusk with migrating birds overhead'],
       desc: 'An illustrated atlas of fall bird migration along the Atlantic Flyway: who passes through the Northeast, what sets them moving, how they find the way, and when to look up. The landscapes are painted in code from elevation data, the 3D views run in WebGL, and it was built with Claude as a collaborator, from the research through a full adversarial review.',
       props: [['Released', 'October 2026'], ['Type', 'Interactive atlas'], ['Stack', 'Three.js, WebGL, Canvas, Python, OpenCV']],
@@ -1471,7 +1486,7 @@ const Kit = (() => {
       hl: ['Clock, weather and system readouts at a glance', 'Now playing, a focus timer and quick settings in one place', 'GitHub activity and a slot for the next calendar event'],
       links: [] },
   };
-  const ORDER = ['wrapped', 'flyway', 'painted', 'grackle', 'lightshow', 'agent', 'dashboard'];
+  const ORDER = ['wrapped', 'snow', 'flyway', 'painted', 'grackle', 'lightshow', 'agent', 'dashboard'];
 
   /* ---------- section tabs ---------- */
   const tabs = $$('.tabs a');
@@ -1641,6 +1656,7 @@ const Kit = (() => {
   const open = url => () => { location.href = url; };
   Kit.palette({ triggers: $$('[data-cmd]'), placeholder: 'Search projects, sections and actions', actions: [
     { group: 'Projects', label: 'Unemployment Wrapped 2026', hint: 'Data story', keys: 'job hunt year in review applications', run: () => openP('wrapped') },
+    { group: 'Projects', label: 'Snow, from cloud to curb', hint: 'Field guide', keys: 'snowflake winter weather crystal map', run: () => openP('snow') },
     { group: 'Projects', label: 'The River Overhead', hint: 'Migration atlas', keys: 'birds flyway radar', run: () => openP('flyway') },
     { group: 'Projects', label: 'Painted Leaves', hint: 'Field guide', run: () => openP('painted') },
     { group: 'Projects', label: 'Grackle', hint: 'Code analysis', run: () => openP('grackle') },
@@ -1653,6 +1669,7 @@ const Kit = (() => {
     { group: 'Actions', label: 'Copy email address', hint: Kit.EMAIL, run: () => Kit.copyEmail($('[data-email]')) },
     { group: 'Actions', label: 'Switch to list view', hint: 'Projects', run: () => { go('board')(); $('.seg [data-view="list"]').click(); } },
     { group: 'Actions', label: 'Open Unemployment Wrapped', hint: 'New page', run: open('unemployment-wrapped/') },
+    { group: 'Actions', label: 'Open the snow field guide', hint: 'New page', run: open('snow/') },
     { group: 'Actions', label: 'Open The River Overhead atlas', hint: 'New page', run: open('flyway/') },
     { group: 'Actions', label: 'Open the Painted Leaves field guide', hint: 'New page', run: open('painted-leaves/') },
     { group: 'Actions', label: 'See how the job search agent works', hint: 'New page', run: open('job-agent/') },
